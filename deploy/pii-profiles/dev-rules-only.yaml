@@ -1,0 +1,5 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# For development: built-in rules only, no model to download. Same detectors as leaving PIIMASK_CONFIG unset.
+detectors:
+  - kind: rules
+languages: [en, hinglish, hi]

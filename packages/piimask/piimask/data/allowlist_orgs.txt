@@ -1,0 +1,11 @@
+# seed list (Apache-2.0): generic organisation terms, never masked
+customer care
+insurance company
+health insurance
+life insurance
+general insurance
+third party administrator
+insurance ombudsman
+irdai
+uidai
+income tax department

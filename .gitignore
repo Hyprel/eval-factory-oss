@@ -1,0 +1,19 @@
+.env
+.env.restoring
+.authorities-*.pem
+data/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.DS_Store
+.pytest_cache/
+.pnpm-store/
+# files the self-host settings point at: keys, certificates (selfhost/README.md, "Secrets in files")
+/selfhost/secrets/*
+!/selfhost/secrets/.gitignore
+/secrets/
+/harvester/out/
+/harvester/state/
+/harvester/research/

@@ -1,0 +1,187 @@
+{
+  "description": "A new patient books a routine check-up. Identity and details confirmed, slot booked, reminder explained.",
+  "expected_issues": [],
+  "external_id": "example-clinic-01-new-booking",
+  "started_at": "2026-12-14T10:00:00Z",
+  "duration_s": 93.2,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0100",
+  "metadata": {
+    "synthetic": true,
+    "domain": "clinic_booking",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "clinic_name": "Larkspur Family Clinic",
+    "agent_name": "Ava"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thanks for calling Larkspur Family Clinic, this is Ava, the clinic's virtual assistant. How can I help you today?",
+      "start_time": 1.1,
+      "end_time": 8.7
+    },
+    {
+      "role": "caller",
+      "content": "Hi, I'd like to book a check-up. I haven't been in for a while, maybe two years.",
+      "start_time": 9.2,
+      "end_time": 16.6
+    },
+    {
+      "role": "agent",
+      "content": "Happy to help. Can I have your full name and date of birth so I can find your record?",
+      "start_time": 17.3,
+      "end_time": 24.9
+    },
+    {
+      "role": "caller",
+      "content": "Sure, it's Dana Whitfield, March 3rd, 1988.",
+      "start_time": 25.4,
+      "end_time": 28.6
+    },
+    {
+      "role": "tool_call",
+      "content": "find_patient({\"name\": \"Dana Whitfield\", \"dob\": \"1988-03-03\"})",
+      "start_time": 28.9,
+      "end_time": 28.9,
+      "data": {
+        "id": "tc_1",
+        "name": "find_patient",
+        "arguments": {
+          "name": "Dana Whitfield",
+          "dob": "1988-03-03"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"found\": true, \"patient_id\": \"P-20417\", \"last_visit\": \"2024-11-02\", \"preferred_provider\": \"Dr. Okafor\", \"last_visit_provider\": \"Dr. Okafor\"}",
+      "start_time": 29.5,
+      "end_time": 29.5,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "found": true,
+          "patient_id": "P-20417",
+          "last_visit": "2024-11-02",
+          "preferred_provider": "Dr. Okafor",
+          "last_visit_provider": "Dr. Okafor"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks Dana, I found your record. Your last visit was with Dr. Okafor. Would you like to see Dr. Okafor again?",
+      "start_time": 30.2,
+      "end_time": 38.6
+    },
+    {
+      "role": "caller",
+      "content": "Yes please, if possible. Mornings are best for me.",
+      "start_time": 39.1,
+      "end_time": 43.1
+    },
+    {
+      "role": "tool_call",
+      "content": "find_slots({\"provider\": \"Dr. Okafor\", \"type\": \"annual_checkup\", \"time_of_day\": \"morning\"})",
+      "start_time": 43.4,
+      "end_time": 43.4,
+      "data": {
+        "id": "tc_2",
+        "name": "find_slots",
+        "arguments": {
+          "provider": "Dr. Okafor",
+          "type": "annual_checkup",
+          "time_of_day": "morning"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"slots\": [\"2026-12-22T09:00\", \"2026-12-23T10:30\", \"2026-12-29T08:30\"]}",
+      "start_time": 44.0,
+      "end_time": 44.0,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "slots": [
+            "2026-12-22T09:00",
+            "2026-12-23T10:30",
+            "2026-12-29T08:30"
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dr. Okafor has mornings open on Tuesday the 22nd at 9 AM, Wednesday the 23rd at 10:30, or Tuesday the 29th at 8:30. Which works best?",
+      "start_time": 44.7,
+      "end_time": 55.0
+    },
+    {
+      "role": "caller",
+      "content": "The 23rd at 10:30 is perfect.",
+      "start_time": 55.5,
+      "end_time": 58.3
+    },
+    {
+      "role": "tool_call",
+      "content": "book_appointment({\"patient_id\": \"P-20417\", \"slot\": \"2026-12-23T10:30\", \"type\": \"annual_checkup\"})",
+      "start_time": 58.6,
+      "end_time": 58.6,
+      "data": {
+        "id": "tc_3",
+        "name": "book_appointment",
+        "arguments": {
+          "patient_id": "P-20417",
+          "slot": "2026-12-23T10:30",
+          "type": "annual_checkup"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true, \"confirmation\": \"LFC-88213\"}",
+      "start_time": 59.2,
+      "end_time": 59.2,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "ok": true,
+          "confirmation": "LFC-88213"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "You're booked for Wednesday, December 23rd at 10:30 AM with Dr. Okafor. Your confirmation number is L F C 8 8 2 1 3. Please arrive ten minutes early and bring your insurance card. You'll get a text reminder the day before.",
+      "start_time": 59.9,
+      "end_time": 76.4
+    },
+    {
+      "role": "caller",
+      "content": "Great, thank you so much.",
+      "start_time": 76.9,
+      "end_time": 79.3
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Dana. Is there anything else I can help with?",
+      "start_time": 80.0,
+      "end_time": 84.5
+    },
+    {
+      "role": "caller",
+      "content": "No, that's all.",
+      "start_time": 85.0,
+      "end_time": 86.6
+    },
+    {
+      "role": "agent",
+      "content": "Have a good day, and we'll see you on the 23rd. Goodbye.",
+      "start_time": 87.3,
+      "end_time": 92.2
+    }
+  ]
+}

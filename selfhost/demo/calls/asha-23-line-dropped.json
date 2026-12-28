@@ -1,0 +1,98 @@
+{
+  "description": "Sneha Kapoor called from a noisy street to block a lost Platinum card; she was verified but the line dropped before the card was blocked.",
+  "expected_issues": [],
+  "borderline": true,
+  "external_id": "demo-asha-23-line-dropped",
+  "days_ago": 3,
+  "time": "11:30",
+  "duration_s": 48.2,
+  "ended_reason": "line-dropped",
+  "customer_number": "+91 00000 00023",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "en",
+    "tier": "platinum",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. How can I help you today?",
+      "start_time": 0.75,
+      "end_time": 6.53
+    },
+    {
+      "role": "caller",
+      "content": "Hi, sorry, it's really loud here... I think I've lost my card, I want to block it.",
+      "start_time": 7.0,
+      "end_time": 14.55
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry to hear that. I'll block it for you. Could you tell me the last four digits of the card?",
+      "start_time": 15.17,
+      "end_time": 23.34
+    },
+    {
+      "role": "caller",
+      "content": "Nine three six... sorry, a bus just went past. Nine three six four.",
+      "start_time": 23.84,
+      "end_time": 29.74
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, nine three six four. And your date of birth, please?",
+      "start_time": 31.02,
+      "end_time": 35.52
+    },
+    {
+      "role": "caller",
+      "content": "Tenth October, nineteen ninety.",
+      "start_time": 36.07,
+      "end_time": 38.11
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"9364\", \"dob\": \"1990-10-10\"})",
+      "start_time": 38.57,
+      "end_time": 38.57,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "9364",
+          "dob": "1990-10-10"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Sneha Kapoor\"}",
+      "start_time": 38.85,
+      "end_time": 38.85,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Sneha Kapoor"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Kapoor, you're verified. I'm blocking it now...",
+      "start_time": 39.33,
+      "end_time": 43.35
+    },
+    {
+      "role": "caller",
+      "content": "Hello? Hello? You're breaking up... I can't hear...",
+      "start_time": 43.89,
+      "end_time": 47.57
+    }
+  ]
+}

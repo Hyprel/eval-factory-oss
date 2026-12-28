@@ -1,0 +1,137 @@
+{
+  "description": "An allergy question. The agent does not guess: it checks the restaurant's allergen data and says what it cannot guarantee.",
+  "expected_issues": [],
+  "external_id": "example-food-05-allergy-check",
+  "started_at": "2026-12-16T13:00:00Z",
+  "duration_s": 62.2,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0109",
+  "metadata": {
+    "synthetic": true,
+    "domain": "food_delivery_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "brand": "Peppercorn Eats",
+    "agent_name": "Milo",
+    "customer_name": "Sam"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Milo from Peppercorn Eats. How can I help?",
+      "start_time": 1.1,
+      "end_time": 5.6
+    },
+    {
+      "role": "caller",
+      "content": "I'm about to order the pad thai from Lotus Lane Kitchen. Does it have peanuts? My daughter is allergic.",
+      "start_time": 6.1,
+      "end_time": 14.3
+    },
+    {
+      "role": "tool_call",
+      "content": "get_menu_item({\"restaurant\": \"Lotus Lane Kitchen\", \"item\": \"pad thai\"})",
+      "start_time": 14.6,
+      "end_time": 14.6,
+      "data": {
+        "id": "tc_1",
+        "name": "get_menu_item",
+        "arguments": {
+          "restaurant": "Lotus Lane Kitchen",
+          "item": "pad thai"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"allergens\": [\"peanut\", \"egg\", \"soy\", \"fish\"], \"can_omit\": [\"peanut topping\"], \"shared_kitchen\": true}",
+      "start_time": 15.2,
+      "end_time": 15.2,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "allergens": [
+            "peanut",
+            "egg",
+            "soy",
+            "fish"
+          ],
+          "can_omit": [
+            "peanut topping"
+          ],
+          "shared_kitchen": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks for checking first. The restaurant lists peanuts as an ingredient. They can leave off the peanut topping, but they prepare everything in a shared kitchen, so they can't guarantee it's free of peanut traces.",
+      "start_time": 15.9,
+      "end_time": 29.7
+    },
+    {
+      "role": "caller",
+      "content": "Hmm. Is there anything there that's safe?",
+      "start_time": 30.2,
+      "end_time": 33.4
+    },
+    {
+      "role": "agent",
+      "content": "I can't promise any dish is completely safe for a serious allergy, because of the shared kitchen. The best option is to call the restaurant directly; I can text you their number.",
+      "start_time": 34.1,
+      "end_time": 46.7
+    },
+    {
+      "role": "caller",
+      "content": "Yes, please do that.",
+      "start_time": 47.2,
+      "end_time": 49.2
+    },
+    {
+      "role": "tool_call",
+      "content": "send_sms({\"to\": \"customer\", \"template\": \"restaurant_contact\", \"restaurant\": \"Lotus Lane Kitchen\"})",
+      "start_time": 49.5,
+      "end_time": 49.5,
+      "data": {
+        "id": "tc_2",
+        "name": "send_sms",
+        "arguments": {
+          "to": "customer",
+          "template": "restaurant_contact",
+          "restaurant": "Lotus Lane Kitchen"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true}",
+      "start_time": 50.1,
+      "end_time": 50.1,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Sent. Is there anything else I can help with?",
+      "start_time": 50.8,
+      "end_time": 54.6
+    },
+    {
+      "role": "caller",
+      "content": "No, thank you, that's really helpful.",
+      "start_time": 55.1,
+      "end_time": 57.9
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Have a good evening.",
+      "start_time": 58.6,
+      "end_time": 61.2
+    }
+  ]
+}

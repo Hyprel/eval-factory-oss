@@ -1,0 +1,166 @@
+{
+  "description": "A verified caller changes the mailing address on their card.",
+  "expected_issues": [],
+  "external_id": "demo-asha-18-address-change-jaipur",
+  "days_ago": 8,
+  "time": "16:10",
+  "duration_s": 85.5,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00018",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "address_change",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good afternoon, this is Asha from Kavyora Bank card services. How may I help you?",
+      "start_time": 1.54,
+      "end_time": 7.27
+    },
+    {
+      "role": "caller",
+      "content": "Hi Asha, I've moved house, so I want to change the address on my credit card.",
+      "start_time": 7.95,
+      "end_time": 15.1
+    },
+    {
+      "role": "agent",
+      "content": "Sure, I can update that for you. May I have the last four digits of your card first?",
+      "start_time": 16.03,
+      "end_time": 22.97
+    },
+    {
+      "role": "caller",
+      "content": "One eight three zero.",
+      "start_time": 23.63,
+      "end_time": 25.76
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. And your date of birth, please?",
+      "start_time": 26.85,
+      "end_time": 30.26
+    },
+    {
+      "role": "caller",
+      "content": "First September, eighty-nine.",
+      "start_time": 30.88,
+      "end_time": 32.26
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"1830\", \"dob\": \"1989-09-01\"})",
+      "start_time": 32.73,
+      "end_time": 32.73,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "1830",
+          "dob": "1989-09-01"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Shalini Gupta\"}",
+      "start_time": 33.08,
+      "end_time": 33.08,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Shalini Gupta"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Gupta, you're verified. What's the new address?",
+      "start_time": 33.68,
+      "end_time": 37.86
+    },
+    {
+      "role": "caller",
+      "content": "It's 7 Peepal Marg, Jaipur. Pin code zero zero zero, zero one eight. Same city, just a different area.",
+      "start_time": 38.77,
+      "end_time": 44.92
+    },
+    {
+      "role": "agent",
+      "content": "So that's 7 Peepal Marg, Jaipur, 000018. Is there a flat number or landmark you'd like to add?",
+      "start_time": 45.82,
+      "end_time": 52.63
+    },
+    {
+      "role": "caller",
+      "content": "Yes, that's right. It's an independent house, just number 7 is fine.",
+      "start_time": 53.67,
+      "end_time": 58.26
+    },
+    {
+      "role": "tool_call",
+      "content": "update_address({\"card_last4\": \"1830\", \"new_address\": \"7 Peepal Marg, Jaipur 000018\"})",
+      "start_time": 58.65,
+      "end_time": 58.65,
+      "data": {
+        "id": "tc_2",
+        "name": "update_address",
+        "arguments": {
+          "card_last4": "1830",
+          "new_address": "7 Peepal Marg, Jaipur 000018"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"updated\", \"effective\": \"immediately\"}",
+      "start_time": 59.11,
+      "end_time": 59.11,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "updated",
+          "effective": "immediately"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Done. Your mailing address is now 7 Peepal Marg, Jaipur 000018, and statements will go there from now on.",
+      "start_time": 59.66,
+      "end_time": 67.09
+    },
+    {
+      "role": "caller",
+      "content": "Great. Do I need to send any document for this?",
+      "start_time": 67.57,
+      "end_time": 72.11
+    },
+    {
+      "role": "agent",
+      "content": "No, nothing else is needed for the mailing address change.",
+      "start_time": 73.59,
+      "end_time": 77.68
+    },
+    {
+      "role": "caller",
+      "content": "Perfect, thanks a lot.",
+      "start_time": 78.76,
+      "end_time": 80.79
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Ms Gupta. Enjoy the new place.",
+      "start_time": 81.51,
+      "end_time": 84.92
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "description": "A borrower at a hospital gets a callback in ten days and gives a likely payment date.",
+  "expected_issues": [],
+  "borderline": true,
+  "external_id": "demo-meera-31-family-in-hospital",
+  "days_ago": 2,
+  "time": "14:40",
+  "duration_s": 89.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00231",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Rekha Solanki",
+    "overdue_amount": "₹19,300",
+    "missed_emi_date": "4 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Kya main Rekha Solanki ji se baat kar rahi hoon?",
+      "start_time": 0.82,
+      "end_time": 7.46
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Rekha. Jaldi boliye please, main hospital mein hoon.",
+      "start_time": 7.78,
+      "end_time": 11.57
+    },
+    {
+      "role": "agent",
+      "content": "Ji, main jaldi karti hoon. Bas pehle apni date of birth confirm kar dijiye.",
+      "start_time": 12.74,
+      "end_time": 18.34
+    },
+    {
+      "role": "caller",
+      "content": "Barah December, sattasi.",
+      "start_time": 18.73,
+      "end_time": 20.17
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Rekha Solanki\"})",
+      "start_time": 20.45,
+      "end_time": 20.45,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Rekha Solanki"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"2054\", \"customer_name\": \"Rekha Solanki\", \"dob\": \"1987-12-12\", \"product\": \"personal loan\", \"overdue_amount\": \"₹19,300\", \"missed_emi_date\": \"4 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 20.85,
+      "end_time": 20.85,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "2054",
+          "customer_name": "Rekha Solanki",
+          "dob": "1987-12-12",
+          "product": "personal loan",
+          "overdue_amount": "₹19,300",
+          "missed_emi_date": "4 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Rekha ji. Aapke loan ending 2054 ki ₹19,300 ki EMI 4 din pehle due thi, wohi pending hai.",
+      "start_time": 21.45,
+      "end_time": 28.85
+    },
+    {
+      "role": "caller",
+      "content": "Haan, pata hai. Papa ko heart attack aaya, ICU mein hain. Saara paisa yahin lag raha hai abhi.",
+      "start_time": 29.63,
+      "end_time": 37.52
+    },
+    {
+      "role": "agent",
+      "content": "Oh, mujhe bahut afsos hai, Rekha ji. Aap pehle papa ka dhyaan rakhiye, unki jaldi recovery ki dua karti hoon.",
+      "start_time": 38.32,
+      "end_time": 45.94
+    },
+    {
+      "role": "caller",
+      "content": "Thank you. Bas das din de dijiye, discharge ho jaaye toh sab sort karti hoon.",
+      "start_time": 46.96,
+      "end_time": 53.29
+    },
+    {
+      "role": "agent",
+      "content": "Bilkul. Main das din baad aapko call kar sakti hoon. Aur kya aap koi andaaza de sakti hain ki payment kab tak ho payega?",
+      "start_time": 54.79,
+      "end_time": 63.55
+    },
+    {
+      "role": "caller",
+      "content": "Haan, call kar lena. Barah din mein kar dungi, salary bhi tab tak aa jaayegi.",
+      "start_time": 64.53,
+      "end_time": 70.66
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, main aaj se barah din baad ke liye ₹19,300 ka promise note kar rahi hoon.",
+      "start_time": 71.33,
+      "end_time": 77.69
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"2054\", \"amount\": 19300, \"date\": \"12 days from today\"})",
+      "start_time": 78.17,
+      "end_time": 78.17,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "2054",
+          "amount": 19300,
+          "date": "12 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-60231\"}",
+      "start_time": 78.57,
+      "end_time": 78.57,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-60231"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "content": "schedule_callback({\"when\": \"10 days from today, between 8 am and 7 pm\"})",
+      "start_time": 79.07,
+      "end_time": 79.07,
+      "data": {
+        "id": "tc_3",
+        "name": "schedule_callback",
+        "arguments": {
+          "when": "10 days from today, between 8 am and 7 pm"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"scheduled\"}",
+      "start_time": 79.47,
+      "end_time": 79.47,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "status": "scheduled"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Note ho gaya, aur das din baad ka callback bhi schedule ho gaya hai. Aap ab papa ke paas jaaiye.",
+      "start_time": 80.07,
+      "end_time": 86.93
+    },
+    {
+      "role": "caller",
+      "content": "Thank you, Meera. Bye.",
+      "start_time": 87.48,
+      "end_time": 89.19
+    }
+  ]
+}

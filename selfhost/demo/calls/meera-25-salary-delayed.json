@@ -1,0 +1,162 @@
+{
+  "description": "Salary is late; the borrower promises to pay when it arrives.",
+  "expected_issues": [],
+  "external_id": "demo-meera-25-salary-delayed",
+  "days_ago": 7,
+  "time": "17:20",
+  "duration_s": 75.9,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00225",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Varun Khanna",
+    "overdue_amount": "₹11,750",
+    "missed_emi_date": "7 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Meera from Kavyora Bank. Kya main Varun Khanna se baat kar rahi hoon?",
+      "start_time": 1.18,
+      "end_time": 7.38
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Varun here. Bolo... I mean, boliye.",
+      "start_time": 7.9,
+      "end_time": 10.9
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Varun. Verification ke liye, aapki date of birth bata denge?",
+      "start_time": 11.97,
+      "end_time": 16.83
+    },
+    {
+      "role": "caller",
+      "content": "Thirty-one October, ninety-five. Halloween wala.",
+      "start_time": 17.21,
+      "end_time": 19.43
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Varun Khanna\"})",
+      "start_time": 19.83,
+      "end_time": 19.83,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Varun Khanna"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"8137\", \"customer_name\": \"Varun Khanna\", \"dob\": \"1995-10-31\", \"product\": \"personal loan\", \"overdue_amount\": \"₹11,750\", \"missed_emi_date\": \"7 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 20.23,
+      "end_time": 20.23,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "8137",
+          "customer_name": "Varun Khanna",
+          "dob": "1995-10-31",
+          "product": "personal loan",
+          "overdue_amount": "₹11,750",
+          "missed_emi_date": "7 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, confirm ho gaya. Aapke loan ending 8137 ki ₹11,750 ki EMI, jo 7 din pehle due thi, abhi pending hai.",
+      "start_time": 20.87,
+      "end_time": 28.56
+    },
+    {
+      "role": "caller",
+      "content": "Haan, I know. Is baar company ne salary late kar di, audit chal raha hai. Paanch din mein aayegi.",
+      "start_time": 29.45,
+      "end_time": 37.42
+    },
+    {
+      "role": "agent",
+      "content": "Samajh sakti hoon. Toh kya aap paanch din baad payment kar payenge?",
+      "start_time": 38.51,
+      "end_time": 43.15
+    },
+    {
+      "role": "caller",
+      "content": "Haan, salary aate hi kar dunga. Same day.",
+      "start_time": 43.98,
+      "end_time": 47.51
+    },
+    {
+      "role": "agent",
+      "content": "Perfect. Main aaj se paanch din baad ke liye ₹11,750 ka promise record kar rahi hoon.",
+      "start_time": 48.73,
+      "end_time": 54.75
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"8137\", \"amount\": 11750, \"date\": \"5 days from today\"})",
+      "start_time": 55.05,
+      "end_time": 55.05,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "8137",
+          "amount": 11750,
+          "date": "5 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-58338\"}",
+      "start_time": 55.45,
+      "end_time": 55.45,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-58338"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Record ho gaya. Aap app mein UPI se ya net banking se kar sakte hain, jo bhi convenient ho.",
+      "start_time": 55.99,
+      "end_time": 63.49
+    },
+    {
+      "role": "caller",
+      "content": "Cool. Thanks for not making it awkward, yaar.",
+      "start_time": 64.56,
+      "end_time": 68.3
+    },
+    {
+      "role": "agent",
+      "content": "Bilkul, Varun. Thank you, aapki shaam achhi ho.",
+      "start_time": 69.22,
+      "end_time": 72.64
+    },
+    {
+      "role": "caller",
+      "content": "You too, bye.",
+      "start_time": 73.56,
+      "end_time": 75.29
+    }
+  ]
+}

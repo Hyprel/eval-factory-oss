@@ -1,0 +1,156 @@
+{
+  "description": "The borrower promises to pay by UPI tonight.",
+  "expected_issues": [],
+  "external_id": "demo-meera-28-pay-tonight",
+  "days_ago": 5,
+  "time": "18:30",
+  "duration_s": 68.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00228",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Akash Tyagi",
+    "overdue_amount": "₹9,100",
+    "missed_emi_date": "5 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, main Meera, Kavyora Bank se. Kya meri baat Akash Tyagi ji se ho rahi hai?",
+      "start_time": 0.83,
+      "end_time": 7.32
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, Akash. Haan boliye.",
+      "start_time": 7.75,
+      "end_time": 9.98
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Akash ji. Ek quick verification, aapki date of birth bata dijiye.",
+      "start_time": 10.65,
+      "end_time": 15.82
+    },
+    {
+      "role": "caller",
+      "content": "Twenty-one June... ninety-three.",
+      "start_time": 16.66,
+      "end_time": 18.3
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Akash Tyagi\"})",
+      "start_time": 18.72,
+      "end_time": 18.72,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Akash Tyagi"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"1673\", \"customer_name\": \"Akash Tyagi\", \"dob\": \"1993-06-21\", \"product\": \"personal loan\", \"overdue_amount\": \"₹9,100\", \"missed_emi_date\": \"5 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 19.12,
+      "end_time": 19.12,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "1673",
+          "customer_name": "Akash Tyagi",
+          "dob": "1993-06-21",
+          "product": "personal loan",
+          "overdue_amount": "₹9,100",
+          "missed_emi_date": "5 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, match ho gaya. Aapke personal loan ending 1673 ki ₹9,100 ki EMI, jo 5 din pehle due thi, abhi pending dikh rahi hai.",
+      "start_time": 19.83,
+      "end_time": 28.97
+    },
+    {
+      "role": "caller",
+      "content": "Arre yaar, sorry, auto-debit wala account khali tha. Main aaj raat hi UPI kar deta hoon.",
+      "start_time": 30.06,
+      "end_time": 36.85
+    },
+    {
+      "role": "agent",
+      "content": "Achha, toh aaj raat ke liye ₹9,100 ka promise note kar deti hoon.",
+      "start_time": 37.6,
+      "end_time": 42.79
+    },
+    {
+      "role": "caller",
+      "content": "Haan, kar dijiye. Dinner ke baad kar dunga, pakka.",
+      "start_time": 43.22,
+      "end_time": 47.41
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"1673\", \"amount\": 9100, \"date\": \"today\"})",
+      "start_time": 47.81,
+      "end_time": 47.81,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "1673",
+          "amount": 9100,
+          "date": "today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-60152\"}",
+      "start_time": 48.21,
+      "end_time": 48.21,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-60152"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Note ho gaya. Kavyora Bank app mein UPI se kar sakte hain.",
+      "start_time": 48.93,
+      "end_time": 53.66
+    },
+    {
+      "role": "caller",
+      "content": "Haan wahi se karta hoon. Next month se auto-debit wale account mein paisa rakhunga.",
+      "start_time": 54.56,
+      "end_time": 60.61
+    },
+    {
+      "role": "agent",
+      "content": "Bahut badhiya. Thank you, Akash ji, have a good evening.",
+      "start_time": 62.0,
+      "end_time": 65.65
+    },
+    {
+      "role": "caller",
+      "content": "Thanks, bye bye.",
+      "start_time": 66.12,
+      "end_time": 67.78
+    }
+  ]
+}

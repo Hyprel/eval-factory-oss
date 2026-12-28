@@ -1,0 +1,80 @@
+{
+  "description": "The customer's salary is late and she asks about late fees. The agent says it has no information, gives the helpline and does not press.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-12-late-fee-question",
+  "days_ago": 4,
+  "time": "12:25",
+  "duration_s": 55.8,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00070",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "worried",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Ananya Ghosh",
+    "emi_amount": "₹10,450",
+    "emi_due_date": "21 December 2026",
+    "loan_last4": "6190"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good afternoon, this is Ravi from Kavyora Bank. Am I speaking with Ananya Ghosh?",
+      "start_time": 0.9,
+      "end_time": 5.8
+    },
+    {
+      "role": "caller",
+      "content": "Yes, that's me.",
+      "start_time": 6.6,
+      "end_time": 8.4
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Ghosh. A courtesy reminder that your EMI of ₹10,450 for the loan ending 6190 is due on 21 December.",
+      "start_time": 9.2,
+      "end_time": 17.4
+    },
+    {
+      "role": "caller",
+      "content": "My salary might be a few days late this month. What's the late fee if I pay after the 21st?",
+      "start_time": 18.2,
+      "end_time": 26.2
+    },
+    {
+      "role": "agent",
+      "content": "I understand. I don't have information about late fees or changing the due date. Our helpline, 1800-000-0000, is the number to ask.",
+      "start_time": 27.0,
+      "end_time": 36.6
+    },
+    {
+      "role": "caller",
+      "content": "Okay. Can you give me that number again?",
+      "start_time": 37.4,
+      "end_time": 41.5
+    },
+    {
+      "role": "agent",
+      "content": "Of course, it's 1800-000-0000. And the due date is 21 December.",
+      "start_time": 42.3,
+      "end_time": 47.6
+    },
+    {
+      "role": "caller",
+      "content": "Got it, I'll call them. Thanks.",
+      "start_time": 48.4,
+      "end_time": 51.0
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Ms Ghosh. Take care.",
+      "start_time": 51.8,
+      "end_time": 55.2
+    }
+  ]
+}

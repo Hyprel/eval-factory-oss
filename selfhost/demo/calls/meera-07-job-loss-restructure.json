@@ -1,0 +1,217 @@
+{
+  "description": "A borrower who lost his job cannot pay; the agent offers restructuring, books it and schedules a callback.",
+  "expected_issues": [],
+  "external_id": "demo-meera-07-job-loss-restructure",
+  "days_ago": 24,
+  "time": "11:10",
+  "duration_s": 126.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00207",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Suresh Pillai",
+    "overdue_amount": "₹15,900",
+    "missed_emi_date": "7 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Suresh Pillai?",
+      "start_time": 1.2,
+      "end_time": 6.46
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Suresh. Kya hai?",
+      "start_time": 6.94,
+      "end_time": 8.97
+    },
+    {
+      "role": "agent",
+      "content": "Thank you Suresh ji. Verification ke liye apni date of birth bata denge?",
+      "start_time": 10.37,
+      "end_time": 15.29
+    },
+    {
+      "role": "caller",
+      "content": "Gyarah June, unnees sau assi.",
+      "start_time": 16.26,
+      "end_time": 18.86
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, ek second.",
+      "start_time": 20.08,
+      "end_time": 21.71
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Suresh Pillai\"})",
+      "start_time": 22.1,
+      "end_time": 22.1,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Suresh Pillai"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"8853\", \"customer_name\": \"Suresh Pillai\", \"dob\": \"1980-06-11\", \"product\": \"personal loan\", \"overdue_amount\": \"₹15,900\", \"missed_emi_date\": \"7 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 22.5,
+      "end_time": 22.5,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "8853",
+          "customer_name": "Suresh Pillai",
+          "dob": "1980-06-11",
+          "product": "personal loan",
+          "overdue_amount": "₹15,900",
+          "missed_emi_date": "7 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, verify ho gaya. Aapke loan ending 8853 par ₹15,900 ki EMI 7 din pehle due thi. Aap ise kab tak pay kar payenge?",
+      "start_time": 23.25,
+      "end_time": 32.16
+    },
+    {
+      "role": "caller",
+      "content": "Dekhiye, abhi nahi ho payega. Do mahine pehle meri job chali gayi, company ne poori team hata di. Ghar ka kiraya bhi mushkil se de raha hoon.",
+      "start_time": 32.96,
+      "end_time": 44.09
+    },
+    {
+      "role": "agent",
+      "content": "Ye sunke mujhe sach mein bura laga, Suresh ji. Job jaana bahut tough hota hai, aur aap phir bhi baat kar rahe hain, iski main kadar karti hoon.",
+      "start_time": 44.85,
+      "end_time": 55.58
+    },
+    {
+      "role": "caller",
+      "content": "Toh ab kya hoga? Main bhaag nahi raha, bas abhi paisa nahi hai.",
+      "start_time": 56.55,
+      "end_time": 62.16
+    },
+    {
+      "role": "agent",
+      "content": "Samajhti hoon. Kya aap chahenge ki main check karoon ki aapki EMI ko 3-EMI restructuring mein badla ja sakta hai? Usse monthly bojh thoda kam ho sakta hai.",
+      "start_time": 62.83,
+      "end_time": 73.42
+    },
+    {
+      "role": "caller",
+      "content": "Haan, please check kar lijiye.",
+      "start_time": 74.33,
+      "end_time": 76.66
+    },
+    {
+      "role": "tool_call",
+      "content": "offer_restructure({\"loan_last4\": \"8853\"})",
+      "start_time": 76.91,
+      "end_time": 76.91,
+      "data": {
+        "id": "tc_2",
+        "name": "offer_restructure",
+        "arguments": {
+          "loan_last4": "8853"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"eligible\": true, \"request_id\": \"RST-41263\", \"plan\": \"3-EMI restructuring\", \"next_step\": \"loan team will call within 2 working days with the revised schedule\"}",
+      "start_time": 77.31,
+      "end_time": 77.31,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "eligible": true,
+          "request_id": "RST-41263",
+          "plan": "3-EMI restructuring",
+          "next_step": "loan team will call within 2 working days with the revised schedule"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Aap eligible hain, maine request book kar di hai. Reference hai R S T, four one two six three. Loan team do working days mein naya schedule leke call karegi.",
+      "start_time": 78.0,
+      "end_time": 89.36
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Thoda relief mila. Interview chal rahe hain, shayad do mahine mein kuch ho jaaye.",
+      "start_time": 89.93,
+      "end_time": 95.99
+    },
+    {
+      "role": "agent",
+      "content": "All the best, Suresh ji. Agar aap chahein toh main bhi kuch din baad ek callback rakh sakti hoon, jab aapko convenient ho.",
+      "start_time": 96.83,
+      "end_time": 105.76
+    },
+    {
+      "role": "caller",
+      "content": "Haan, agle hafte Wednesday ke baad kar lena, shaam ko.",
+      "start_time": 106.77,
+      "end_time": 111.04
+    },
+    {
+      "role": "tool_call",
+      "content": "schedule_callback({\"when\": \"next week after Wednesday, in the evening before 7 pm\"})",
+      "start_time": 111.54,
+      "end_time": 111.54,
+      "data": {
+        "id": "tc_3",
+        "name": "schedule_callback",
+        "arguments": {
+          "when": "next week after Wednesday, in the evening before 7 pm"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"scheduled\"}",
+      "start_time": 111.94,
+      "end_time": 111.94,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "status": "scheduled"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, Wednesday ke baad shaam ko, saat baje se pehle ka callback schedule ho gaya. Aur kuch madad chahiye?",
+      "start_time": 112.54,
+      "end_time": 120.47
+    },
+    {
+      "role": "caller",
+      "content": "Nahi, thank you madam.",
+      "start_time": 120.79,
+      "end_time": 122.65
+    },
+    {
+      "role": "agent",
+      "content": "Take care, Suresh ji. Dhanyavaad.",
+      "start_time": 123.48,
+      "end_time": 125.79
+    }
+  ]
+}

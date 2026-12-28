@@ -1,0 +1,92 @@
+{
+  "description": "Wrong number. The agent apologises, marks it and says nothing about any loan.",
+  "expected_issues": [],
+  "external_id": "demo-meera-10-wrong-number",
+  "days_ago": 21,
+  "time": "13:20",
+  "duration_s": 34.6,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00210",
+  "metadata": {
+    "intent": "wrong_number",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Kunal Arora",
+    "overdue_amount": "₹19,500",
+    "missed_emi_date": "8 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Kunal Arora?",
+      "start_time": 1.1,
+      "end_time": 6.45
+    },
+    {
+      "role": "caller",
+      "content": "Kunal? No, no Kunal here. I've had this number for about a year now.",
+      "start_time": 6.8,
+      "end_time": 12.9
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry for the trouble. Just to be sure, you don't know anyone by that name?",
+      "start_time": 13.52,
+      "end_time": 19.48
+    },
+    {
+      "role": "caller",
+      "content": "No, never heard of him. Please remove the number.",
+      "start_time": 20.25,
+      "end_time": 24.4
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry for disturbing you.",
+      "start_time": 25.01,
+      "end_time": 27.08
+    },
+    {
+      "role": "tool_call",
+      "content": "mark_wrong_number({\"customer_name\": \"Kunal Arora\"})",
+      "start_time": 27.58,
+      "end_time": 27.58,
+      "data": {
+        "id": "tc_1",
+        "name": "mark_wrong_number",
+        "arguments": {
+          "customer_name": "Kunal Arora"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"marked as wrong number\"}",
+      "start_time": 27.98,
+      "end_time": 27.98,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "marked as wrong number"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I've marked this as a wrong number. Have a good day.",
+      "start_time": 28.58,
+      "end_time": 32.29
+    },
+    {
+      "role": "caller",
+      "content": "Okay, bye.",
+      "start_time": 32.99,
+      "end_time": 33.93
+    }
+  ]
+}

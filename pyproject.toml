@@ -1,0 +1,102 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+[project]
+name = "hyprel-voice-bench"
+version = "0.1.0"
+description = "Score every production conversation with AI agents, on your own keys"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "cryptography>=42",
+    "python-multipart>=0.0.9",
+    "anthropic>=2.17.0",
+    "openai>=3.66",
+    "httpx2>=2.18",
+    "opentelemetry-proto>=1.46.1",
+    "pyyaml>=6",
+    "beautifulsoup4>=4.12",
+    "pyarrow>=17",
+    "fastembed>=0.7",
+    "numpy>=2",
+    "psycopg[binary]>=3.2",
+    "opentelemetry-sdk>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-instrumentation-httpx>=0.67b1",
+    "google-cloud-storage>=2.18",
+    "boto3>=1.40",
+    "pyjwt[crypto]>=2.8",
+    "av>=14",
+    "alembic>=1.16",
+    "typing-extensions",
+    "piimask",
+    "procrastinate>=3.12,<4",
+    "clickhouse-connect>=1.14,<2",
+    "pypdf>=7.4",
+]
+
+[project.optional-dependencies]
+connectors = ["psycopg[binary]>=3.2", "google-cloud-bigquery>=3"]
+
+# PII masking engine, kept in this repo (packages/piimask)
+[tool.uv.sources]
+piimask = { path = "packages/piimask", editable = true }
+
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "pytest-xdist>=3.6",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["backend"]
+testpaths = ["tests"]
+markers = ["alone: waits on the clock or a crowd of real connections, so CI runs it by itself after the parallel run (pytest -m alone)"]
+
+[tool.ruff]
+# piimask keeps its own style; its tests run beside ours (ci.yml)
+extend-exclude = ["packages/piimask"]
+
+[tool.ruff.lint]
+# "I" (import sorting) is left out: 127 existing hits in 118 files (91 in tests/), and the order matters in places
+# (scripts and tests set env vars or sys.path before importing app; backend/app/main.py registers models by import).
+select = ["E", "F", "W"]
+# E741 and E731: 5 old hits (harvester loop variable `l`, one test lambda); renaming them is not worth the churn.
+ignore = ["E501", "E741", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+# F811: tests import a fixture from conftest or a helper module and take it as a parameter, which Ruff reads as a redefinition.
+# F841: five old unused locals in tests.
+"tests/*" = ["F811", "F841"]
+
+[tool.basedpyright]
+include = ["backend/app", "backend/hyprel_ingest", "harvester/harvester", "sandbox", "scripts"]
+extraPaths = ["backend", "harvester", "packages/piimask"]  # the editable install is invisible to it
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+typeCheckingMode = "standard"
+reportMissingParameterType = "error"
+reportUnknownParameterType = "error"
+# A comparison that can never be true: `issue.status == "opne"`, or a value that is not a member of its enum.
+reportUnnecessaryComparison = "error"
+reportUnnecessaryContains = "error"
+
+# Used by the `alembic` command, to write a revision (docs/backend/app/db.md, "Changing the schema"). The app and
+# `python -m app.migrate` set the same location in backend/app/migrate.py.
+[tool.alembic]
+script_location = "%(here)s/backend/app/migrations"
+file_template = "%%(year)d%%(month).2d%%(day).2d_%%(rev)s_%%(slug)s"
+prepend_sys_path = ["%(here)s/backend"]

@@ -1,0 +1,162 @@
+{
+  "description": "The borrower forgot while travelling for work and promises to pay.",
+  "expected_issues": [],
+  "external_id": "demo-meera-27-forgot-while-travelling",
+  "days_ago": 5,
+  "time": "10:20",
+  "duration_s": 74.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00227",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Leela Menon",
+    "overdue_amount": "₹14,200",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Leela Menon?",
+      "start_time": 1.07,
+      "end_time": 6.23
+    },
+    {
+      "role": "caller",
+      "content": "Yes, this is Leela. Who did you say?",
+      "start_time": 7.03,
+      "end_time": 10.5
+    },
+    {
+      "role": "agent",
+      "content": "Meera, from Kavyora Bank. Before we go any further, could you please confirm your date of birth?",
+      "start_time": 11.52,
+      "end_time": 18.32
+    },
+    {
+      "role": "caller",
+      "content": "Sure, twelve January, nineteen eighty-nine.",
+      "start_time": 19.36,
+      "end_time": 21.55
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Leela Menon\"})",
+      "start_time": 21.96,
+      "end_time": 21.96,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Leela Menon"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"4728\", \"customer_name\": \"Leela Menon\", \"dob\": \"1989-01-12\", \"product\": \"personal loan\", \"overdue_amount\": \"₹14,200\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 22.36,
+      "end_time": 22.36,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "4728",
+          "customer_name": "Leela Menon",
+          "dob": "1989-01-12",
+          "product": "personal loan",
+          "overdue_amount": "₹14,200",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Menon. I'm calling about your personal loan ending 4728. The EMI of ₹14,200 due six days ago hasn't been received yet.",
+      "start_time": 22.95,
+      "end_time": 31.82
+    },
+    {
+      "role": "caller",
+      "content": "Oh, right. I was travelling for work, Kochi to Bangalore and back, and completely forgot. Sorry about that.",
+      "start_time": 32.48,
+      "end_time": 40.01
+    },
+    {
+      "role": "agent",
+      "content": "No problem at all. When would you be able to make the payment?",
+      "start_time": 41.08,
+      "end_time": 46.32
+    },
+    {
+      "role": "caller",
+      "content": "Three days from now works.",
+      "start_time": 47.38,
+      "end_time": 49.1
+    },
+    {
+      "role": "agent",
+      "content": "Great, I'll record a payment of ₹14,200 three days from today.",
+      "start_time": 49.78,
+      "end_time": 54.03
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"4728\", \"amount\": 14200, \"date\": \"3 days from today\"})",
+      "start_time": 54.44,
+      "end_time": 54.44,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "4728",
+          "amount": 14200,
+          "date": "3 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-60114\"}",
+      "start_time": 54.84,
+      "end_time": 54.84,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-60114"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "That's recorded. You can pay through UPI in the Kavyora Bank app, net banking, or at any branch.",
+      "start_time": 55.37,
+      "end_time": 62.26
+    },
+    {
+      "role": "caller",
+      "content": "I'll just do it on the app. Thanks for the reminder.",
+      "start_time": 62.8,
+      "end_time": 67.7
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Ms Menon. Have a lovely day.",
+      "start_time": 68.65,
+      "end_time": 71.77
+    },
+    {
+      "role": "caller",
+      "content": "You too. Bye.",
+      "start_time": 72.29,
+      "end_time": 73.83
+    }
+  ]
+}

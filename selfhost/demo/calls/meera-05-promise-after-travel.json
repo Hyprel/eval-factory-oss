@@ -1,0 +1,168 @@
+{
+  "description": "A borrower away from home is verified and promises to pay on Monday.",
+  "expected_issues": [],
+  "external_id": "demo-meera-05-promise-after-travel",
+  "days_ago": 25,
+  "time": "09:50",
+  "duration_s": 79.5,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00205",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Ayesha Khan",
+    "overdue_amount": "₹9,750",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Ayesha Khan?",
+      "start_time": 1.11,
+      "end_time": 6.45
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Ayesha here. Sorry, thoda noise hai, main station pe hoon.",
+      "start_time": 7.43,
+      "end_time": 12.18
+    },
+    {
+      "role": "agent",
+      "content": "Koi baat nahi. Kya aap apni date of birth confirm kar sakti hain, security ke liye?",
+      "start_time": 13.38,
+      "end_time": 19.48
+    },
+    {
+      "role": "caller",
+      "content": "Twenty-two September, ninety-three.",
+      "start_time": 19.87,
+      "end_time": 21.57
+    },
+    {
+      "role": "agent",
+      "content": "Thank you Ayesha ji, bas ek second.",
+      "start_time": 22.51,
+      "end_time": 25.15
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Ayesha Khan\"})",
+      "start_time": 25.4,
+      "end_time": 25.4,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Ayesha Khan"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"6031\", \"customer_name\": \"Ayesha Khan\", \"dob\": \"1993-09-22\", \"product\": \"personal loan\", \"overdue_amount\": \"₹9,750\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 25.8,
+      "end_time": 25.8,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "6031",
+          "customer_name": "Ayesha Khan",
+          "dob": "1993-09-22",
+          "product": "personal loan",
+          "overdue_amount": "₹9,750",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, verify ho gaya. Aapke loan ending 6031 ki ₹9,750 ki EMI 6 din pehle due thi, aur abhi tak receive nahi hui.",
+      "start_time": 26.41,
+      "end_time": 35.23
+    },
+    {
+      "role": "caller",
+      "content": "Arre haan, main Lucknow gayi thi cousin ki shaadi mein, bilkul dhyan se nikal gaya. Main Monday ko wapas aa rahi hoon.",
+      "start_time": 36.23,
+      "end_time": 45.55
+    },
+    {
+      "role": "agent",
+      "content": "Achha, shaadi mubarak ho family ko. Toh aap payment kab tak kar payengi?",
+      "start_time": 46.36,
+      "end_time": 51.37
+    },
+    {
+      "role": "caller",
+      "content": "Monday ko pakka. Ghar pahunch ke laptop se kar dungi.",
+      "start_time": 51.81,
+      "end_time": 56.25
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, Monday. Main ₹9,750 ka promise Monday ke liye record kar rahi hoon.",
+      "start_time": 57.6,
+      "end_time": 63.08
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"6031\", \"amount\": 9750, \"date\": \"coming Monday\"})",
+      "start_time": 63.42,
+      "end_time": 63.42,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "6031",
+          "amount": 9750,
+          "date": "coming Monday"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-91148\"}",
+      "start_time": 63.82,
+      "end_time": 63.82,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-91148"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Record ho gaya. Aap net banking ya app mein UPI, jo bhi convenient ho, use kar sakti hain.",
+      "start_time": 64.35,
+      "end_time": 71.1
+    },
+    {
+      "role": "caller",
+      "content": "Okay okay. Aur kuch?",
+      "start_time": 71.41,
+      "end_time": 73.22
+    },
+    {
+      "role": "agent",
+      "content": "Bas itna hi. Safe travel, Ayesha ji.",
+      "start_time": 74.16,
+      "end_time": 76.77
+    },
+    {
+      "role": "caller",
+      "content": "Thank you, bye.",
+      "start_time": 77.42,
+      "end_time": 78.94
+    }
+  ]
+}

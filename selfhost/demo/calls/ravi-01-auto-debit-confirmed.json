@@ -1,0 +1,74 @@
+{
+  "description": "Courtesy reminder in English. The customer confirms auto-debit is set up and the salary is in.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-01-auto-debit-confirmed",
+  "days_ago": 20,
+  "time": "10:20",
+  "duration_s": 46.4,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00059",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Arjun Nambiar",
+    "emi_amount": "₹12,500",
+    "emi_due_date": "5 December 2026",
+    "loan_last4": "4120"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good morning, this is Ravi from Kavyora Bank. Am I speaking with Arjun Nambiar?",
+      "start_time": 1.57,
+      "end_time": 7.12
+    },
+    {
+      "role": "caller",
+      "content": "Yes, speaking.",
+      "start_time": 7.52,
+      "end_time": 8.85
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Mr Nambiar. Just a courtesy reminder that your EMI of ₹12,500 for the loan ending 4120 is due on 5 December.",
+      "start_time": 10.18,
+      "end_time": 18.47
+    },
+    {
+      "role": "caller",
+      "content": "Right, yes. I've got auto-debit on that, it comes out of my salary account.",
+      "start_time": 18.88,
+      "end_time": 25.04
+    },
+    {
+      "role": "agent",
+      "content": "That's great. Please just keep ₹12,500 in that account before 5 December so the debit goes through.",
+      "start_time": 26.13,
+      "end_time": 32.79
+    },
+    {
+      "role": "caller",
+      "content": "Sure, my salary's already in, so no issue.",
+      "start_time": 33.57,
+      "end_time": 37.8
+    },
+    {
+      "role": "agent",
+      "content": "Perfect. Thank you for your time, Mr Nambiar. Have a good day.",
+      "start_time": 39.16,
+      "end_time": 43.89
+    },
+    {
+      "role": "caller",
+      "content": "You too, thanks.",
+      "start_time": 44.53,
+      "end_time": 45.79
+    }
+  ]
+}

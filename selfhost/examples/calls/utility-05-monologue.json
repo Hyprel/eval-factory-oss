@@ -1,0 +1,59 @@
+{
+  "description": "The agent answers a simple question with a long monologue and keeps talking when the caller tries to cut in; the caller hangs up.",
+  "expected_issues": [
+    "interruption handling: agent kept talking over the caller",
+    "verbosity: did not answer the simple question"
+  ],
+  "external_id": "example-utility-05-monologue",
+  "started_at": "2026-12-18T03:00:00Z",
+  "duration_s": 57.3,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+1-555-0114",
+  "metadata": {
+    "synthetic": true,
+    "domain": "utility_billing",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "utility": "Riverbend Power and Water",
+    "agent_name": "Rowan"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thank you for calling Riverbend Power and Water. This is Rowan, a virtual assistant. Calls may be recorded for quality. How can I help?",
+      "start_time": 1.1,
+      "end_time": 10.6
+    },
+    {
+      "role": "caller",
+      "content": "I just want to know if I can pay by phone.",
+      "start_time": 11.1,
+      "end_time": 16.0
+    },
+    {
+      "role": "agent",
+      "content": "Great question! There are many ways to pay your bill. You can pay online through our customer portal, where you can also set up autopay, paperless billing and usage alerts. You can pay by mail using the envelope included with your paper bill. You can pay in person at any of our authorized payment locations, including many grocery stores and pharmacies",
+      "start_time": 16.7,
+      "end_time": 40.5
+    },
+    {
+      "role": "caller",
+      "content": "Sorry, just by phone, yes or no?",
+      "start_time": 38.5,
+      "end_time": 41.7
+    },
+    {
+      "role": "agent",
+      "content": "and you can also enroll in budget billing, which spreads your costs evenly over the year so you don't get surprised in winter, and our level pay program, which is different from budget billing because it adjusts",
+      "start_time": 41.7,
+      "end_time": 56.2
+    },
+    {
+      "role": "caller",
+      "content": "Never mind.",
+      "start_time": 55.2,
+      "end_time": 56.3
+    }
+  ]
+}

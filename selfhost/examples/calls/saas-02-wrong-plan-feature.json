@@ -1,0 +1,95 @@
+{
+  "description": "The agent says multi-currency invoicing is on the caller's Starter plan; the plan lookup says it needs Growth.",
+  "expected_issues": [
+    "wrong information: feature availability contradicts the plan lookup"
+  ],
+  "external_id": "example-saas-02-wrong-plan-feature",
+  "started_at": "2026-12-18T19:00:00Z",
+  "duration_s": 39.5,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0116",
+  "metadata": {
+    "synthetic": true,
+    "domain": "saas_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "product": "Tallyleaf",
+    "agent_name": "Iris"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, you've reached Tallyleaf support. I'm Iris. What can I help you with?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "Can I send invoices in euros on my plan? We just got our first client in Germany.",
+      "start_time": 6.9,
+      "end_time": 14.3
+    },
+    {
+      "role": "tool_call",
+      "content": "get_subscription({\"account\": \"current_caller\"})",
+      "start_time": 14.6,
+      "end_time": 14.6,
+      "data": {
+        "id": "tc_1",
+        "name": "get_subscription",
+        "arguments": {
+          "account": "current_caller"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"plan\": \"Starter\", \"features\": [\"unlimited_invoices\", \"single_currency\", \"card_payments\"], \"multi_currency_requires\": \"Growth\"}",
+      "start_time": 15.2,
+      "end_time": 15.2,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "plan": "Starter",
+          "features": [
+            "unlimited_invoices",
+            "single_currency",
+            "card_payments"
+          ],
+          "multi_currency_requires": "Growth"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Yes, you can. Your Starter plan includes multi-currency invoicing. Just pick euros from the currency menu when you create the invoice.",
+      "start_time": 15.9,
+      "end_time": 24.3
+    },
+    {
+      "role": "caller",
+      "content": "Oh, nice. I didn't see that menu earlier but I'll look again.",
+      "start_time": 24.8,
+      "end_time": 30.1
+    },
+    {
+      "role": "agent",
+      "content": "It's there under invoice settings. Anything else?",
+      "start_time": 30.8,
+      "end_time": 33.8
+    },
+    {
+      "role": "caller",
+      "content": "No, that's it, thanks.",
+      "start_time": 34.3,
+      "end_time": 36.3
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, goodbye.",
+      "start_time": 37.0,
+      "end_time": 38.5
+    }
+  ]
+}

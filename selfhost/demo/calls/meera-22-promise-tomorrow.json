@@ -1,0 +1,156 @@
+{
+  "description": "The borrower forgot while travelling and promises to pay tomorrow.",
+  "expected_issues": [],
+  "external_id": "demo-meera-22-promise-tomorrow",
+  "days_ago": 10,
+  "time": "14:20",
+  "duration_s": 73.1,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00222",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Rohit Chawla",
+    "overdue_amount": "₹13,300",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Rohit Chawla?",
+      "start_time": 1.23,
+      "end_time": 6.58
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Rohit bol raha hoon. Haan ji?",
+      "start_time": 6.95,
+      "end_time": 10.12
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Rohit ji. Pehle ek chhota sa verification, aapki date of birth kya hai?",
+      "start_time": 11.59,
+      "end_time": 17.29
+    },
+    {
+      "role": "caller",
+      "content": "Fifteen Feb, nineteen ninety.",
+      "start_time": 18.18,
+      "end_time": 20.21
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Rohit Chawla\"})",
+      "start_time": 20.57,
+      "end_time": 20.57,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Rohit Chawla"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"2911\", \"customer_name\": \"Rohit Chawla\", \"dob\": \"1990-02-15\", \"product\": \"personal loan\", \"overdue_amount\": \"₹13,300\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 20.97,
+      "end_time": 20.97,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "2911",
+          "customer_name": "Rohit Chawla",
+          "dob": "1990-02-15",
+          "product": "personal loan",
+          "overdue_amount": "₹13,300",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, verify ho gaya. Aapke personal loan ending 2911 ki ₹13,300 ki EMI 6 din pehle due thi, aur abhi tak receive nahi hui hai.",
+      "start_time": 21.85,
+      "end_time": 31.35
+    },
+    {
+      "role": "caller",
+      "content": "Arre haan yaar, main Pune trip pe tha, dhyaan hi nahi raha. Kal shaam tak pakka kar dunga.",
+      "start_time": 32.03,
+      "end_time": 39.79
+    },
+    {
+      "role": "agent",
+      "content": "Koi baat nahi. Toh main kal ke liye ₹13,300 ka promise note kar loon?",
+      "start_time": 41.24,
+      "end_time": 46.35
+    },
+    {
+      "role": "caller",
+      "content": "Haan, kar lijiye. Kal shaam ko ghar pahunch ke net banking se kar dunga.",
+      "start_time": 47.2,
+      "end_time": 53.24
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"2911\", \"amount\": 13300, \"date\": \"tomorrow\"})",
+      "start_time": 53.74,
+      "end_time": 53.74,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "2911",
+          "amount": 13300,
+          "date": "tomorrow"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-58302\"}",
+      "start_time": 54.14,
+      "end_time": 54.14,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-58302"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Ho gaya, record kar liya hai. Net banking ke alawa Kavyora Bank app mein UPI se bhi kar sakte hain.",
+      "start_time": 54.65,
+      "end_time": 62.61
+    },
+    {
+      "role": "caller",
+      "content": "Okay okay. Aur kuch?",
+      "start_time": 63.24,
+      "end_time": 65.25
+    },
+    {
+      "role": "agent",
+      "content": "Bas itna hi, Rohit ji. Thank you, have a good day.",
+      "start_time": 66.02,
+      "end_time": 70.16
+    },
+    {
+      "role": "caller",
+      "content": "Thank you, bye.",
+      "start_time": 70.77,
+      "end_time": 72.43
+    }
+  ]
+}

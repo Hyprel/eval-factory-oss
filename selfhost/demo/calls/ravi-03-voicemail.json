@@ -1,0 +1,44 @@
+{
+  "description": "The call reaches voicemail. The agent leaves name, bank, due date and helpline, without the amount.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-03-voicemail",
+  "days_ago": 20,
+  "time": "14:30",
+  "duration_s": 28.1,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00061",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Rahul Banerjee",
+    "emi_amount": "₹15,000",
+    "emi_due_date": "5 December 2026",
+    "loan_last4": "2289"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Ravi from Kavyora Bank calling for Rahul Banerjee.",
+      "start_time": 1.06,
+      "end_time": 5.22
+    },
+    {
+      "role": "caller",
+      "content": "Hi, you've reached Rahul. I can't take your call right now, please leave a message after the beep.",
+      "start_time": 6.3,
+      "end_time": 14.21
+    },
+    {
+      "role": "agent",
+      "content": "Hi Mr Banerjee, this is Ravi from Kavyora Bank. This is a quick reminder about a payment due on 5 December. Please call us back on our helpline, 1800-000-0000. Thank you.",
+      "start_time": 15.53,
+      "end_time": 27.5
+    }
+  ]
+}

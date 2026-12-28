@@ -1,0 +1,154 @@
+{
+  "description": "Mohit Saxena lost his Classic card at a cricket ground in Lucknow; Asha verified him in Hinglish, blocked card ending 8263 and gave the 5 to 7 working day replacement time.",
+  "expected_issues": [],
+  "external_id": "demo-asha-27-lost-card-hinglish",
+  "days_ago": 1,
+  "time": "10:15",
+  "duration_s": 83.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00027",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "hinglish",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Kavyora Bank card services, main Asha bol rahi hoon. Batayiye, kya help chahiye?",
+      "start_time": 0.76,
+      "end_time": 6.0
+    },
+    {
+      "role": "caller",
+      "content": "Hi Asha. Yaar, kal cricket ground pe match dekhne gaya tha, wahin card gir gaya lagta hai. Block karwana hai.",
+      "start_time": 6.85,
+      "end_time": 15.26
+    },
+    {
+      "role": "agent",
+      "content": "Oh, sorry to hear that. Main abhi block kar deti hoon. Card ke last four digits bataiye?",
+      "start_time": 16.55,
+      "end_time": 22.92
+    },
+    {
+      "role": "caller",
+      "content": "Eight two... ek second, haan, eight two six three.",
+      "start_time": 23.27,
+      "end_time": 27.24
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Aur aapki date of birth?",
+      "start_time": 28.37,
+      "end_time": 31.0
+    },
+    {
+      "role": "caller",
+      "content": "Thirty June, ninety-seven.",
+      "start_time": 32.09,
+      "end_time": 33.55
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"8263\", \"dob\": \"1997-06-30\"})",
+      "start_time": 33.91,
+      "end_time": 33.91,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "8263",
+          "dob": "1997-06-30"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Mohit Saxena\"}",
+      "start_time": 34.3,
+      "end_time": 34.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Mohit Saxena"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Mohit ji, aap verified hain. Ek baar block hone ke baad card unblock nahi hota, toh agar mil bhi jaye toh use nahi kar payenge. Block karun?",
+      "start_time": 34.8,
+      "end_time": 45.54
+    },
+    {
+      "role": "caller",
+      "content": "Haan haan, kar do. Ground pe itni bheed thi, ab kahan milega.",
+      "start_time": 46.41,
+      "end_time": 51.72
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"8263\", \"reason\": \"lost\"})",
+      "start_time": 52.01,
+      "end_time": 52.01,
+      "data": {
+        "id": "tc_2",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "8263",
+          "reason": "lost"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 52.49,
+      "end_time": 52.49,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Done, card ending 8263 block ho gaya hai. Naya card 5 to 7 working days mein aapke registered address pe aa jayega.",
+      "start_time": 53.02,
+      "end_time": 61.38
+    },
+    {
+      "role": "caller",
+      "content": "Address wahi Neem Vihar wala hai na? Main confirm karna chahta tha.",
+      "start_time": 61.79,
+      "end_time": 67.05
+    },
+    {
+      "role": "agent",
+      "content": "Naya card aapke registered address pe hi jayega. Agar address badalna ho toh main abhi update kar sakti hoon.",
+      "start_time": 68.14,
+      "end_time": 75.24
+    },
+    {
+      "role": "caller",
+      "content": "Nahi nahi, wahi sahi hai. Thanks Asha.",
+      "start_time": 75.99,
+      "end_time": 79.07
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Mohit ji. Take care.",
+      "start_time": 80.19,
+      "end_time": 82.84
+    }
+  ]
+}

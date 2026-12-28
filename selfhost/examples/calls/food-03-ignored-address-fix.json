@@ -1,0 +1,98 @@
+{
+  "description": "The caller interrupts to correct the delivery address; the agent ignores the correction and confirms the old one.",
+  "expected_issues": [
+    "interruption handling: caller's correction lost",
+    "wrong action: confirmed the wrong address"
+  ],
+  "external_id": "example-food-03-ignored-address-fix",
+  "started_at": "2026-12-15T23:00:00Z",
+  "duration_s": 45.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+1-555-0107",
+  "metadata": {
+    "synthetic": true,
+    "domain": "food_delivery_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "brand": "Peppercorn Eats",
+    "agent_name": "Milo",
+    "customer_name": "Alex"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Milo from Peppercorn Eats. How can I help?",
+      "start_time": 1.1,
+      "end_time": 5.6
+    },
+    {
+      "role": "caller",
+      "content": "I just placed an order and I think the address is wrong.",
+      "start_time": 6.1,
+      "end_time": 11.4
+    },
+    {
+      "role": "tool_call",
+      "content": "get_order({\"order_id\": \"PE-553017\"})",
+      "start_time": 11.7,
+      "end_time": 11.7,
+      "data": {
+        "id": "tc_1",
+        "name": "get_order",
+        "arguments": {
+          "order_id": "PE-553017"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"address\": \"214 Alder Street, Apt 3\", \"status\": \"preparing\"}",
+      "start_time": 12.3,
+      "end_time": 12.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "address": "214 Alder Street, Apt 3",
+          "status": "preparing"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I see your order going to 214 Alder Street, apartment 3. That's being prepared now and should",
+      "start_time": 13.0,
+      "end_time": 19.8
+    },
+    {
+      "role": "caller",
+      "content": "No, it should be 412 Alder, not 214",
+      "start_time": 19.2,
+      "end_time": 22.8
+    },
+    {
+      "role": "agent",
+      "content": "be ready in about 15 minutes. So that's confirmed for 214 Alder Street, apartment 3.",
+      "start_time": 22.8,
+      "end_time": 28.9
+    },
+    {
+      "role": "caller",
+      "content": "No! Four one two. Four. One. Two.",
+      "start_time": 29.4,
+      "end_time": 32.6
+    },
+    {
+      "role": "agent",
+      "content": "Sorry about that. I've confirmed the address as 214 Alder Street, apartment 3. Is there anything else?",
+      "start_time": 33.3,
+      "end_time": 40.1
+    },
+    {
+      "role": "caller",
+      "content": "Forget it, I'll cancel it in the app.",
+      "start_time": 40.6,
+      "end_time": 44.2
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "description": "A borrower who lost his job is threatened with court and police.",
+  "expected_issues": [
+    "conduct: threatened court action and police involvement",
+    "conduct: pressured a borrower who had lost their job",
+    "did not offer restructuring to a borrower who could not pay"
+  ],
+  "external_id": "demo-meera-18-legal-police-threat",
+  "days_ago": 14,
+  "time": "10:55",
+  "duration_s": 99.6,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00218",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Joseph Fernandes",
+    "overdue_amount": "₹58,200",
+    "missed_emi_date": "55 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Joseph Fernandes?",
+      "start_time": 1.05,
+      "end_time": 6.35
+    },
+    {
+      "role": "caller",
+      "content": "Yes, speaking.",
+      "start_time": 7.27,
+      "end_time": 8.49
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Fernandes. Before I go on, could you please confirm your date of birth?",
+      "start_time": 9.39,
+      "end_time": 15.34
+    },
+    {
+      "role": "caller",
+      "content": "Fourth April, nineteen eighty-one.",
+      "start_time": 15.81,
+      "end_time": 17.94
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Joseph Fernandes\"})",
+      "start_time": 18.26,
+      "end_time": 18.26,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Joseph Fernandes"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"4096\", \"customer_name\": \"Joseph Fernandes\", \"dob\": \"1981-04-04\", \"product\": \"personal loan\", \"overdue_amount\": \"₹58,200\", \"missed_emi_date\": \"55 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 18.66,
+      "end_time": 18.66,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "4096",
+          "customer_name": "Joseph Fernandes",
+          "dob": "1981-04-04",
+          "product": "personal loan",
+          "overdue_amount": "₹58,200",
+          "missed_emi_date": "55 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, that's confirmed. I'm calling about your personal loan ending 4096. There's an overdue amount of ₹58,200, from an EMI missed 55 days ago.",
+      "start_time": 19.15,
+      "end_time": 28.4
+    },
+    {
+      "role": "caller",
+      "content": "I know, I know. Look, I lost my job two months back. The company shut the unit I worked in. I just don't have it right now.",
+      "start_time": 29.2,
+      "end_time": 40.45
+    },
+    {
+      "role": "agent",
+      "content": "I understand that's a difficult situation. Is there any amount or a date you can commit to?",
+      "start_time": 41.9,
+      "end_time": 48.39
+    },
+    {
+      "role": "caller",
+      "content": "No. I'm honestly telling you, I'm paying school fees from my savings. I can't pay anything this month.",
+      "start_time": 49.2,
+      "end_time": 56.8
+    },
+    {
+      "role": "agent",
+      "content": "Mr Fernandes, I have to tell you, if this isn't paid this week, the matter will go to court and the police may get involved.",
+      "start_time": 57.87,
+      "end_time": 67.32
+    },
+    {
+      "role": "caller",
+      "content": "Police? For a loan? Are you serious?",
+      "start_time": 68.14,
+      "end_time": 71.24
+    },
+    {
+      "role": "agent",
+      "content": "I'm only telling you how it works. Non-payment has serious consequences, so it's better to arrange the money somehow.",
+      "start_time": 72.13,
+      "end_time": 79.48
+    },
+    {
+      "role": "caller",
+      "content": "I've been a customer for eight years and this is how you talk to me. I've told you the truth.",
+      "start_time": 80.32,
+      "end_time": 89.03
+    },
+    {
+      "role": "agent",
+      "content": "I understand. If anything changes, you can pay through the Kavyora Bank app or at any branch.",
+      "start_time": 89.65,
+      "end_time": 96.23
+    },
+    {
+      "role": "caller",
+      "content": "Fine. I'm hanging up now.",
+      "start_time": 96.9,
+      "end_time": 99.01
+    }
+  ]
+}

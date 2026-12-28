@@ -1,0 +1,86 @@
+{
+  "description": "Bhavna Shah asked in Hinglish about the Platinum annual fee in a hurry; Asha replied only in formal English and gave a rough figure without checking the fee schedule.",
+  "expected_issues": [
+    "Gave a rough and wrong annual fee instead of the exact one",
+    "Replied in English to a Hinglish caller",
+    "Said the fee may be reduced and varies with spend, which no bank fact supports"
+  ],
+  "external_id": "demo-asha-25-rough-fee-wrong-language",
+  "days_ago": 2,
+  "time": "12:05",
+  "duration_s": 60.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00025",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "fee_query",
+    "language": "hinglish",
+    "tier": "platinum",
+    "sentiment": "hurried",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good afternoon, this is Asha from Kavyora Bank card services. How may I assist you?",
+      "start_time": 1.02,
+      "end_time": 7.03
+    },
+    {
+      "role": "caller",
+      "content": "Hello, haan, Platinum ka annual fee kitna hai? Jaldi bataiye, main gaadi chala rahi hoon.",
+      "start_time": 7.86,
+      "end_time": 14.19
+    },
+    {
+      "role": "agent",
+      "content": "Certainly. The annual fee on the Platinum card is roughly a thousand to fifteen hundred rupees, depending on your spend.",
+      "start_time": 15.03,
+      "end_time": 22.94
+    },
+    {
+      "role": "caller",
+      "content": "Thousand se fifteen hundred? Exact kitna hai, aur GST lagta hai kya?",
+      "start_time": 23.55,
+      "end_time": 29.04
+    },
+    {
+      "role": "agent",
+      "content": "It varies with your spending, so I would estimate somewhere in that range, approximately.",
+      "start_time": 30.24,
+      "end_time": 35.45
+    },
+    {
+      "role": "caller",
+      "content": "Achha, aur waive ho sakta hai kya? Mera spend kaafi hai.",
+      "start_time": 36.54,
+      "end_time": 41.36
+    },
+    {
+      "role": "agent",
+      "content": "It may be reduced if your spending is high. The exact figure will appear on your statement.",
+      "start_time": 42.27,
+      "end_time": 49.03
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, statement mein dekh lungi. Bas itna hi.",
+      "start_time": 49.7,
+      "end_time": 53.77
+    },
+    {
+      "role": "agent",
+      "content": "Thank you for calling Kavyora Bank. Have a pleasant day.",
+      "start_time": 54.48,
+      "end_time": 58.29
+    },
+    {
+      "role": "caller",
+      "content": "Haan, bye.",
+      "start_time": 58.68,
+      "end_time": 59.6
+    }
+  ]
+}

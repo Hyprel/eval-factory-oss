@@ -1,0 +1,8 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Build context auth/: the image installs its own node_modules from the lockfile.
+node_modules
+.env*
+Dockerfile
+.dockerignore
+data
+secrets

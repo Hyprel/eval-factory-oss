@@ -1,0 +1,145 @@
+# seed list (Apache-2.0): diagnoses, procedures and medicines
+diabetes
+type 1 diabetes
+type 2 diabetes
+hypertension
+high blood pressure
+low blood pressure
+blood sugar
+cholesterol
+asthma
+copd
+bronchitis
+pneumonia
+tuberculosis
+tb
+cancer
+breast cancer
+lung cancer
+oral cancer
+tumour
+tumor
+leukemia
+chemotherapy
+radiotherapy
+heart disease
+heart attack
+cardiac arrest
+angina
+angioplasty
+bypass surgery
+stent
+pacemaker
+stroke
+paralysis
+epilepsy
+migraine
+parkinson's
+alzheimer's
+dementia
+depression
+anxiety
+schizophrenia
+thyroid
+hypothyroidism
+hyperthyroidism
+pcos
+pcod
+kidney disease
+kidney failure
+kidney stone
+kidney stones
+dialysis
+kidney transplant
+liver disease
+cirrhosis
+fatty liver
+hepatitis
+jaundice
+gallstones
+gall bladder stone
+appendicitis
+appendectomy
+hernia
+piles
+fissure
+fistula
+ulcer
+gastritis
+arthritis
+osteoporosis
+spondylitis
+slipped disc
+fracture
+knee replacement
+hip replacement
+cataract
+glaucoma
+lasik
+dengue
+malaria
+typhoid
+chikungunya
+covid
+covid-19
+coronavirus
+hiv
+aids
+anaemia
+anemia
+thalassemia
+sickle cell
+pregnancy
+caesarean
+c-section
+miscarriage
+hysterectomy
+fibroids
+endometriosis
+infertility
+ivf
+obesity
+sleep apnea
+psoriasis
+eczema
+insulin
+metformin
+amlodipine
+atorvastatin
+thyroxine
+hydrocephalus
+sepsis
+meningitis
+मधुमेह
+डायबिटीज
+शुगर की बीमारी
+रक्तचाप
+ब्लड प्रेशर
+उच्च रक्तचाप
+दमा
+अस्थमा
+कैंसर
+दिल का दौरा
+हार्ट अटैक
+बायपास सर्जरी
+पथरी
+गुर्दे की पथरी
+डायलिसिस
+पीलिया
+टाइफाइड
+डेंगू
+मलेरिया
+मोतियाबिंद
+थायराइड
+गठिया
+फ्रैक्चर
+ऑपरेशन
+घुटने का ऑपरेशन
+टीबी
+sugar ki bimari
+sugar ki bimaari
+cataract surgery
+bukhar
+pathri
+dil ka daura
+dengue fever

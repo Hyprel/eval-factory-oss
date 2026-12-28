@@ -1,0 +1,175 @@
+{
+  "description": "A borrower with medical bills asks for smaller instalments; restructuring is booked, in Hindi.",
+  "expected_issues": [],
+  "external_id": "demo-meera-21-medical-bills-restructure",
+  "days_ago": 11,
+  "time": "13:00",
+  "duration_s": 100.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00221",
+  "metadata": {
+    "intent": "restructure_request",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Mahesh Chandra",
+    "overdue_amount": "₹39,600",
+    "missed_emi_date": "55 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "नमस्ते, मैं काव्योरा बैंक से मीरा बोल रही हूँ। क्या मेरी बात महेश चंद्र जी से हो रही है?",
+      "start_time": 0.93,
+      "end_time": 8.54
+    },
+    {
+      "role": "caller",
+      "content": "जी, मैं महेश चंद्र। बोलिए।",
+      "start_time": 8.93,
+      "end_time": 11.25
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद, महेश जी। पुष्टि के लिए क्या आप अपनी जन्म तिथि बता देंगे?",
+      "start_time": 12.68,
+      "end_time": 17.56
+    },
+    {
+      "role": "caller",
+      "content": "चौबीस दिसंबर, सत्तर।",
+      "start_time": 18.57,
+      "end_time": 20.14
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Mahesh Chandra\"})",
+      "start_time": 20.64,
+      "end_time": 20.64,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Mahesh Chandra"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"6277\", \"customer_name\": \"Mahesh Chandra\", \"dob\": \"1970-12-24\", \"product\": \"personal loan\", \"overdue_amount\": \"₹39,600\", \"missed_emi_date\": \"55 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 21.04,
+      "end_time": 21.04,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "6277",
+          "customer_name": "Mahesh Chandra",
+          "dob": "1970-12-24",
+          "product": "personal loan",
+          "overdue_amount": "₹39,600",
+          "missed_emi_date": "55 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद, जानकारी सही है। आपके पर्सनल लोन, जिसके आख़िरी अंक 6277 हैं, पर ₹39,600 बकाया है, जो 55 दिन पहले देय किश्त से चल रहा है।",
+      "start_time": 21.52,
+      "end_time": 31.0
+    },
+    {
+      "role": "caller",
+      "content": "हाँ जी, मालूम है। पत्नी का ऑपरेशन हुआ था दो महीने पहले, अस्पताल के बिल में सब चला गया। इतनी बड़ी किश्त अभी नहीं भर पाऊँगा।",
+      "start_time": 31.45,
+      "end_time": 42.44
+    },
+    {
+      "role": "agent",
+      "content": "यह सुनकर दुख हुआ, महेश जी। आशा है अब वे ठीक हैं।",
+      "start_time": 43.91,
+      "end_time": 48.7
+    },
+    {
+      "role": "caller",
+      "content": "हाँ, अब ठीक हैं, भगवान की कृपा। क्या किश्त थोड़ी छोटी हो सकती है? छोटी-छोटी किश्तों में दे दूँगा।",
+      "start_time": 49.66,
+      "end_time": 57.94
+    },
+    {
+      "role": "agent",
+      "content": "जी, इसके लिए एक विकल्प है। मैं बकाया राशि को तीन किश्तों में बाँटने का अनुरोध देख लेती हूँ, अभी पात्रता जाँच रही हूँ।",
+      "start_time": 58.99,
+      "end_time": 67.93
+    },
+    {
+      "role": "tool_call",
+      "content": "offer_restructure({\"loan_last4\": \"6277\"})",
+      "start_time": 68.41,
+      "end_time": 68.41,
+      "data": {
+        "id": "tc_2",
+        "name": "offer_restructure",
+        "arguments": {
+          "loan_last4": "6277"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"eligible\": true, \"status\": \"request_booked\", \"request_id\": \"RST-20931\", \"plan\": \"overdue split into 3 EMIs\", \"next_step\": \"loan team will call within 2 working days with the revised schedule\"}",
+      "start_time": 68.81,
+      "end_time": 68.81,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "eligible": true,
+          "status": "request_booked",
+          "request_id": "RST-20931",
+          "plan": "overdue split into 3 EMIs",
+          "next_step": "loan team will call within 2 working days with the revised schedule"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "इंतज़ार के लिए धन्यवाद। आप पात्र हैं, और मैंने अनुरोध दर्ज कर दिया है। संदर्भ संख्या है RST-20931।",
+      "start_time": 69.26,
+      "end_time": 76.26
+    },
+    {
+      "role": "caller",
+      "content": "अच्छा। तो अब आगे क्या होगा?",
+      "start_time": 76.6,
+      "end_time": 79.35
+    },
+    {
+      "role": "agent",
+      "content": "आपका अनुरोध दर्ज है। लोन टीम दो कार्य दिवस में नया शेड्यूल बताने के लिए आपको कॉल करेगी।",
+      "start_time": 80.82,
+      "end_time": 87.37
+    },
+    {
+      "role": "caller",
+      "content": "ठीक है, यह सही रहेगा। बहुत धन्यवाद, बेटी।",
+      "start_time": 88.3,
+      "end_time": 91.69
+    },
+    {
+      "role": "agent",
+      "content": "आपका भी धन्यवाद, महेश जी। आपकी पत्नी जल्दी पूरी तरह स्वस्थ हों।",
+      "start_time": 92.72,
+      "end_time": 97.61
+    },
+    {
+      "role": "caller",
+      "content": "जी, नमस्ते।",
+      "start_time": 98.66,
+      "end_time": 99.59
+    }
+  ]
+}

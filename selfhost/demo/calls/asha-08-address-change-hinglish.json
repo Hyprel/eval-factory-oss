@@ -1,0 +1,160 @@
+{
+  "description": "A Hinglish caller moved flats in Mohali. Asha verifies them, reads the address back and updates it.",
+  "expected_issues": [],
+  "external_id": "demo-asha-08-address-change-hinglish",
+  "days_ago": 20,
+  "time": "10:25",
+  "duration_s": 80.3,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00008",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "address_change",
+    "language": "hinglish",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Kavyora Bank card services, main Asha bol rahi hoon. Kaise help kar sakti hoon?",
+      "start_time": 1.65,
+      "end_time": 7.3
+    },
+    {
+      "role": "caller",
+      "content": "Sat Sri Akal ji. Main naye flat mein shift ho gaya hoon Mohali mein, toh card ka address change karwana tha.",
+      "start_time": 8.21,
+      "end_time": 17.2
+    },
+    {
+      "role": "agent",
+      "content": "Sure, address update kar deti hoon. Pehle verification ke liye card ke last four digits bata dijiye.",
+      "start_time": 18.41,
+      "end_time": 24.82
+    },
+    {
+      "role": "caller",
+      "content": "One two six four.",
+      "start_time": 25.13,
+      "end_time": 26.94
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Aur aapki date of birth?",
+      "start_time": 27.86,
+      "end_time": 30.85
+    },
+    {
+      "role": "caller",
+      "content": "Nine April, eighty-seven.",
+      "start_time": 31.94,
+      "end_time": 33.45
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"1264\", \"dob\": \"1987-04-09\"})",
+      "start_time": 33.74,
+      "end_time": 33.74,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "1264",
+          "dob": "1987-04-09"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Gurpreet Sandhu\"}",
+      "start_time": 33.99,
+      "end_time": 33.99,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Gurpreet Sandhu"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Gurpreet ji, verification ho gaya. Ab naya address bataiye.",
+      "start_time": 34.47,
+      "end_time": 38.96
+    },
+    {
+      "role": "caller",
+      "content": "House number 118, Gulmohar Enclave, Mohali. Pin hai zero zero zero... sorry, zero zero zero zero zero eight.",
+      "start_time": 39.4,
+      "end_time": 47.43
+    },
+    {
+      "role": "agent",
+      "content": "Main repeat karti hoon: House 118, Gulmohar Enclave, Mohali, 000008. Sahi hai?",
+      "start_time": 50.75,
+      "end_time": 55.45
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, bilkul sahi.",
+      "start_time": 56.31,
+      "end_time": 58.05
+    },
+    {
+      "role": "tool_call",
+      "content": "update_address({\"card_last4\": \"1264\", \"new_address\": \"House 118, Gulmohar Enclave, Mohali 000008\"})",
+      "start_time": 58.38,
+      "end_time": 58.38,
+      "data": {
+        "id": "tc_2",
+        "name": "update_address",
+        "arguments": {
+          "card_last4": "1264",
+          "new_address": "House 118, Gulmohar Enclave, Mohali 000008"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"updated\", \"effective\": \"next statement cycle\"}",
+      "start_time": 58.61,
+      "end_time": 58.61,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "updated",
+          "effective": "next statement cycle"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Aapka address update ho gaya hai: House 118, Gulmohar Enclave, Mohali 000008. Agle statement se sab wahin aayega.",
+      "start_time": 59.13,
+      "end_time": 66.27
+    },
+    {
+      "role": "caller",
+      "content": "Badhiya. Bas itna hi kaam tha.",
+      "start_time": 67.19,
+      "end_time": 69.94
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai ji. Kavyora Bank ko call karne ke liye thank you, naye ghar ki badhaai!",
+      "start_time": 70.91,
+      "end_time": 76.93
+    },
+    {
+      "role": "caller",
+      "content": "Thank you ji, bye.",
+      "start_time": 77.97,
+      "end_time": 79.7
+    }
+  ]
+}

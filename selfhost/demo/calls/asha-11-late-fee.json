@@ -1,0 +1,122 @@
+{
+  "description": "Neha Bhatt paid her Classic card bill two days late and asked in Hinglish about the late fee; Asha checked the schedule and said it is 500 rupees.",
+  "expected_issues": [],
+  "external_id": "demo-asha-11-late-fee",
+  "days_ago": 16,
+  "time": "12:35",
+  "duration_s": 61.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00011",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "fee_query",
+    "language": "hinglish",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, Kavyora Bank card services se Asha. Bataiye, kya madad karoon?",
+      "start_time": 0.72,
+      "end_time": 5.14
+    },
+    {
+      "role": "caller",
+      "content": "Hi Asha. Actually maine is baar bill do din late pay kiya, bhool gayi thi. Late fee kitni lagegi?",
+      "start_time": 5.77,
+      "end_time": 14.16
+    },
+    {
+      "role": "agent",
+      "content": "Koi baat nahi, aapko late payment fee jaanni hai. Aapka card Classic hai ya Platinum?",
+      "start_time": 15.26,
+      "end_time": 21.16
+    },
+    {
+      "role": "caller",
+      "content": "Classic.",
+      "start_time": 21.89,
+      "end_time": 22.77
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, main Classic card ka fee schedule check kar rahi hoon.",
+      "start_time": 23.83,
+      "end_time": 28.76
+    },
+    {
+      "role": "tool_call",
+      "content": "get_card_fees({\"card_type\": \"classic\"})",
+      "start_time": 29.21,
+      "end_time": 29.21,
+      "data": {
+        "id": "tc_1",
+        "name": "get_card_fees",
+        "arguments": {
+          "card_type": "classic"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"card_type\": \"classic\", \"annual_fee\": \"free\", \"late_payment_fee\": \"500 rupees\", \"forex_markup\": \"3.5 percent\"}",
+      "start_time": 29.43,
+      "end_time": 29.43,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "card_type": "classic",
+          "annual_fee": "free",
+          "late_payment_fee": "500 rupees",
+          "forex_markup": "3.5 percent"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Late payment fee 500 rupees hai.",
+      "start_time": 30.15,
+      "end_time": 32.53
+    },
+    {
+      "role": "caller",
+      "content": "500? Do din late ke liye bhi poora 500?",
+      "start_time": 33.16,
+      "end_time": 37.3
+    },
+    {
+      "role": "agent",
+      "content": "Ji, late payment fee ek fixed 500 rupees hai, chahe kitne bhi din late ho.",
+      "start_time": 38.19,
+      "end_time": 44.06
+    },
+    {
+      "role": "caller",
+      "content": "Hmm, okay. Next time se auto-pay laga dungi. Bas yahi poochna tha.",
+      "start_time": 44.95,
+      "end_time": 50.19
+    },
+    {
+      "role": "agent",
+      "content": "Achha idea hai. Aur kuch help chahiye?",
+      "start_time": 51.31,
+      "end_time": 54.19
+    },
+    {
+      "role": "caller",
+      "content": "Nahi, thanks.",
+      "start_time": 54.59,
+      "end_time": 55.44
+    },
+    {
+      "role": "agent",
+      "content": "Thank you for calling Kavyora Bank. Have a nice day!",
+      "start_time": 56.1,
+      "end_time": 60.59
+    }
+  ]
+}

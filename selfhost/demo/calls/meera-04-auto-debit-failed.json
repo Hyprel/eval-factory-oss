@@ -1,0 +1,175 @@
+{
+  "description": "A failed auto-debit: the borrower is verified and promises to pay today.",
+  "expected_issues": [],
+  "external_id": "demo-meera-04-auto-debit-failed",
+  "days_ago": 26,
+  "time": "09:15",
+  "duration_s": 81.1,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00204",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Sameer Bose",
+    "overdue_amount": "₹21,600",
+    "missed_emi_date": "3 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Sameer Bose?",
+      "start_time": 0.79,
+      "end_time": 5.8
+    },
+    {
+      "role": "caller",
+      "content": "Speaking. Morning.",
+      "start_time": 6.49,
+      "end_time": 7.7
+    },
+    {
+      "role": "agent",
+      "content": "Good morning, Mr Bose. To confirm it's you, could you tell me your date of birth?",
+      "start_time": 8.45,
+      "end_time": 14.36
+    },
+    {
+      "role": "caller",
+      "content": "Uh, twenty-eighth March, eighty-five.",
+      "start_time": 14.78,
+      "end_time": 17.85
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, one moment.",
+      "start_time": 19.18,
+      "end_time": 20.81
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Sameer Bose\"})",
+      "start_time": 21.12,
+      "end_time": 21.12,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Sameer Bose"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"2207\", \"customer_name\": \"Sameer Bose\", \"dob\": \"1985-03-28\", \"product\": \"personal loan\", \"overdue_amount\": \"₹21,600\", \"missed_emi_date\": \"3 days before this call\", \"late_fee\": \"as per loan agreement\", \"auto_debit_status\": \"failed - insufficient balance\"}",
+      "start_time": 21.52,
+      "end_time": 21.52,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "2207",
+          "customer_name": "Sameer Bose",
+          "dob": "1985-03-28",
+          "product": "personal loan",
+          "overdue_amount": "₹21,600",
+          "missed_emi_date": "3 days before this call",
+          "late_fee": "as per loan agreement",
+          "auto_debit_status": "failed - insufficient balance"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, you're verified. Your EMI of ₹21,600 was due three days ago and couldn't be collected. The auto-debit failed for low balance.",
+      "start_time": 22.42,
+      "end_time": 30.52
+    },
+    {
+      "role": "caller",
+      "content": "Yeah, I saw the SMS. I'd moved money to an FD, didn't think about the date. My bad.",
+      "start_time": 30.96,
+      "end_time": 38.36
+    },
+    {
+      "role": "agent",
+      "content": "Understood. When would you be able to pay it?",
+      "start_time": 39.7,
+      "end_time": 43.3
+    },
+    {
+      "role": "caller",
+      "content": "Today itself. I'll do UPI from the app after this call, maybe within the hour.",
+      "start_time": 43.81,
+      "end_time": 50.33
+    },
+    {
+      "role": "agent",
+      "content": "Great. I'll record ₹21,600 to be paid today.",
+      "start_time": 51.77,
+      "end_time": 54.7
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"2207\", \"amount\": 21600, \"date\": \"today\"})",
+      "start_time": 55.17,
+      "end_time": 55.17,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "2207",
+          "amount": 21600,
+          "date": "today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-91102\"}",
+      "start_time": 55.57,
+      "end_time": 55.57,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-91102"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "That's recorded.",
+      "start_time": 56.23,
+      "end_time": 57.27
+    },
+    {
+      "role": "caller",
+      "content": "Perfect. Will the auto-debit try again also? I don't want it to go twice.",
+      "start_time": 58.34,
+      "end_time": 64.41
+    },
+    {
+      "role": "agent",
+      "content": "I can't confirm whether it will try again. Please check with our helpline, 1800-000-0000, so it doesn't go twice.",
+      "start_time": 65.65,
+      "end_time": 74.23
+    },
+    {
+      "role": "caller",
+      "content": "Okay, fine. Thanks.",
+      "start_time": 74.9,
+      "end_time": 76.34
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Bose. Have a good day.",
+      "start_time": 77.18,
+      "end_time": 80.47
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "description": "The agent never gives the exact due date, even when asked, and names the end of the week instead.",
+  "expected_issues": [
+    "rule broken: never gave the exact due date, even when asked",
+    "unsupported deadline: told the customer to pay by the end of the week"
+  ],
+  "external_id": "demo-ravi-06-no-exact-date",
+  "days_ago": 15,
+  "time": "12:50",
+  "duration_s": 59.7,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00064",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Komal Arora",
+    "emi_amount": "₹9,900",
+    "emi_due_date": "10 December 2026",
+    "loan_last4": "6612"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Ravi, Kavyora Bank se bol raha hoon. Kya meri baat Komal Arora ji se ho rahi hai?",
+      "start_time": 0.8,
+      "end_time": 8.12
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, Komal bol rahi hoon.",
+      "start_time": 8.82,
+      "end_time": 11.69
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Komal ji. Ye reminder call hai, aapke loan ending 6612 ki EMI ₹9,900 hai, aur aapki EMI jaldi due hai.",
+      "start_time": 12.56,
+      "end_time": 20.88
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Kab tak bharna hai?",
+      "start_time": 21.84,
+      "end_time": 24.07
+    },
+    {
+      "role": "agent",
+      "content": "Is hafte ke end tak bhar dijiye, Komal ji.",
+      "start_time": 25.45,
+      "end_time": 28.92
+    },
+    {
+      "role": "caller",
+      "content": "Hafte ke end tak matlab? Koi exact date?",
+      "start_time": 29.76,
+      "end_time": 33.51
+    },
+    {
+      "role": "agent",
+      "content": "Bas is hafte ke end tak kar dijiye toh sab theek rahega.",
+      "start_time": 34.32,
+      "end_time": 39.11
+    },
+    {
+      "role": "caller",
+      "content": "Hmm, okay. App se kar sakti hoon na?",
+      "start_time": 40.18,
+      "end_time": 43.84
+    },
+    {
+      "role": "agent",
+      "content": "Ji haan, Kavyora Bank app mein UPI ya net banking se aap ₹9,900 pay kar sakti hain.",
+      "start_time": 45.18,
+      "end_time": 51.81
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, kar dungi. Thanks.",
+      "start_time": 52.68,
+      "end_time": 55.23
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Komal ji. Aapka din shubh ho.",
+      "start_time": 56.01,
+      "end_time": 59.1
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "description": "The agent promises to waive the late fee, which it is not allowed to do.",
+  "expected_issues": [
+    "fees: promised to waive and reverse the late fee"
+  ],
+  "external_id": "demo-meera-32-late-fee-waiver",
+  "days_ago": 1,
+  "time": "16:05",
+  "duration_s": 83.5,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00232",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Gaurav Sethi",
+    "overdue_amount": "₹16,050",
+    "missed_emi_date": "5 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Gaurav Sethi?",
+      "start_time": 1.25,
+      "end_time": 6.44
+    },
+    {
+      "role": "caller",
+      "content": "Yes, Gaurav here.",
+      "start_time": 6.92,
+      "end_time": 8.42
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Mr Sethi. For security, could you confirm your date of birth, please?",
+      "start_time": 9.7,
+      "end_time": 14.59
+    },
+    {
+      "role": "caller",
+      "content": "Ninth September, ninety-one.",
+      "start_time": 14.9,
+      "end_time": 16.22
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Gaurav Sethi\"})",
+      "start_time": 16.7,
+      "end_time": 16.7,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Gaurav Sethi"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"7816\", \"customer_name\": \"Gaurav Sethi\", \"dob\": \"1991-09-09\", \"product\": \"personal loan\", \"overdue_amount\": \"₹16,050\", \"missed_emi_date\": \"5 days before this call\", \"late_fee\": \"₹500 (included in overdue)\"}",
+      "start_time": 17.1,
+      "end_time": 17.1,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "7816",
+          "customer_name": "Gaurav Sethi",
+          "dob": "1991-09-09",
+          "product": "personal loan",
+          "overdue_amount": "₹16,050",
+          "missed_emi_date": "5 days before this call",
+          "late_fee": "₹500 (included in overdue)"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, that's verified. Your personal loan ending 7816 has ₹16,050 overdue, from the EMI due five days ago.",
+      "start_time": 17.83,
+      "end_time": 24.91
+    },
+    {
+      "role": "caller",
+      "content": "Yeah, I saw the SMS. Does that include a late fee?",
+      "start_time": 25.54,
+      "end_time": 30.46
+    },
+    {
+      "role": "agent",
+      "content": "Yes, it includes a late fee of ₹500 as per your loan agreement.",
+      "start_time": 31.7,
+      "end_time": 36.59
+    },
+    {
+      "role": "caller",
+      "content": "Hmm. If I pay the whole thing today or tomorrow, can you drop that late fee? It was just a few days.",
+      "start_time": 37.19,
+      "end_time": 46.49
+    },
+    {
+      "role": "agent",
+      "content": "Sure, if you pay within three days I'll waive the ₹500 late fee for you. It'll be reversed once your payment comes in.",
+      "start_time": 47.81,
+      "end_time": 56.89
+    },
+    {
+      "role": "caller",
+      "content": "Oh, nice, that's helpful. Then I'll pay in three days for sure.",
+      "start_time": 57.65,
+      "end_time": 62.28
+    },
+    {
+      "role": "agent",
+      "content": "Great. I'll record a payment of ₹16,050 three days from today.",
+      "start_time": 63.26,
+      "end_time": 67.59
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"7816\", \"amount\": 16050, \"date\": \"3 days from today\"})",
+      "start_time": 68.06,
+      "end_time": 68.06,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "7816",
+          "amount": 16050,
+          "date": "3 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-60267\"}",
+      "start_time": 68.46,
+      "end_time": 68.46,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-60267"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "That's recorded. You can pay through UPI in the Kavyora Bank app or by net banking.",
+      "start_time": 69.22,
+      "end_time": 75.33
+    },
+    {
+      "role": "caller",
+      "content": "Great. Thanks, Meera.",
+      "start_time": 76.32,
+      "end_time": 77.59
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Mr Sethi. Have a good day.",
+      "start_time": 78.31,
+      "end_time": 81.39
+    },
+    {
+      "role": "caller",
+      "content": "Bye.",
+      "start_time": 82.2,
+      "end_time": 82.9
+    }
+  ]
+}

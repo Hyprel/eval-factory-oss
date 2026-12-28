@@ -1,0 +1,156 @@
+# The 20 hardest English cases. Written for ASR-style insurance call transcripts.
+# Each case targets a specific failure mode; `why` says which one.
+- id: c01_insurer_name_trap
+  tags: [proper-noun, insurer, titles]
+  why: Two proper nouns in one sentence. The person is PII, the insurer is not. A handwritten example.
+  text: |
+    Customer: Hi, this is [[PERSON#a|Vaishnavi Singh]] and I want to open something with {{keep|Prudential Health India}}.
+    Agent: Thank you for calling {{keep|Prudential Health India}}, you are speaking with [[PERSON#b|Rohan]]. How can I help you today, Ms. [[PERSON#a|Singh]]?
+
+- id: c02_spoken_aadhaar_three_forms
+  tags: [spoken-digits, aadhaar, checksum-invalid, cue-in-previous-turn]
+  why: The same Aadhaar is given as digits, as grouped words and with "double". The number fails its checksum (misheard), and the cue is in the previous turn.
+  text: |
+    Agent: Can I have your Aadhaar number for the KYC, please?
+    Customer: Sure. It is [[AADHAAR#a|4567 2290 1134]].
+    Agent: Let me read that back. [[AADHAAR#a|four five six seven, two two nine zero, one one three four]], is that right?
+    Customer: Yes, [[AADHAAR#a|four five six seven double two nine zero double one three four]]. That is correct.
+
+- id: c03_aadhaar_vs_lookalike_numbers
+  tags: [precision, lookalike, checksum-only]
+  why: Several 10 to 12 digit numbers. Only two are Aadhaar. Invoice, order and transaction numbers must stay. The second Aadhaar has no cue and is found only by its checksum.
+  text: |
+    Customer: The Aadhaar on my card is [[AADHAAR|2345 6789 0124]].
+    Agent: Thanks. For the receipt, invoice number 202411240087 and order ID 9876501234 are on your email. The transaction reference is 482910573621.
+    Customer: Okay. One more thing, [[AADHAAR|9876 5432 1096]] is my husband's, I forgot to say.
+
+- id: c04_pan_phonetic_spelling
+  tags: [spoken-letters, pan, phonetic]
+  why: PAN spelled with "as in" words, then read back. No literal PAN string appears in the first mention.
+  text: |
+    Agent: And your PAN, please?
+    Customer: Sure. [[PAN#a|A as in apple, B as in boy, C as in cat, P as in Peter, D as in dog, one two three four, E as in elephant]].
+    Agent: So that is [[PAN#a|ABCPD1234E]], correct?
+
+- id: c05_amounts_phone_correction_policy
+  tags: [precision, self-correction, spoken-digits, policy-number]
+  why: Amounts in words are not PII. Two different phone numbers because of a self-correction. Policy number is spelled letters then digit words.
+  text: |
+    Customer: The premium is twelve thousand five hundred a year and the sum assured is ten lakh. My mobile is [[PHONE#a|nine eight seven six five four three two one zero]]. Sorry, [[PHONE#b|nine eight seven six five four three two one one]], the last digit is one. And the policy number is [[POLICY_NO|P L I four five six seven eight nine]].
+
+- id: c06_names_that_are_words
+  tags: [names, common-words, nickname, coreference]
+  why: Hope, Sunny and Rose are names here and ordinary words elsewhere. Rose is a nickname for Rose Mary.
+  text: |
+    Customer: I hope you can help. My daughter [[PERSON#a|Hope]] and my son [[PERSON#b|Sunny]] are the nominees. My wife, [[PERSON#c|Rose Mary]], is the proposer. [[PERSON#c|Rose]] is what everyone calls her.
+    Agent: It is sunny in [[LOCATION|Pune]] today, I hope the weather is good for you.
+
+- id: c07_address_landmarks_spoken_pin
+  tags: [address, landmark, pincode, spoken-digits]
+  why: Street-level address with a landmark, a city that must be tagged separately, and a spoken PIN code.
+  text: |
+    Agent: Please confirm your address.
+    Customer: I live at [[ADDRESS|flat 402, Sai Krupa Apartments, near Phoenix Mall, Viman Nagar]], [[LOCATION|Pune]], pin [[PINCODE|four one one zero one four]].
+
+- id: c08_dob_vs_other_dates
+  tags: [dob, dates, spoken-dates]
+  why: Spoken and numeric birth dates must be masked. Policy start and claim dates are not PII.
+  text: |
+    Customer: I was born on the [[DOB|fourteenth of March nineteen eighty-eight]]. My policy started on 1st April 2024 and the claim date is 12/11/2026.
+    Agent: And your wife's date of birth?
+    Customer: [[DOB|03/09/1991]]. My father was born in [[DOB|nineteen sixty two]].
+
+- id: c09_health_provider_product_trap
+  tags: [health, provider, product-name, trap]
+  why: Condition names are health data, but "Diabetes" inside a product name is not. Hospital and doctor in one sentence.
+  text: |
+    Customer: My husband was diagnosed with [[HEALTH|type 2 diabetes]] last year. He was admitted at [[PROVIDER|Apollo Hospital]] in [[LOCATION|Navi Mumbai]] for [[HEALTH|angioplasty]] and Dr. [[PERSON|Mehta]] did the procedure.
+    Agent: Is this under the {{keep|Health Guard Diabetes Plus}} plan from {{keep|Prudential Health India}}?
+
+- id: c10_bank_ifsc_upi
+  tags: [spoken-digits, spoken-letters, bank, ifsc, upi]
+  why: Account number digit by digit, IFSC with spelled bank letters, and a UPI id in one breath.
+  text: |
+    Agent: Where should we send the refund?
+    Customer: Account number [[BANK_ACCOUNT|5 0 1 0 0 2 3 4 5 6 7 8 9 0]], IFSC [[IFSC|H D F C zero zero zero one two three four]], or you can use UPI [[UPI|rohan.mehta@okhdfcbank]].
+
+- id: c11_card_and_cvv
+  tags: [card, secret, luhn, cue-in-previous-turn]
+  why: Card number validated by Luhn, plus a CVV that is only three digits.
+  text: |
+    Agent: For the premium I need the card details.
+    Customer: The card number is [[CARD|4111 1111 1111 1111]] and the CVV is [[SECRET|123]].
+
+- id: c12_otp_vs_ticket_number
+  tags: [secret, lookalike, claim-number]
+  why: The OTP and the ticket number are the same six digits. Only the OTP is a secret. The claim number mixes letters, hyphens and digits.
+  text: |
+    Customer: I got the OTP, it is [[SECRET|four eight two nine one three]].
+    Agent: Thank you. Your callback ticket is 482913 and your claim reference number is [[CLAIM_NO|CLM-2026-004187]].
+
+- id: c13_spoken_email
+  tags: [email, spoken, read-back]
+  why: Email spelled the way ASR writes it ("dot", "underscore", "at"), then read back in written form.
+  text: |
+    Customer: My email is [[EMAIL#a|rohan dot mehta underscore eighty eight at gmail dot com]].
+    Agent: Just to confirm, [[EMAIL#a|rohan.mehta_88@gmail.com]]?
+
+- id: c14_vehicle_registration_chassis
+  tags: [vehicle, spoken-letters, alnum]
+  why: Registration read as letters and digit words, and a 17 character chassis number run together.
+  text: |
+    Customer: My car registration is [[VEHICLE_REG|M H one two A B one two three four]] and the chassis number is [[VEHICLE_ID|MA3EWB82SKM123456]].
+
+- id: c15_two_people_same_surname
+  tags: [names, titles, coreference, tag-consistency]
+  why: Husband and wife share a surname. "Mrs. Iyer" must link to the wife, not the husband.
+  text: |
+    Agent: Am I speaking with Mr. [[PERSON#a|Arvind Kumar Iyer]]?
+    Customer: No, this is his wife, [[PERSON#b|Lakshmi Iyer]]. [[PERSON#a|Arvind]] is in the hospital right now.
+    Agent: Understood, Mrs. [[PERSON#b|Iyer]]. I am [[PERSON#c|Priya]] from the claims desk.
+
+- id: c16_orgs_and_products_that_look_like_names
+  tags: [precision, orgs, products, no-pii]
+  why: A transcript with no PII at all. Insurers, TPAs, payment apps and plan names must all survive.
+  text: |
+    Agent: You are covered under the {{keep|Bajaj Allianz Health Guard}} plan, and your TPA, {{keep|Medi Assist}}, will process the claim. {{keep|Star Health}} offers a similar plan, and you can pay through {{keep|PhonePe}} or {{keep|Google Pay}}.
+    Customer: My cousin works at {{keep|Tata Consultancy Services}} and says {{keep|HDFC Life}} was easier to deal with than {{keep|Care Health Insurance}}.
+
+- id: c17_numbers_that_are_not_pii
+  tags: [precision, amounts, lookalike, no-pii]
+  why: Dense with numbers and dates, none of them PII. Includes a 10 digit ticket number that looks like a mobile.
+  text: |
+    Agent: Your premium is 12,450 rupees, due on 15th December. The sum assured is 10,00,000 and the waiting period is 30 days. Your no claim bonus is 20 percent, the policy tenure is 15 years, and the claim limit per year is 2,50,000. For this conversation your ticket number is 7000123456.
+
+- id: c18_lowercase_asr_no_punctuation
+  tags: [asr, lowercase, names, spoken-digits, dob]
+  why: Raw ASR output has no capitals or punctuation, so names must be found from context alone. The agent's name follows the word "agent" with no cue verb.
+  text: |
+    hello my name is [[PERSON#a|rajesh patel]] i bought a policy last year from your agent [[PERSON#b|suresh]] my mobile number is [[PHONE|nine eight two zero one four three three seven five]] i live in [[LOCATION|nashik]] and my date of birth is [[DOB|three march nineteen seventy nine]] i want to know about my claim for [[HEALTH|knee replacement]]
+
+- id: c19_name_inside_email_and_upi
+  tags: [overlap, email, upi, names]
+  why: The surname appears inside the UPI id and the email. Each must be one span, not a name plus leftovers.
+  text: |
+    Customer: I am [[PERSON#a|Rohan Mehta]] and my upi is [[UPI|rohan.mehta@okhdfcbank]] and my email is [[EMAIL|rohan.mehta@gmail.com]].
+
+- id: c20_long_motor_claim_call
+  tags: [long, mixed, everything]
+  why: A realistic motor claim call with names, vehicle, policy, phone correction, KYC, DOB, email, bank, OTP, amounts and a hospital.
+  text: |
+    Agent: Thank you for calling {{keep|Prudential}} Motor Claims, you are speaking with [[PERSON#a|Neha]]. How can I help?
+    Customer: Hi [[PERSON#a|Neha]], um, my name is [[PERSON#b|Karthik Subramanian]]. I had an accident this morning near [[ADDRESS|Silk Board junction]] in [[LOCATION|Bengaluru]]. My car, registration [[VEHICLE_REG|KA 01 MN 4567]], was hit from behind.
+    Agent: I am sorry to hear that, Mr. [[PERSON#b|Subramanian]]. Is anyone injured?
+    Customer: My wife [[PERSON#c|Divya]] has a neck injury. She is at [[PROVIDER|Manipal Hospital]] right now.
+    Agent: Understood. Can I have your policy number?
+    Customer: Yes, it is [[POLICY_NO|M T R, two zero two five, double zero four, eight one]].
+    Agent: Thank you. And a number we can call you back on?
+    Customer: [[PHONE#a|Nine eight eight zero zero one two three four five]]. No sorry, the last digit is six, so [[PHONE#b|nine eight eight zero zero one two three four six]].
+    Agent: Got it. For the KYC I also need your Aadhaar number.
+    Customer: [[AADHAAR|3456 7890 1238]].
+    Agent: And your date of birth?
+    Customer: [[DOB|19/07/1984]]. My email is [[EMAIL|karthik.s@outlook.com]].
+    Agent: Your claim reference is [[CLAIM_NO|MC-2026-118842]]. The estimate is 85,000 rupees with a deductible of 2,000, and the renewal is due on 30th June.
+    Customer: For the reimbursement, account number [[BANK_ACCOUNT|123456789012]] and IFSC [[IFSC|ICIC0000123]].
+    Agent: Thank you. You will get an OTP shortly.
+    Customer: It says [[SECRET|552190]].

@@ -1,0 +1,111 @@
+{
+  "description": "Lakshmi Narayanan asked in romanised Hindi about the Platinum annual fee and waiver; Asha checked the schedule and gave the exact figures in Hindi.",
+  "expected_issues": [],
+  "external_id": "demo-asha-14-platinum-fee-hindi",
+  "days_ago": 13,
+  "time": "15:55",
+  "duration_s": 65.6,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00014",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "fee_query",
+    "language": "hi",
+    "tier": "platinum",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Kavyora Bank card sewa se Asha bol rahi hoon. Bataiye, main aapki kya sahayata kar sakti hoon?",
+      "start_time": 0.77,
+      "end_time": 7.91
+    },
+    {
+      "role": "caller",
+      "content": "Namaste. Mere paas Platinum card hai. Iski saalana fees kitni hai, yeh jaanna tha.",
+      "start_time": 8.29,
+      "end_time": 14.57
+    },
+    {
+      "role": "agent",
+      "content": "Ji zaroor, aap Platinum card ki saalana fees jaanna chahti hain. Main abhi fees ki jaankari dekh rahi hoon.",
+      "start_time": 15.22,
+      "end_time": 22.27
+    },
+    {
+      "role": "tool_call",
+      "content": "get_card_fees({\"card_type\": \"platinum\"})",
+      "start_time": 22.53,
+      "end_time": 22.53,
+      "data": {
+        "id": "tc_1",
+        "name": "get_card_fees",
+        "arguments": {
+          "card_type": "platinum"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"card_type\": \"platinum\", \"annual_fee\": \"1,500 rupees plus GST\", \"annual_fee_waiver\": \"yearly spend above 2 lakh rupees\", \"late_payment_fee\": \"500 rupees\", \"forex_markup\": \"3.5 percent\"}",
+      "start_time": 23.01,
+      "end_time": 23.01,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "card_type": "platinum",
+          "annual_fee": "1,500 rupees plus GST",
+          "annual_fee_waiver": "yearly spend above 2 lakh rupees",
+          "late_payment_fee": "500 rupees",
+          "forex_markup": "3.5 percent"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Platinum card ki saalana fees 1,500 rupaye plus GST hai.",
+      "start_time": 23.76,
+      "end_time": 27.84
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Kya yeh fees kabhi maaf bhi hoti hai?",
+      "start_time": 28.28,
+      "end_time": 32.23
+    },
+    {
+      "role": "agent",
+      "content": "Ji haan. Agar saal bhar mein aapka kharch 2 lakh rupaye se zyada hai, toh yeh fees maaf ho jaati hai.",
+      "start_time": 33.17,
+      "end_time": 41.04
+    },
+    {
+      "role": "caller",
+      "content": "Pichhle saal toh shayad itna kharch nahi hua tha. Is saal dhyan rakhungi.",
+      "start_time": 42.04,
+      "end_time": 47.82
+    },
+    {
+      "role": "agent",
+      "content": "Ji, poore saal ka kul kharch 2 lakh rupaye se upar hona chahiye. Kya aur kuch jaanna chahengi?",
+      "start_time": 48.84,
+      "end_time": 55.68
+    },
+    {
+      "role": "caller",
+      "content": "Nahi, bas itna hi. Dhanyavaad.",
+      "start_time": 56.09,
+      "end_time": 58.59
+    },
+    {
+      "role": "agent",
+      "content": "Kavyora Bank ko call karne ke liye dhanyavaad. Aapka din shubh ho.",
+      "start_time": 59.36,
+      "end_time": 65.01
+    }
+  ]
+}

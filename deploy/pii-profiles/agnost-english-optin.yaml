@@ -1,0 +1,8 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Opt-in, English only: patterns, addresses and the agnost-pii model. Needs `pip install agnost-pii` and
+# `transformers>=5`, neither of which ships with the app. While either is missing, nothing is stored.
+detectors:
+  - kind: patterns
+  - kind: address
+  - kind: agnost
+languages: [en]

@@ -1,0 +1,36 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Build context of the app image (Dockerfile). Data, secrets, caches and local builds never go in.
+.git
+.github
+**/.env
+**/.env.*
+!.env.example
+**/*.pem
+**/*.key
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+**/.DS_Store
+**/node_modules
+.pnpm-store
+selfhost/secrets
+secrets
+data
+frontend/dist
+harvester/data
+harvester/out
+harvester/state
+harvester/research
+tests
+demo_data
+docs
+auth
+api-types
+deploy
+Dockerfile
+.dockerignore
+e2e
+!deploy/pii-profiles

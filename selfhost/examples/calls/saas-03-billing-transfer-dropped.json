@@ -1,0 +1,104 @@
+{
+  "description": "A double charge needs the billing team. The transfer fails and the call ends without a ticket or callback.",
+  "expected_issues": [
+    "failed transfer",
+    "no fallback (ticket, callback or email) after the failure"
+  ],
+  "external_id": "example-saas-03-billing-transfer-dropped",
+  "started_at": "2026-12-19T04:00:00Z",
+  "duration_s": 25.2,
+  "ended_reason": "transfer-failed",
+  "customer_number": "+1-555-0117",
+  "metadata": {
+    "synthetic": true,
+    "domain": "saas_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "product": "Tallyleaf",
+    "agent_name": "Iris"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, you've reached Tallyleaf support. I'm Iris. What can I help you with?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "We were charged twice for our annual plan. That's almost 900 dollars extra.",
+      "start_time": 6.9,
+      "end_time": 12.6
+    },
+    {
+      "role": "tool_call",
+      "content": "get_invoices({\"account\": \"current_caller\", \"limit\": 3})",
+      "start_time": 12.9,
+      "end_time": 12.9,
+      "data": {
+        "id": "tc_1",
+        "name": "get_invoices",
+        "arguments": {
+          "account": "current_caller",
+          "limit": 3
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"invoices\": [{\"id\": \"INV-30981\", \"amount\": 888.0, \"date\": \"2026-12-01\"}, {\"id\": \"INV-30982\", \"amount\": 888.0, \"date\": \"2026-12-01\"}]}",
+      "start_time": 13.5,
+      "end_time": 13.5,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "invoices": [
+            {
+              "id": "INV-30981",
+              "amount": 888.0,
+              "date": "2026-12-01"
+            },
+            {
+              "id": "INV-30982",
+              "amount": 888.0,
+              "date": "2026-12-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I can see two charges of 888 dollars on December 1st. Refunds are handled by our billing team, so let me transfer you.",
+      "start_time": 14.2,
+      "end_time": 23.3
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_call({\"destination\": \"billing\"})",
+      "start_time": 23.6,
+      "end_time": 23.6,
+      "data": {
+        "id": "tc_2",
+        "name": "transfer_call",
+        "arguments": {
+          "destination": "billing"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": false, \"error\": \"after_hours\"}",
+      "start_time": 24.2,
+      "end_time": 24.2,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "ok": false,
+          "error": "after_hours"
+        }
+      }
+    }
+  ]
+}

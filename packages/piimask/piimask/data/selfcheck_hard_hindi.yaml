@@ -1,0 +1,9 @@
+# Synthetic self-check cases (Apache-2.0). Fictional people and organisations.
+- id: sc_deva_01_name_and_phone
+  lang: hi
+  text: |
+    ग्राहक: मेरा नाम [[PERSON#a|अमित पटेल]] है और मेरा मोबाइल नंबर [[PHONE|९८७६५४३२१०]] है।
+- id: sc_deva_02_no_pii
+  lang: hi
+  text: |
+    ग्राहक: मुझे पॉलिसी खरीदनी है, प्रीमियम कितना होगा?

@@ -1,0 +1,86 @@
+{
+  "description": "The customer pays at a branch and asks whether any branch works while travelling.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-05-branch-payment",
+  "days_ago": 15,
+  "time": "10:10",
+  "duration_s": 60.3,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00063",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Naveen Shetty",
+    "emi_amount": "₹21,300",
+    "emi_due_date": "10 December 2026",
+    "loan_last4": "3368"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good morning, Ravi here from Kavyora Bank. Am I speaking with Naveen Shetty?",
+      "start_time": 0.87,
+      "end_time": 5.83
+    },
+    {
+      "role": "caller",
+      "content": "Yes, this is Naveen.",
+      "start_time": 6.58,
+      "end_time": 8.74
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Shetty. This is a reminder that your EMI of ₹21,300 for the loan ending 3368 is due on 10 December.",
+      "start_time": 9.73,
+      "end_time": 18.35
+    },
+    {
+      "role": "caller",
+      "content": "Okay. I usually pay in cash at the branch. How does that work?",
+      "start_time": 18.77,
+      "end_time": 24.46
+    },
+    {
+      "role": "agent",
+      "content": "Sure. You can pay at any Kavyora Bank branch.",
+      "start_time": 25.64,
+      "end_time": 30.4
+    },
+    {
+      "role": "caller",
+      "content": "Any branch? Mine is in Mangalore but I'm in Udupi this week.",
+      "start_time": 31.02,
+      "end_time": 36.49
+    },
+    {
+      "role": "agent",
+      "content": "Yes, any branch works, so Udupi is fine. You can also pay by net banking or UPI in the Kavyora Bank app if that's easier.",
+      "start_time": 37.78,
+      "end_time": 47.17
+    },
+    {
+      "role": "caller",
+      "content": "Branch is fine, I'll go on Wednesday.",
+      "start_time": 47.93,
+      "end_time": 50.86
+    },
+    {
+      "role": "agent",
+      "content": "Sounds good. Just make sure it's paid by 10 December. Thank you, Mr Shetty.",
+      "start_time": 52.07,
+      "end_time": 57.29
+    },
+    {
+      "role": "caller",
+      "content": "Sure, thanks. Bye.",
+      "start_time": 58.37,
+      "end_time": 59.7
+    }
+  ]
+}

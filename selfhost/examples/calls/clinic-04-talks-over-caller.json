@@ -1,0 +1,138 @@
+{
+  "description": "The caller tries to correct the appointment day twice; the agent keeps talking over them and books the wrong day.",
+  "expected_issues": [
+    "interruption handling: agent did not stop when the caller barged in",
+    "booked the wrong day after the caller's correction"
+  ],
+  "external_id": "example-clinic-04-talks-over-caller",
+  "started_at": "2026-12-14T23:00:00Z",
+  "duration_s": 63.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+1-555-0103",
+  "metadata": {
+    "synthetic": true,
+    "domain": "clinic_booking",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "clinic_name": "Larkspur Family Clinic",
+    "agent_name": "Ava"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thanks for calling Larkspur Family Clinic, this is Ava. How can I help?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "I need to move my appointment. It's Kenji Ito, birthday August 9th, 1991.",
+      "start_time": 6.9,
+      "end_time": 12.6
+    },
+    {
+      "role": "tool_call",
+      "content": "find_patient({\"name\": \"Kenji Ito\", \"dob\": \"1991-08-09\"})",
+      "start_time": 12.9,
+      "end_time": 12.9,
+      "data": {
+        "id": "tc_1",
+        "name": "find_patient",
+        "arguments": {
+          "name": "Kenji Ito",
+          "dob": "1991-08-09"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"found\": true, \"patient_id\": \"P-17730\", \"upcoming\": [{\"slot\": \"2026-12-21T15:00\", \"provider\": \"Dr. Okafor\"}]}",
+      "start_time": 13.5,
+      "end_time": 13.5,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "found": true,
+          "patient_id": "P-17730",
+          "upcoming": [
+            {
+              "slot": "2026-12-21T15:00",
+              "provider": "Dr. Okafor"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks Kenji. I see your appointment on Monday the 21st at 3 PM with Dr. Okafor. I can move that to Thursday the 24th at 3 PM, or Monday the 28th at",
+      "start_time": 14.2,
+      "end_time": 26.8
+    },
+    {
+      "role": "caller",
+      "content": "Not Thursday, I'm traveling",
+      "start_time": 26.0,
+      "end_time": 28.0
+    },
+    {
+      "role": "agent",
+      "content": "or Monday the 28th at 11 AM. The Thursday slot is the closest. I'll go ahead and move you to Thursday the 24th at 3 PM, which keeps the same time of day for you.",
+      "start_time": 28.0,
+      "end_time": 41.8
+    },
+    {
+      "role": "caller",
+      "content": "No, wait, I said not Thursday",
+      "start_time": 40.6,
+      "end_time": 43.4
+    },
+    {
+      "role": "tool_call",
+      "content": "reschedule_appointment({\"patient_id\": \"P-17730\", \"from\": \"2026-12-21T15:00\", \"to\": \"2026-12-24T15:00\"})",
+      "start_time": 43.7,
+      "end_time": 43.7,
+      "data": {
+        "id": "tc_2",
+        "name": "reschedule_appointment",
+        "arguments": {
+          "patient_id": "P-17730",
+          "from": "2026-12-21T15:00",
+          "to": "2026-12-24T15:00"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true, \"confirmation\": \"LFC-88377\"}",
+      "start_time": 44.3,
+      "end_time": 44.3,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "ok": true,
+          "confirmation": "LFC-88377"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "All set! You're now booked for Thursday, December 24th at 3 PM. Your confirmation number is L F C 8 8 3 7 7. Is there anything else?",
+      "start_time": 44.3,
+      "end_time": 55.4
+    },
+    {
+      "role": "caller",
+      "content": "This is useless. I'll call the front desk.",
+      "start_time": 55.9,
+      "end_time": 59.5
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry to hear that. Goodbye.",
+      "start_time": 60.2,
+      "end_time": 62.8
+    }
+  ]
+}

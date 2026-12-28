@@ -1,0 +1,162 @@
+{
+  "description": "An elderly borrower is verified in Hindi and says her son will deposit the money in two days.",
+  "expected_issues": [],
+  "external_id": "demo-meera-16-son-will-deposit",
+  "days_ago": 15,
+  "time": "09:40",
+  "duration_s": 87.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00216",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Savitri Devi",
+    "overdue_amount": "₹6,400",
+    "missed_emi_date": "5 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "नमस्ते, मैं काव्योरा बैंक से मीरा बोल रही हूँ। क्या मेरी बात सावित्री देवी जी से हो रही है?",
+      "start_time": 0.81,
+      "end_time": 8.41
+    },
+    {
+      "role": "caller",
+      "content": "हाँ, मैं सावित्री बोल रही हूँ। कौन बैंक बोला आपने?",
+      "start_time": 8.9,
+      "end_time": 13.36
+    },
+    {
+      "role": "agent",
+      "content": "काव्योरा बैंक, जी। आपकी पहचान पक्की करने के लिए, क्या आप अपनी जन्म तिथि बता सकती हैं?",
+      "start_time": 14.57,
+      "end_time": 21.41
+    },
+    {
+      "role": "caller",
+      "content": "नौ मार्च, उन्नीस सौ अड़सठ।",
+      "start_time": 21.91,
+      "end_time": 24.14
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Savitri Devi\"})",
+      "start_time": 24.42,
+      "end_time": 24.42,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Savitri Devi"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"1185\", \"customer_name\": \"Savitri Devi\", \"dob\": \"1968-03-09\", \"product\": \"personal loan\", \"overdue_amount\": \"₹6,400\", \"missed_emi_date\": \"5 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 24.82,
+      "end_time": 24.82,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "1185",
+          "customer_name": "Savitri Devi",
+          "dob": "1968-03-09",
+          "product": "personal loan",
+          "overdue_amount": "₹6,400",
+          "missed_emi_date": "5 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद, सावित्री जी, पहचान हो गई। आपके पर्सनल लोन, जिसके आख़िरी अंक 1185 हैं, की ₹6,400 की किश्त पाँच दिन पहले देय थी और अभी बाकी है।",
+      "start_time": 25.36,
+      "end_time": 35.24
+    },
+    {
+      "role": "caller",
+      "content": "अच्छा, हाँ, वो तो मेरा बेटा भरता है। इस बार उसकी तनख़्वाह थोड़ी देर से आई।",
+      "start_time": 35.71,
+      "end_time": 42.55
+    },
+    {
+      "role": "agent",
+      "content": "कोई बात नहीं, जी। आप बता सकती हैं कि पैसे कब तक जमा हो पाएँगे?",
+      "start_time": 43.88,
+      "end_time": 49.52
+    },
+    {
+      "role": "caller",
+      "content": "वो बोला है परसों बैंक जाकर जमा कर देगा। परसों पक्का।",
+      "start_time": 50.51,
+      "end_time": 55.15
+    },
+    {
+      "role": "agent",
+      "content": "ठीक है। तो मैं परसों ₹6,400 जमा होने की बात दर्ज कर रही हूँ।",
+      "start_time": 56.04,
+      "end_time": 61.42
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"1185\", \"amount\": 6400, \"date\": \"2 days from today\"})",
+      "start_time": 61.83,
+      "end_time": 61.83,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "1185",
+          "amount": 6400,
+          "date": "2 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-58240\"}",
+      "start_time": 62.23,
+      "end_time": 62.23,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-58240"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "दर्ज हो गया है, जी। आपका बेटा किसी भी शाखा में जमा कर सकता है, या काव्योरा बैंक ऐप से UPI से भी भर सकता है।",
+      "start_time": 63.11,
+      "end_time": 73.08
+    },
+    {
+      "role": "caller",
+      "content": "शाखा ही जाएगा वो, पास में है। और कुछ?",
+      "start_time": 74.12,
+      "end_time": 78.09
+    },
+    {
+      "role": "agent",
+      "content": "बस इतना ही, सावित्री जी। आपका बहुत धन्यवाद, आपका दिन शुभ हो।",
+      "start_time": 79.37,
+      "end_time": 83.83
+    },
+    {
+      "role": "caller",
+      "content": "ठीक है बेटा, नमस्ते।",
+      "start_time": 84.82,
+      "end_time": 86.57
+    }
+  ]
+}

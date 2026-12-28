@@ -1,0 +1,17 @@
+# Synthetic self-check cases (Apache-2.0). Fictional people and organisations.
+- id: sc_en_01_name_phone_policy
+  lang: en
+  text: |
+    Agent: Thank you for calling Example Assurance, how can I help you today?
+    Customer: My name is [[PERSON#a|Anita Rao]] and my mobile number is [[PHONE|9876543210]].
+    Agent: May I have the policy number, please?
+    Customer: Sure, the policy number is [[POLICY_NO|EXA48213907]].
+- id: sc_en_02_spoken_id_and_email
+  lang: en
+  text: |
+    Agent: Can I have your Aadhaar number for the KYC, please?
+    Customer: It is [[AADHAAR|2345 6789 0124]]. My email is [[EMAIL|rohan.mehta@example.com]].
+- id: sc_en_03_amounts_are_not_pii
+  lang: en
+  text: |
+    Agent: The premium is 24,500 rupees and the invoice number is 220481937745.

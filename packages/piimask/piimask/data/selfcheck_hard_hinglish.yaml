@@ -1,0 +1,9 @@
+# Synthetic self-check cases (Apache-2.0). Fictional people and organisations.
+- id: sc_hi_01_name_and_phone
+  lang: hinglish
+  text: |
+    Customer: Haan ji, mera naam [[PERSON#a|Rakesh Sharma]] hai, mera number [[PHONE|nau aath saat chhe paanch chaar teen do ek shunya]] hai.
+- id: sc_hi_02_no_pii
+  lang: hinglish
+  text: |
+    Customer: meko policy kharidni hai

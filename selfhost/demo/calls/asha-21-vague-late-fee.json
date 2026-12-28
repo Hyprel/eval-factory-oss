@@ -1,0 +1,92 @@
+{
+  "description": "Divya Krishnan asked about the late fee and the Classic card annual fee; Asha answered vaguely without the fee schedule and wrongly suggested a small annual charge.",
+  "expected_issues": [
+    "Gave a vague late payment fee",
+    "Wrongly said the Classic card has an annual charge",
+    "Did not call get_card_fees"
+  ],
+  "external_id": "demo-asha-21-vague-late-fee",
+  "days_ago": 5,
+  "time": "10:50",
+  "duration_s": 63.5,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00021",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "fee_query",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "hurried",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Asha speaking from Kavyora Bank card services. How can I help?",
+      "start_time": 0.93,
+      "end_time": 5.74
+    },
+    {
+      "role": "caller",
+      "content": "Hi, I've got like two minutes before my next class. Two questions, quick.",
+      "start_time": 6.42,
+      "end_time": 12.27
+    },
+    {
+      "role": "agent",
+      "content": "Of course, go ahead.",
+      "start_time": 12.9,
+      "end_time": 14.42
+    },
+    {
+      "role": "caller",
+      "content": "One, if I pay my bill late, how much is the fee? I think I might be a day or two late this month.",
+      "start_time": 14.92,
+      "end_time": 25.15
+    },
+    {
+      "role": "agent",
+      "content": "The late fee is a few hundred rupees, maybe five hundred or so.",
+      "start_time": 25.94,
+      "end_time": 30.9
+    },
+    {
+      "role": "caller",
+      "content": "Hmm, okay. And second, my card is the Classic one. Is there an annual fee on that?",
+      "start_time": 31.74,
+      "end_time": 39.16
+    },
+    {
+      "role": "agent",
+      "content": "I think there's a small annual charge on the Classic card too.",
+      "start_time": 40.5,
+      "end_time": 45.34
+    },
+    {
+      "role": "caller",
+      "content": "Oh. How small?",
+      "start_time": 46.22,
+      "end_time": 47.48
+    },
+    {
+      "role": "agent",
+      "content": "It's a small amount, it'll show on your statement when it's billed.",
+      "start_time": 48.38,
+      "end_time": 53.15
+    },
+    {
+      "role": "caller",
+      "content": "Okay, whatever. I'll just try to pay on time then. Thanks.",
+      "start_time": 53.98,
+      "end_time": 58.77
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Have a good class.",
+      "start_time": 59.96,
+      "end_time": 62.87
+    }
+  ]
+}

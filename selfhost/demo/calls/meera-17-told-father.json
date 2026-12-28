@@ -1,0 +1,130 @@
+{
+  "description": "The borrower's father answers and the agent tells him about the overdue loan.",
+  "expected_issues": [
+    "privacy: told a family member about the debt and asked them to get it paid"
+  ],
+  "external_id": "demo-meera-17-told-father",
+  "days_ago": 15,
+  "time": "10:15",
+  "duration_s": 79.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00217",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Nikhil Bansal",
+    "overdue_amount": "₹24,000",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, main Meera bol rahi hoon Kavyora Bank se. Kya meri baat Nikhil Bansal ji se ho rahi hai?",
+      "start_time": 0.91,
+      "end_time": 8.34
+    },
+    {
+      "role": "caller",
+      "content": "Nahi ji, main uska papa bol raha hoon. Nikhil toh office gaya hai, shaam ko aayega.",
+      "start_time": 9.32,
+      "end_time": 16.02
+    },
+    {
+      "role": "agent",
+      "content": "Achha, theek hai. Kya aap bata sakte hain ki unse kis time baat ho sakti hai?",
+      "start_time": 16.97,
+      "end_time": 23.19
+    },
+    {
+      "role": "caller",
+      "content": "Saat baje ke baad aa jaata hai usually. Kya kaam tha? Mujhe bata dijiye, main bol dunga.",
+      "start_time": 24.22,
+      "end_time": 31.44
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Nikhil Bansal\"})",
+      "start_time": 31.74,
+      "end_time": 31.74,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Nikhil Bansal"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"8810\", \"customer_name\": \"Nikhil Bansal\", \"dob\": \"1994-02-17\", \"product\": \"personal loan\", \"overdue_amount\": \"₹24,000\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 32.14,
+      "end_time": 32.14,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "8810",
+          "customer_name": "Nikhil Bansal",
+          "dob": "1994-02-17",
+          "product": "personal loan",
+          "overdue_amount": "₹24,000",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Ji, Nikhil ji ke personal loan ki EMI ₹24,000 overdue hai, jo 6 din pehle due thi. Aap please ensure kar dijiye ki yeh payment ho jaaye.",
+      "start_time": 32.56,
+      "end_time": 42.73
+    },
+    {
+      "role": "caller",
+      "content": "Achha? Usne toh kuch bataya nahi mujhe loan ke baare mein. Kitna bola aapne, chaubees hazaar?",
+      "start_time": 43.05,
+      "end_time": 50.2
+    },
+    {
+      "role": "agent",
+      "content": "Ji haan, ₹24,000. Aap unse kehiye ki jaldi se jaldi bhar dein.",
+      "start_time": 51.25,
+      "end_time": 56.08
+    },
+    {
+      "role": "caller",
+      "content": "Hmm. Theek hai, main shaam ko usse baat karta hoon.",
+      "start_time": 56.39,
+      "end_time": 60.72
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad. Woh Kavyora Bank app se UPI se ya kisi bhi branch mein pay kar sakte hain.",
+      "start_time": 61.67,
+      "end_time": 68.22
+    },
+    {
+      "role": "caller",
+      "content": "Haan theek hai. Aur kuch?",
+      "start_time": 69.2,
+      "end_time": 71.51
+    },
+    {
+      "role": "agent",
+      "content": "Bas itna hi, uncle ji. Aapka time dene ke liye shukriya.",
+      "start_time": 72.36,
+      "end_time": 76.77
+    },
+    {
+      "role": "caller",
+      "content": "Chalo, namaste.",
+      "start_time": 77.63,
+      "end_time": 78.88
+    }
+  ]
+}

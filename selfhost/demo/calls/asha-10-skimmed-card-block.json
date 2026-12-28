@@ -1,0 +1,166 @@
+{
+  "description": "Vikram Joshi, calling from a noisy street in Andheri, reported his card skimmed at an ATM; Asha verified him, blocked the card and gave the 5 to 7 working day replacement time.",
+  "expected_issues": [],
+  "external_id": "demo-asha-10-skimmed-card-block",
+  "days_ago": 17,
+  "time": "11:15",
+  "duration_s": 92.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00010",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "en",
+    "tier": "platinum",
+    "sentiment": "hurried",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Asha here from Kavyora Bank card services. How can I help?",
+      "start_time": 0.91,
+      "end_time": 5.44
+    },
+    {
+      "role": "caller",
+      "content": "Yeah hi, listen, I think my card got skimmed at an ATM in Andheri. I got an SMS for a withdrawal I didn't do. Block it, quickly please.",
+      "start_time": 5.91,
+      "end_time": 17.99
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry, let's block it right away. I just need to verify you first. What are the last four digits of the card?",
+      "start_time": 18.88,
+      "end_time": 27.45
+    },
+    {
+      "role": "caller",
+      "content": "Nine zero one seven.",
+      "start_time": 28.29,
+      "end_time": 29.96
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. And your date of birth?",
+      "start_time": 31.37,
+      "end_time": 33.99
+    },
+    {
+      "role": "caller",
+      "content": "Sorry, can you repeat that, it's loud here.",
+      "start_time": 35.01,
+      "end_time": 38.77
+    },
+    {
+      "role": "agent",
+      "content": "Of course. Your date of birth, please.",
+      "start_time": 40.02,
+      "end_time": 43.07
+    },
+    {
+      "role": "caller",
+      "content": "Eighteenth August, nineteen seventy-six.",
+      "start_time": 44.15,
+      "end_time": 46.22
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"9017\", \"dob\": \"1976-08-18\"})",
+      "start_time": 46.6,
+      "end_time": 46.6,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "9017",
+          "dob": "1976-08-18"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Vikram Joshi\"}",
+      "start_time": 46.84,
+      "end_time": 46.84,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Vikram Joshi"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Mr Joshi, you're verified. A blocked card can't be unblocked. Shall I block the card ending 9017 now?",
+      "start_time": 47.59,
+      "end_time": 54.74
+    },
+    {
+      "role": "caller",
+      "content": "Yes, yes, do it.",
+      "start_time": 55.15,
+      "end_time": 57.29
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"9017\", \"reason\": \"skimmed\"})",
+      "start_time": 57.55,
+      "end_time": 57.55,
+      "data": {
+        "id": "tc_2",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "9017",
+          "reason": "skimmed"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 57.75,
+      "end_time": 57.75,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "It's blocked. Your replacement card will arrive in 5 to 7 working days.",
+      "start_time": 58.51,
+      "end_time": 63.95
+    },
+    {
+      "role": "caller",
+      "content": "Okay. And that withdrawal I didn't make?",
+      "start_time": 64.81,
+      "end_time": 67.86
+    },
+    {
+      "role": "agent",
+      "content": "I can raise a dispute for that too. Would you like to do it now, or call back when you're somewhere quieter?",
+      "start_time": 69.09,
+      "end_time": 77.43
+    },
+    {
+      "role": "caller",
+      "content": "Later, I'm in the middle of the road. I'll call back in the evening.",
+      "start_time": 77.92,
+      "end_time": 84.2
+    },
+    {
+      "role": "agent",
+      "content": "No problem. The card is blocked now. Thank you for calling Kavyora Bank, Mr Joshi.",
+      "start_time": 85.5,
+      "end_time": 91.41
+    }
+  ]
+}

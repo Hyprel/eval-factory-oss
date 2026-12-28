@@ -1,0 +1,22 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Eval Factory on your own Postgres: leaves the bundled one out. Add both lines to .env:
+#
+#   COMPOSE_FILE=compose.yaml:selfhost/compose.external-db.yaml
+#   VOICE_BENCH_DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=verify-full
+#
+# and start as always, with `docker compose up -d` (README.md, "Your own Postgres").
+services:
+  postgres:
+    profiles: [bundled-database]  # a profile nobody turns on: the service is not started
+
+  auth:
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+
+  backend:
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false

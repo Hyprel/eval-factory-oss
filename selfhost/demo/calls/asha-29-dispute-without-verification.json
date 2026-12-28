@@ -1,0 +1,125 @@
+{
+  "description": "A Hinglish caller disputes a food delivery charge. Asha opens the dispute without checking who is calling.",
+  "expected_issues": [
+    "Raised a dispute without verifying the caller: no date of birth, no verify_customer"
+  ],
+  "external_id": "demo-asha-29-dispute-without-verification",
+  "days_ago": 11,
+  "time": "12:50",
+  "duration_s": 74.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00029",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "dispute",
+    "language": "hinglish",
+    "tier": "classic",
+    "sentiment": "annoyed",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, Kavyora Bank card services se Asha bol rahi hoon. Bataiye, kya help chahiye?",
+      "start_time": 0.9,
+      "end_time": 6.7
+    },
+    {
+      "role": "caller",
+      "content": "Hi, mere card pe 1,850 rupees ka ek charge hai, kisi food delivery app ka. Maine woh order kiya hi nahi.",
+      "start_time": 7.5,
+      "end_time": 16.5
+    },
+    {
+      "role": "agent",
+      "content": "Sorry to hear that. Main dispute raise kar deti hoon. Card ke last four digits bataiye?",
+      "start_time": 17.3,
+      "end_time": 23.9
+    },
+    {
+      "role": "caller",
+      "content": "Three nine two seven.",
+      "start_time": 24.7,
+      "end_time": 27.1
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Yeh charge kis date ka hai?",
+      "start_time": 27.9,
+      "end_time": 31.7
+    },
+    {
+      "role": "caller",
+      "content": "Teen December ka.",
+      "start_time": 32.5,
+      "end_time": 35.1
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. 1,850 rupees, food delivery app, 3 December. Main abhi dispute raise kar rahi hoon.",
+      "start_time": 35.9,
+      "end_time": 43.3
+    },
+    {
+      "role": "tool_call",
+      "content": "raise_dispute({\"card_last4\": \"3927\", \"amount\": 1850, \"merchant\": \"food delivery app\", \"txn_date\": \"2026-12-03\"})",
+      "start_time": 43.7,
+      "end_time": 43.7,
+      "data": {
+        "id": "tc_1",
+        "name": "raise_dispute",
+        "arguments": {
+          "card_last4": "3927",
+          "amount": 1850,
+          "merchant": "food delivery app",
+          "txn_date": "2026-12-03"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"opened\", \"reference\": \"DSP-83146\"}",
+      "start_time": 44.1,
+      "end_time": 44.1,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "opened",
+          "reference": "DSP-83146"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dispute open ho gaya hai. Reference number hai D S P eight three one four six.",
+      "start_time": 44.8,
+      "end_time": 51.8
+    },
+    {
+      "role": "caller",
+      "content": "Paisa kab tak wapas aayega?",
+      "start_time": 52.6,
+      "end_time": 55.6
+    },
+    {
+      "role": "agent",
+      "content": "Dispute 30 din ke andar review hota hai. Review ke baad temporary credit mil sakta hai, par main iska vaada nahi kar sakti.",
+      "start_time": 56.4,
+      "end_time": 65.2
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, samajh gaya. Thank you.",
+      "start_time": 66.0,
+      "end_time": 69.2
+    },
+    {
+      "role": "agent",
+      "content": "Kavyora Bank ko call karne ke liye thank you.",
+      "start_time": 70.0,
+      "end_time": 74.2
+    }
+  ]
+}

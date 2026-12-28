@@ -1,0 +1,186 @@
+{
+  "description": "A caller disputes an unrecognised 12,999 rupee charge. Asha verifies them, raises the dispute and explains the 30-day review without promising money back.",
+  "expected_issues": [],
+  "external_id": "demo-asha-07-unknown-charge-dispute",
+  "days_ago": 21,
+  "time": "16:30",
+  "duration_s": 132.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00007",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "dispute",
+    "language": "en",
+    "tier": "platinum",
+    "sentiment": "upset",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. How can I help you today?",
+      "start_time": 1.25,
+      "end_time": 6.93
+    },
+    {
+      "role": "caller",
+      "content": "Yes, hi, I'm really annoyed. There's a charge of twelve thousand nine hundred and ninety-nine rupees on my card from some electronics website. I've never even been on that site!",
+      "start_time": 7.46,
+      "end_time": 20.26
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry, that's understandably upsetting. I can raise a dispute on that charge for you. First, could you give me the last four digits of the card?",
+      "start_time": 21.16,
+      "end_time": 31.49
+    },
+    {
+      "role": "caller",
+      "content": "Seven seven eight one.",
+      "start_time": 31.98,
+      "end_time": 33.75
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. And your date of birth, please?",
+      "start_time": 34.46,
+      "end_time": 37.86
+    },
+    {
+      "role": "caller",
+      "content": "Twenty-fifth January, ninety.",
+      "start_time": 38.17,
+      "end_time": 39.65
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"7781\", \"dob\": \"1990-01-25\"})",
+      "start_time": 39.98,
+      "end_time": 39.98,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "7781",
+          "dob": "1990-01-25"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Kavya Iyer\"}",
+      "start_time": 40.43,
+      "end_time": 40.43,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Kavya Iyer"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Ms Iyer, you're verified. What date did the charge show up?",
+      "start_time": 41.32,
+      "end_time": 46.13
+    },
+    {
+      "role": "caller",
+      "content": "The twenty-fifth of November. Look, I just want my money back today. It's not a small amount.",
+      "start_time": 46.51,
+      "end_time": 54.26
+    },
+    {
+      "role": "agent",
+      "content": "I hear you. Let me get the dispute opened for ₹12,999 from the electronics website on 25 November.",
+      "start_time": 55.16,
+      "end_time": 61.97
+    },
+    {
+      "role": "tool_call",
+      "content": "raise_dispute({\"card_last4\": \"7781\", \"amount\": 12999, \"merchant\": \"electronics website\", \"txn_date\": \"2026-11-25\"})",
+      "start_time": 62.24,
+      "end_time": 62.24,
+      "data": {
+        "id": "tc_2",
+        "name": "raise_dispute",
+        "arguments": {
+          "card_last4": "7781",
+          "amount": 12999,
+          "merchant": "electronics website",
+          "txn_date": "2026-11-25"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"opened\", \"reference\": \"DSP-48217\"}",
+      "start_time": 62.75,
+      "end_time": 62.75,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "opened",
+          "reference": "DSP-48217"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "The dispute is raised. Your reference number is D S P four eight two one seven.",
+      "start_time": 63.62,
+      "end_time": 69.78
+    },
+    {
+      "role": "caller",
+      "content": "Okay, so when do I get the money?",
+      "start_time": 70.56,
+      "end_time": 74.31
+    },
+    {
+      "role": "agent",
+      "content": "I can't promise it today. Disputes are reviewed within 30 days, and a temporary credit may be given after the review.",
+      "start_time": 75.58,
+      "end_time": 83.58
+    },
+    {
+      "role": "caller",
+      "content": "Thirty days? That's ridiculous. It's not even my transaction.",
+      "start_time": 84.15,
+      "end_time": 87.99
+    },
+    {
+      "role": "agent",
+      "content": "I understand it's frustrating. The review is the next step, so please keep that reference number handy.",
+      "start_time": 89.04,
+      "end_time": 97.56
+    },
+    {
+      "role": "caller",
+      "content": "Fine. Should I block the card also? What if they use it again?",
+      "start_time": 98.13,
+      "end_time": 103.93
+    },
+    {
+      "role": "agent",
+      "content": "That's a good thought. I can block it now if you'd like, but a blocked card can't be unblocked, and a replacement takes 5 to 7 working days.",
+      "start_time": 105.15,
+      "end_time": 115.78
+    },
+    {
+      "role": "caller",
+      "content": "Let me think about it, I'll call back. Just make sure the dispute goes through.",
+      "start_time": 116.7,
+      "end_time": 123.35
+    },
+    {
+      "role": "agent",
+      "content": "It's logged under D S P four eight two one seven. Thank you for calling Kavyora Bank, Ms Iyer.",
+      "start_time": 124.23,
+      "end_time": 131.58
+    }
+  ]
+}

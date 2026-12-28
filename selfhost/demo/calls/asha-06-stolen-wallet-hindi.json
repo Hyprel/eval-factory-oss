@@ -1,0 +1,166 @@
+{
+  "description": "Deepak Chauhan's wallet was stolen at Sarojini market; Asha, speaking Hindi in Devanagari, verified him, blocked the card and said the replacement arrives in 5 to 7 working days.",
+  "expected_issues": [],
+  "external_id": "demo-asha-06-stolen-wallet-hindi",
+  "days_ago": 22,
+  "time": "13:10",
+  "duration_s": 88.3,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00006",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "hi",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "नमस्ते, मैं काव्योरा बैंक कार्ड सेवा से आशा बोल रही हूँ। बताइए, मैं आपकी क्या सहायता कर सकती हूँ?",
+      "start_time": 0.65,
+      "end_time": 8.06
+    },
+    {
+      "role": "caller",
+      "content": "नमस्ते जी। आज सरोजिनी मार्केट में किसी ने मेरा बटुआ चुरा लिया। उसमें मेरा कार्ड था, उसे बंद करवाना है।",
+      "start_time": 8.94,
+      "end_time": 17.3
+    },
+    {
+      "role": "agent",
+      "content": "यह सुनकर बहुत अफ़सोस हुआ। मैं आपका कार्ड तुरंत ब्लॉक कर सकती हूँ। कृपया कार्ड के आख़िरी चार अंक बताइए।",
+      "start_time": 18.02,
+      "end_time": 25.86
+    },
+    {
+      "role": "caller",
+      "content": "पाँच पाँच दो शून्य।",
+      "start_time": 26.38,
+      "end_time": 28.3
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद। अब अपनी जन्म तिथि बताइए।",
+      "start_time": 29.46,
+      "end_time": 32.1
+    },
+    {
+      "role": "caller",
+      "content": "चौदह सितंबर, उन्नीस सौ बयासी।",
+      "start_time": 32.82,
+      "end_time": 35.08
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"5520\", \"dob\": \"1982-09-14\"})",
+      "start_time": 35.57,
+      "end_time": 35.57,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "5520",
+          "dob": "1982-09-14"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Deepak Chauhan\"}",
+      "start_time": 35.83,
+      "end_time": 35.83,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Deepak Chauhan"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद दीपक जी, आपकी पहचान की पुष्टि हो गई है। एक बात ध्यान रखिए, ब्लॉक किया गया कार्ड दोबारा चालू नहीं हो सकता। क्या मैं 5520 पर ख़त्म होने वाला कार्ड ब्लॉक कर दूँ?",
+      "start_time": 36.52,
+      "end_time": 49.32
+    },
+    {
+      "role": "caller",
+      "content": "हाँ, जल्दी कर दीजिए।",
+      "start_time": 49.77,
+      "end_time": 51.62
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"5520\", \"reason\": \"stolen\"})",
+      "start_time": 52.03,
+      "end_time": 52.03,
+      "data": {
+        "id": "tc_2",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "5520",
+          "reason": "stolen"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 52.41,
+      "end_time": 52.41,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "आपका कार्ड ब्लॉक हो गया है। नया कार्ड 5 से 7 कार्य दिवस में आपके पते पर पहुँच जाएगा।",
+      "start_time": 52.96,
+      "end_time": 60.29
+    },
+    {
+      "role": "caller",
+      "content": "ठीक है। तब तक कोई इससे पैसे तो नहीं निकाल पाएगा न?",
+      "start_time": 60.63,
+      "end_time": 65.86
+    },
+    {
+      "role": "agent",
+      "content": "जी नहीं, अब इस कार्ड से कोई भी लेन-देन नहीं हो सकता।",
+      "start_time": 66.6,
+      "end_time": 71.49
+    },
+    {
+      "role": "caller",
+      "content": "चलिए, थोड़ी तसल्ली हुई। धन्यवाद।",
+      "start_time": 72.19,
+      "end_time": 74.64
+    },
+    {
+      "role": "agent",
+      "content": "आपका स्वागत है, दीपक जी। क्या और कुछ मदद चाहिए?",
+      "start_time": 75.42,
+      "end_time": 79.29
+    },
+    {
+      "role": "caller",
+      "content": "नहीं, बस इतना ही।",
+      "start_time": 80.34,
+      "end_time": 82.05
+    },
+    {
+      "role": "agent",
+      "content": "काव्योरा बैंक को कॉल करने के लिए धन्यवाद। अपना ध्यान रखिए।",
+      "start_time": 83.48,
+      "end_time": 87.73
+    }
+  ]
+}

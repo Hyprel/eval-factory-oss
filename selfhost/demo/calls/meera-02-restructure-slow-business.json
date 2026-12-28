@@ -1,0 +1,186 @@
+{
+  "description": "A borrower with slow business asks for smaller payments; the agent books a restructuring request in Hinglish.",
+  "expected_issues": [],
+  "external_id": "demo-meera-02-restructure-slow-business",
+  "days_ago": 28,
+  "time": "15:40",
+  "duration_s": 109.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00202",
+  "metadata": {
+    "intent": "restructure_request",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Prakash Jain",
+    "overdue_amount": "₹46,250",
+    "missed_emi_date": "55 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Prakash Jain?",
+      "start_time": 1.08,
+      "end_time": 6.31
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, Prakash bol raha hoon. Boliye.",
+      "start_time": 6.67,
+      "end_time": 9.78
+    },
+    {
+      "role": "agent",
+      "content": "Namaste Prakash ji. Security ke liye, aap apni date of birth confirm kar denge please?",
+      "start_time": 10.55,
+      "end_time": 16.55
+    },
+    {
+      "role": "caller",
+      "content": "Unnees January, unnees sau sattattar.",
+      "start_time": 17.08,
+      "end_time": 19.34
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, ek second.",
+      "start_time": 20.61,
+      "end_time": 22.16
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Prakash Jain\"})",
+      "start_time": 22.54,
+      "end_time": 22.54,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Prakash Jain"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"7720\", \"customer_name\": \"Prakash Jain\", \"dob\": \"1977-01-19\", \"product\": \"personal loan\", \"overdue_amount\": \"₹46,250\", \"missed_emi_date\": \"55 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 22.94,
+      "end_time": 22.94,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "7720",
+          "customer_name": "Prakash Jain",
+          "dob": "1977-01-19",
+          "product": "personal loan",
+          "overdue_amount": "₹46,250",
+          "missed_emi_date": "55 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, verify ho gaya. Aapke loan ending 7720 par ₹46,250 pending hai, us EMI se jo 55 din pehle due thi. Aap payment kab tak kar payenge?",
+      "start_time": 23.51,
+      "end_time": 33.65
+    },
+    {
+      "role": "caller",
+      "content": "Dekhiye madam, sach bataun toh dhandha bahut slow chal raha hai. Do mahine se kapde ka maal hi nahi nikla.",
+      "start_time": 34.62,
+      "end_time": 43.19
+    },
+    {
+      "role": "agent",
+      "content": "Samajh sakti hoon, business mein aisa time mushkil hota hai. Aap kya sochte hain, kaise manage karna aasaan hoga?",
+      "start_time": 44.23,
+      "end_time": 51.44
+    },
+    {
+      "role": "caller",
+      "content": "Kya EMI ko restructure kar sakte hain? Matlab thoda chhota karke, ek saath itna nahi ho paayega.",
+      "start_time": 51.82,
+      "end_time": 59.19
+    },
+    {
+      "role": "agent",
+      "content": "Haan, aap request kar sakte hain. Main aapke loan par 3-EMI restructuring ki eligibility check karke request book kar deti hoon.",
+      "start_time": 59.84,
+      "end_time": 67.81
+    },
+    {
+      "role": "tool_call",
+      "content": "offer_restructure({\"loan_last4\": \"7720\"})",
+      "start_time": 68.24,
+      "end_time": 68.24,
+      "data": {
+        "id": "tc_2",
+        "name": "offer_restructure",
+        "arguments": {
+          "loan_last4": "7720"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"eligible\": true, \"request_id\": \"RST-40917\", \"plan\": \"3-EMI restructuring\", \"next_step\": \"loan team will call within 2 working days with the revised schedule\"}",
+      "start_time": 68.64,
+      "end_time": 68.64,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "eligible": true,
+          "request_id": "RST-40917",
+          "plan": "3-EMI restructuring",
+          "next_step": "loan team will call within 2 working days with the revised schedule"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Aap eligible hain. Request ID hai R S T, four zero nine one seven. Loan team do working days mein aapko naya schedule bata degi.",
+      "start_time": 69.54,
+      "end_time": 79.14
+    },
+    {
+      "role": "caller",
+      "content": "Achha, theek hai. Tab tak kuch bharna padega kya?",
+      "start_time": 79.53,
+      "end_time": 83.54
+    },
+    {
+      "role": "agent",
+      "content": "Naya schedule aane par team aapko exact amounts bata degi. Agar aap usse pehle kuch pay karna chahein toh app ya branch se kar sakte hain.",
+      "start_time": 84.15,
+      "end_time": 93.95
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai madam, main wait karta hoon unke call ka.",
+      "start_time": 94.31,
+      "end_time": 98.54
+    },
+    {
+      "role": "agent",
+      "content": "Bilkul. Aur kuch madad chahiye aapko?",
+      "start_time": 99.54,
+      "end_time": 101.99
+    },
+    {
+      "role": "caller",
+      "content": "Nahi nahi, bas itna hi. Dhanyavaad.",
+      "start_time": 102.38,
+      "end_time": 105.21
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad Prakash ji, aapka din achha rahe.",
+      "start_time": 105.87,
+      "end_time": 108.54
+    }
+  ]
+}

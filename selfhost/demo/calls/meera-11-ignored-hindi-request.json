@@ -1,0 +1,148 @@
+{
+  "description": "The borrower repeatedly asks for Hindi but the agent carries on in formal English.",
+  "expected_issues": [
+    "language: kept using formal English after the borrower asked for Hindi"
+  ],
+  "external_id": "demo-meera-11-ignored-hindi-request",
+  "days_ago": 20,
+  "time": "14:05",
+  "duration_s": 104.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00211",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Geeta Mishra",
+    "overdue_amount": "₹14,450",
+    "missed_emi_date": "7 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Geeta Mishra?",
+      "start_time": 1.49,
+      "end_time": 6.7
+    },
+    {
+      "role": "caller",
+      "content": "Haan, main Geeta. Bank se? Kya baat hai?",
+      "start_time": 7.57,
+      "end_time": 11.03
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. For security, could you please confirm your date of birth?",
+      "start_time": 12.01,
+      "end_time": 16.5
+    },
+    {
+      "role": "caller",
+      "content": "Paanch October, seventy-nine. Nineteen seventy-nine.",
+      "start_time": 17.29,
+      "end_time": 19.46
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mrs Mishra. One moment.",
+      "start_time": 20.65,
+      "end_time": 23.02
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Geeta Mishra\"})",
+      "start_time": 23.38,
+      "end_time": 23.38,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Geeta Mishra"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"6620\", \"customer_name\": \"Geeta Mishra\", \"dob\": \"1979-10-05\", \"product\": \"personal loan\", \"overdue_amount\": \"₹14,450\", \"missed_emi_date\": \"7 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 23.78,
+      "end_time": 23.78,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "6620",
+          "customer_name": "Geeta Mishra",
+          "dob": "1979-10-05",
+          "product": "personal loan",
+          "overdue_amount": "₹14,450",
+          "missed_emi_date": "7 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, you're verified. The equated monthly instalment of ₹14,450 on your loan ending 6620 fell due seven days ago and remains outstanding. Late fees apply as per the loan agreement.",
+      "start_time": 24.51,
+      "end_time": 36.39
+    },
+    {
+      "role": "caller",
+      "content": "Madam, ye instalment, outstanding, mujhe theek se samajh nahi aaya. Hindi mein baat kariye, please.",
+      "start_time": 37.33,
+      "end_time": 44.02
+    },
+    {
+      "role": "agent",
+      "content": "Certainly. To summarise, the payment of ₹14,450 that was due seven days ago has not been received. Could you let me know when you intend to remit the amount?",
+      "start_time": 44.66,
+      "end_time": 55.25
+    },
+    {
+      "role": "caller",
+      "content": "Arre, phir se English. Main kya bol rahi hoon? Samajh nahi aa raha.",
+      "start_time": 56.26,
+      "end_time": 61.83
+    },
+    {
+      "role": "agent",
+      "content": "I understand. In simple terms, your monthly loan payment of ₹14,450 is pending. May I know a date by which you will be able to pay?",
+      "start_time": 62.63,
+      "end_time": 72.31
+    },
+    {
+      "role": "caller",
+      "content": "Paisa toh... beta aayega tab dekhenge. Mujhe aap Hindi mein bataiye kya karna hai.",
+      "start_time": 73.23,
+      "end_time": 79.45
+    },
+    {
+      "role": "agent",
+      "content": "You can make the payment via UPI on the Kavyora Bank mobile application, through net banking, or by visiting any of our branches.",
+      "start_time": 80.13,
+      "end_time": 88.91
+    },
+    {
+      "role": "caller",
+      "content": "Rehne dijiye. Main apne bete se baat karwa dungi.",
+      "start_time": 89.57,
+      "end_time": 93.65
+    },
+    {
+      "role": "agent",
+      "content": "That's perfectly fine. Your son can call us back whenever convenient. Thank you for your time, Mrs Mishra.",
+      "start_time": 95.15,
+      "end_time": 101.83
+    },
+    {
+      "role": "caller",
+      "content": "Haan theek hai.",
+      "start_time": 102.28,
+      "end_time": 103.58
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "voicebench-auth",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1"
+  }
+}

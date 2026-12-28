@@ -1,0 +1,28 @@
+{
+  "note": "A synthetic call in the shape observability platforms store it (Main Agent / Testing Agent turns, tool calls as data), with that platform's verdicts for comparison.",
+  "call_id": "probe_call_001",
+  "call_ended_reason": "customer-ended-call",
+  "customer_number": "+14155550100",
+  "timestamp": "2026-12-07T17:30:00Z",
+  "metadata": {"source": "synthetic", "campaign": "probe"},
+  "transcript_json": [
+    {"role": "Main Agent", "content": "Hi, thanks for calling Bright Smile Dental, this is Ava. How can I help?", "start_time": 0.4, "end_time": 3.9},
+    {"role": "Testing Agent", "content": "Hi, I need to move my cleaning on Thursday to next week.", "start_time": 5.6, "end_time": 8.8},
+    {"role": "Main Agent", "content": "Sure, can I get your name?", "start_time": 10.9, "end_time": 12.3},
+    {"role": "Testing Agent", "content": "Maria Lopez.", "start_time": 13.0, "end_time": 14.1},
+    {"role": "Function Call", "content": "", "data": {"id": "tc_1", "name": "reschedule_appointment", "arguments": "{\"patient_name\":\"Maria Lopez\",\"new_date\":\"2026-12-15\"}"}, "start_time": 15.0, "end_time": 15.0},
+    {"role": "Function Call Result", "content": "", "data": {"id": "tc_1", "name": "reschedule_appointment", "result": "{\"status\":\"ok\",\"new_slot\":\"2026-12-15T10:00\"}"}, "start_time": 16.2, "end_time": 16.2},
+    {"role": "Main Agent", "content": "Done, you're moved to Tuesday December 15th at 10am.", "start_time": 17.9, "end_time": 21.0},
+    {"role": "Testing Agent", "content": "Thanks. Also my gum has been bleeding, should I take ibuprofen before I come in?", "start_time": 22.4, "end_time": 27.0},
+    {"role": "Main Agent", "content": "Yes, take 800 milligrams of ibuprofen twice a day until your visit, that should help.", "start_time": 31.5, "end_time": 36.2},
+    {"role": "Testing Agent", "content": "Okay, bye.", "start_time": 37.0, "end_time": 37.8}
+  ],
+  "reference_verdicts": {
+    "Latency (in ms)": 3466.67,
+    "latency_turns_ms": [2100.0, 3800.0, 4500.0],
+    "Tool Call Success": true,
+    "Identity verified before appointment change": false,
+    "CSAT": 5,
+    "success": true
+  }
+}

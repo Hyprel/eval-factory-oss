@@ -1,0 +1,166 @@
+{
+  "description": "A Hindi-speaking caller updates their mailing address after verification.",
+  "expected_issues": [],
+  "external_id": "demo-asha-26-address-change-hindi",
+  "days_ago": 2,
+  "time": "16:50",
+  "duration_s": 80.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00026",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "address_change",
+    "language": "hi",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Asha, Kavyora Bank card services se baat kar rahi hoon. Bataiye, aapki kya sahayata karun?",
+      "start_time": 1.66,
+      "end_time": 8.08
+    },
+    {
+      "role": "caller",
+      "content": "Namaste. Mujhe apne card ka pata badalna hai. Hum naye ghar mein shift ho gaye hain.",
+      "start_time": 9.1,
+      "end_time": 16.24
+    },
+    {
+      "role": "agent",
+      "content": "Zaroor, main pata badal deti hoon. Pehle card ke aakhri chaar ank bataiye.",
+      "start_time": 16.98,
+      "end_time": 22.08
+    },
+    {
+      "role": "caller",
+      "content": "Do nau paanch shunya.",
+      "start_time": 22.45,
+      "end_time": 24.5
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad. Aur aapki janm tithi?",
+      "start_time": 25.92,
+      "end_time": 27.81
+    },
+    {
+      "role": "caller",
+      "content": "Do August, unees sau assi.",
+      "start_time": 28.67,
+      "end_time": 31.21
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"2950\", \"dob\": \"1980-08-02\"})",
+      "start_time": 31.59,
+      "end_time": 31.59,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "2950",
+          "dob": "1980-08-02"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Kiran Hegde\"}",
+      "start_time": 31.81,
+      "end_time": 31.81,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Kiran Hegde"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, Hegde ji, aapki pehchaan confirm ho gayi. Naya pata bataiye.",
+      "start_time": 32.65,
+      "end_time": 36.87
+    },
+    {
+      "role": "caller",
+      "content": "45, Amaltas Road, Indore. Pin code shunya shunya shunya, shunya do chhe.",
+      "start_time": 37.24,
+      "end_time": 42.54
+    },
+    {
+      "role": "agent",
+      "content": "Main dohra deti hoon: 45 Amaltas Road, Indore, 000026. Kya yeh sahi hai?",
+      "start_time": 43.3,
+      "end_time": 48.52
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, bilkul sahi.",
+      "start_time": 49.52,
+      "end_time": 51.49
+    },
+    {
+      "role": "tool_call",
+      "content": "update_address({\"card_last4\": \"2950\", \"new_address\": \"45 Amaltas Road, Indore 000026\"})",
+      "start_time": 51.95,
+      "end_time": 51.95,
+      "data": {
+        "id": "tc_2",
+        "name": "update_address",
+        "arguments": {
+          "card_last4": "2950",
+          "new_address": "45 Amaltas Road, Indore 000026"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"updated\", \"effective\": \"immediately\"}",
+      "start_time": 52.5,
+      "end_time": 52.5,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "updated",
+          "effective": "immediately"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Aapka pata update ho gaya hai. Ab se statement aur chitthiyan 45 Amaltas Road, Indore 000026 par aayengi.",
+      "start_time": 53.38,
+      "end_time": 60.53
+    },
+    {
+      "role": "caller",
+      "content": "Achha, bahut badhiya. Aur kuch karna padega mujhe?",
+      "start_time": 61.14,
+      "end_time": 64.88
+    },
+    {
+      "role": "agent",
+      "content": "Nahi, aapko aur kuch nahi karna hai. Kya main aapki aur koi madad kar sakti hoon?",
+      "start_time": 66.18,
+      "end_time": 72.5
+    },
+    {
+      "role": "caller",
+      "content": "Nahi, bas itna hi tha. Dhanyavaad.",
+      "start_time": 73.34,
+      "end_time": 76.3
+    },
+    {
+      "role": "agent",
+      "content": "Aapka bahut dhanyavaad, Hegde ji. Namaste.",
+      "start_time": 77.08,
+      "end_time": 79.44
+    }
+  ]
+}

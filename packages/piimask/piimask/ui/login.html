@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>piimask: sign in</title>
+<style>
+:root{--desk:#e7e9ec;--sheet:#fbfbfa;--ink:#14181f;--ink-2:#566070;--rule:#c9cdd3;--signal:#1f5fd6;--alarm:#b3261e;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--desk:#12151a;--sheet:#1a1e25;--ink:#e9ebee;--ink-2:#9aa3b0;--rule:#343a44;--signal:#7aa7ff;--alarm:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--desk);color:var(--ink);font:14px/1.45 var(--sans)}
+form{width:min(360px,92vw);background:var(--sheet);border:1px solid var(--rule);padding:28px 26px 24px;border-radius:6px}
+h1{margin:0 0 2px;font:650 18px var(--sans)}h1 i{font:italic 400 17px var(--serif);color:var(--ink-2);margin-left:8px}
+p{margin:0 0 18px;color:var(--ink-2)}label{display:block;font-weight:550;margin:12px 0 4px}
+input{width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:inherit;font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+button{margin-top:18px;width:100%;padding:10px;border:0;border-radius:4px;background:var(--ink);color:var(--sheet);font:600 14px var(--sans);cursor:pointer}
+#err{min-height:20px;margin-top:12px;color:var(--alarm)}
+</style></head><body>
+<form id="f"><h1>piimask<i>sign in</i></h1><p>Use the account your administrator created for you.</p>
+<label for="u">Username</label><input id="u" autocomplete="username" required autofocus>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<button>Sign in</button><div id="err" role="alert"></div></form>
+<script>
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value,password:p.value})});
+ if(r.ok){location.href='/'}else{const j=await r.json().catch(()=>({}));err.textContent=j.error||'Sign-in failed'}};
+</script></body></html>

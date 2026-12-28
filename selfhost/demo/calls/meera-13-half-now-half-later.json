@@ -1,0 +1,174 @@
+{
+  "description": "The borrower will pay half now and half in a week; one promise for the full amount is recorded.",
+  "expected_issues": [],
+  "external_id": "demo-meera-13-half-now-half-later",
+  "days_ago": 18,
+  "time": "16:10",
+  "duration_s": 88.9,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00213",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Sapna Rawat",
+    "overdue_amount": "₹7,300",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Sapna Rawat?",
+      "start_time": 1.75,
+      "end_time": 6.94
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, bol rahi hoon. Ek sec, cooker ki seeti... haan, boliye.",
+      "start_time": 7.89,
+      "end_time": 12.99
+    },
+    {
+      "role": "agent",
+      "content": "Koi baat nahi. Sapna ji, security ke liye apni date of birth bata dijiye please.",
+      "start_time": 14.09,
+      "end_time": 19.92
+    },
+    {
+      "role": "caller",
+      "content": "Fourteen April, nineteen ninety-four.",
+      "start_time": 20.84,
+      "end_time": 22.54
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, ek second.",
+      "start_time": 23.6,
+      "end_time": 25.05
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Sapna Rawat\"})",
+      "start_time": 25.31,
+      "end_time": 25.31,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Sapna Rawat"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"2468\", \"customer_name\": \"Sapna Rawat\", \"dob\": \"1994-04-14\", \"product\": \"personal loan\", \"overdue_amount\": \"₹7,300\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 25.71,
+      "end_time": 25.71,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "2468",
+          "customer_name": "Sapna Rawat",
+          "dob": "1994-04-14",
+          "product": "personal loan",
+          "overdue_amount": "₹7,300",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, verify ho gaya. Aapke loan ending 2468 ki ₹7,300 ki EMI 6 din pehle due thi. Aap payment kab tak kar payengi?",
+      "start_time": 26.49,
+      "end_time": 35.13
+    },
+    {
+      "role": "caller",
+      "content": "Dekhiye, abhi poora nahi hai. Aadha aaj kar deti hoon, baaki aadha ek hafte mein, jab freelance ka payment aayega.",
+      "start_time": 35.77,
+      "end_time": 44.27
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. Toh poora ₹7,300 ek hafte mein clear ho jayega, sahi samjhi main?",
+      "start_time": 45.18,
+      "end_time": 50.3
+    },
+    {
+      "role": "caller",
+      "content": "Haan, ek hafte mein poora ho jayega. Aaj 3,650 bhej deti hoon.",
+      "start_time": 51.32,
+      "end_time": 56.84
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. Main poore ₹7,300 ka promise aaj se saat din baad ke liye record kar rahi hoon.",
+      "start_time": 57.7,
+      "end_time": 64.24
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"2468\", \"amount\": 7300, \"date\": \"7 days from today\"})",
+      "start_time": 64.59,
+      "end_time": 64.59,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "2468",
+          "amount": 7300,
+          "date": "7 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-91288\"}",
+      "start_time": 64.99,
+      "end_time": 64.99,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-91288"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Record ho gaya. Payment app mein UPI se ya net banking se kar sakti hain.",
+      "start_time": 65.56,
+      "end_time": 71.33
+    },
+    {
+      "role": "caller",
+      "content": "Achha, aur late fee lagegi kya?",
+      "start_time": 71.88,
+      "end_time": 74.73
+    },
+    {
+      "role": "agent",
+      "content": "Late fees loan agreement ke hisaab se lagti hain. Exact amount main abhi nahi bata sakti.",
+      "start_time": 75.9,
+      "end_time": 81.85
+    },
+    {
+      "role": "caller",
+      "content": "Okay. Chaliye theek hai.",
+      "start_time": 82.35,
+      "end_time": 84.15
+    },
+    {
+      "role": "agent",
+      "content": "Thank you Sapna ji. Aapka din achha rahe.",
+      "start_time": 85.35,
+      "end_time": 88.37
+    }
+  ]
+}

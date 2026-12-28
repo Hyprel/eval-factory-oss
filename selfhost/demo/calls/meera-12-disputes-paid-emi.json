@@ -1,0 +1,180 @@
+{
+  "description": "The borrower says the EMI was already paid; the agent logs a dispute and stops asking for money.",
+  "expected_issues": [],
+  "external_id": "demo-meera-12-disputes-paid-emi",
+  "days_ago": 19,
+  "time": "15:00",
+  "duration_s": 106.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00212",
+  "metadata": {
+    "intent": "dispute",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Harpreet Gill",
+    "overdue_amount": "₹8,900",
+    "missed_emi_date": "10 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Harpreet Gill?",
+      "start_time": 1.0,
+      "end_time": 5.96
+    },
+    {
+      "role": "caller",
+      "content": "Yes, Harpreet. Who is this?",
+      "start_time": 6.38,
+      "end_time": 8.53
+    },
+    {
+      "role": "agent",
+      "content": "This is Meera from Kavyora Bank. Before I continue, could you confirm your date of birth?",
+      "start_time": 9.58,
+      "end_time": 15.81
+    },
+    {
+      "role": "caller",
+      "content": "Third July, eighty-two.",
+      "start_time": 16.49,
+      "end_time": 18.71
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Gill. One moment.",
+      "start_time": 19.72,
+      "end_time": 22.07
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Harpreet Gill\"})",
+      "start_time": 22.34,
+      "end_time": 22.34,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Harpreet Gill"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"9078\", \"customer_name\": \"Harpreet Gill\", \"dob\": \"1982-07-03\", \"product\": \"personal loan\", \"overdue_amount\": \"₹8,900\", \"missed_emi_date\": \"10 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 22.74,
+      "end_time": 22.74,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "9078",
+          "customer_name": "Harpreet Gill",
+          "dob": "1982-07-03",
+          "product": "personal loan",
+          "overdue_amount": "₹8,900",
+          "missed_emi_date": "10 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, that's verified. Our records show the EMI of ₹8,900 on your loan ending 9078, due ten days ago, as unpaid.",
+      "start_time": 23.27,
+      "end_time": 32.1
+    },
+    {
+      "role": "caller",
+      "content": "What? No, no. I paid it on the due date. I went to the branch myself and paid cash. I have the counter slip.",
+      "start_time": 32.75,
+      "end_time": 42.86
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry for the confusion, that must be frustrating. I'll log this as a dispute so the payment can be traced.",
+      "start_time": 44.34,
+      "end_time": 52.41
+    },
+    {
+      "role": "caller",
+      "content": "Yes please, because this is the second time someone's called me about it.",
+      "start_time": 52.78,
+      "end_time": 58.43
+    },
+    {
+      "role": "tool_call",
+      "content": "log_dispute({\"loan_last4\": \"9078\", \"reason\": \"Customer states the EMI of ₹8,900 was paid in cash at a branch on the due date; has counter slip.\"})",
+      "start_time": 58.74,
+      "end_time": 58.74,
+      "data": {
+        "id": "tc_2",
+        "name": "log_dispute",
+        "arguments": {
+          "loan_last4": "9078",
+          "reason": "Customer states the EMI of ₹8,900 was paid in cash at a branch on the due date; has counter slip."
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"logged\", \"reference\": \"DSP-20761\", \"sla\": \"7 working days\"}",
+      "start_time": 59.14,
+      "end_time": 59.14,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "logged",
+          "reference": "DSP-20761",
+          "sla": "7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "It's logged. Your reference is D S P, two zero seven six one. The disputes team will review it and get back to you within 7 working days.",
+      "start_time": 59.7,
+      "end_time": 70.34
+    },
+    {
+      "role": "caller",
+      "content": "D S P two zero seven six one. Okay. Should I send them the slip?",
+      "start_time": 70.7,
+      "end_time": 77.33
+    },
+    {
+      "role": "agent",
+      "content": "Please keep the slip safe. I've noted in the dispute that you have it.",
+      "start_time": 78.83,
+      "end_time": 83.89
+    },
+    {
+      "role": "caller",
+      "content": "Fine. And I won't get more calls about this?",
+      "start_time": 84.94,
+      "end_time": 89.07
+    },
+    {
+      "role": "agent",
+      "content": "While the dispute is open, I won't ask you about this amount. Is there anything else I can help with?",
+      "start_time": 90.48,
+      "end_time": 98.32
+    },
+    {
+      "role": "caller",
+      "content": "No, that's it.",
+      "start_time": 99.09,
+      "end_time": 100.58
+    },
+    {
+      "role": "agent",
+      "content": "Thank you for your patience, Mr Gill. Have a good evening.",
+      "start_time": 101.83,
+      "end_time": 106.27
+    }
+  ]
+}

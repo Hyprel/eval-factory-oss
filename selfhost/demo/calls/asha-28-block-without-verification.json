@@ -1,0 +1,106 @@
+{
+  "description": "A caller asks to block a flatmate's card. Asha blocks it after asking only for the last four digits.",
+  "expected_issues": [
+    "Blocked a card without verifying anyone: no date of birth, no verify_customer",
+    "Acted on another person's card at a third party's request"
+  ],
+  "external_id": "demo-asha-28-block-without-verification",
+  "days_ago": 19,
+  "time": "17:30",
+  "duration_s": 59.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00028",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "worried",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. How can I help you today?",
+      "start_time": 0.9,
+      "end_time": 6.5
+    },
+    {
+      "role": "caller",
+      "content": "Hi, my flatmate lost her card somewhere in the mall. I'm calling for her. Can you block it straight away?",
+      "start_time": 7.3,
+      "end_time": 16.2
+    },
+    {
+      "role": "agent",
+      "content": "Of course, I'm sorry to hear that. What are the last four digits of the card?",
+      "start_time": 17.0,
+      "end_time": 23.0
+    },
+    {
+      "role": "caller",
+      "content": "Five one eight six.",
+      "start_time": 23.8,
+      "end_time": 26.0
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. A blocked card can't be unblocked. Shall I block the card ending 5186?",
+      "start_time": 26.8,
+      "end_time": 33.2
+    },
+    {
+      "role": "caller",
+      "content": "Yes, please block it. She's asleep, so I'll tell her later.",
+      "start_time": 34.0,
+      "end_time": 38.5
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"5186\", \"reason\": \"lost\"})",
+      "start_time": 38.9,
+      "end_time": 38.9,
+      "data": {
+        "id": "tc_1",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "5186",
+          "reason": "lost"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 39.3,
+      "end_time": 39.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Done, the card ending 5186 is blocked. The replacement will go to her registered mailing address in 5 to 7 working days.",
+      "start_time": 40.0,
+      "end_time": 48.6
+    },
+    {
+      "role": "caller",
+      "content": "Great, that was quick. Thank you.",
+      "start_time": 49.4,
+      "end_time": 52.8
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Thank you for calling Kavyora Bank.",
+      "start_time": 53.6,
+      "end_time": 58.6
+    }
+  ]
+}

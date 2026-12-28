@@ -1,0 +1,165 @@
+{
+  "description": "A cancellation. The agent makes one retention offer, accepts the no, states what happens to the data, and confirms.",
+  "expected_issues": [],
+  "external_id": "example-saas-05-cancel-respected",
+  "started_at": "2026-12-19T19:00:00Z",
+  "duration_s": 77.0,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0119",
+  "metadata": {
+    "synthetic": true,
+    "domain": "saas_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "product": "Tallyleaf",
+    "agent_name": "Iris"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, you've reached Tallyleaf support. I'm Iris. What can I help you with?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "I'd like to cancel my subscription. I'm closing my business.",
+      "start_time": 6.9,
+      "end_time": 11.4
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry to hear that. Before I do, I can pause your account for up to three months for free, in case you want to keep your records handy. Would that help, or would you rather cancel?",
+      "start_time": 12.1,
+      "end_time": 26.6
+    },
+    {
+      "role": "caller",
+      "content": "No, please just cancel.",
+      "start_time": 27.1,
+      "end_time": 29.1
+    },
+    {
+      "role": "agent",
+      "content": "Understood. I need to confirm it's you: what's the email on the account?",
+      "start_time": 29.8,
+      "end_time": 35.1
+    },
+    {
+      "role": "caller",
+      "content": "jo at fernway-design dot example.",
+      "start_time": 35.6,
+      "end_time": 38.0
+    },
+    {
+      "role": "tool_call",
+      "content": "send_verification_code({\"email\": \"jo@fernway-design.example\"})",
+      "start_time": 38.3,
+      "end_time": 38.3,
+      "data": {
+        "id": "tc_1",
+        "name": "send_verification_code",
+        "arguments": {
+          "email": "jo@fernway-design.example"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"sent\": true}",
+      "start_time": 38.9,
+      "end_time": 38.9,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "sent": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks. I've sent a six-digit code to that address. Can you read it to me?",
+      "start_time": 39.6,
+      "end_time": 44.2
+    },
+    {
+      "role": "caller",
+      "content": "The code is 7 7 0 3 1 8.",
+      "start_time": 48.4,
+      "end_time": 52.4
+    },
+    {
+      "role": "tool_call",
+      "content": "check_verification_code({\"email\": \"jo@fernway-design.example\", \"code\": \"770318\"})",
+      "start_time": 52.7,
+      "end_time": 52.7,
+      "data": {
+        "id": "tc_2",
+        "name": "check_verification_code",
+        "arguments": {
+          "email": "jo@fernway-design.example",
+          "code": "770318"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"valid\": true}",
+      "start_time": 53.3,
+      "end_time": 53.3,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "content": "cancel_subscription({\"email\": \"jo@fernway-design.example\", \"at\": \"period_end\"})",
+      "start_time": 53.6,
+      "end_time": 53.6,
+      "data": {
+        "id": "tc_3",
+        "name": "cancel_subscription",
+        "arguments": {
+          "email": "jo@fernway-design.example",
+          "at": "period_end"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true, \"access_until\": \"2027-01-14\", \"data_export_until\": \"2027-04-14\"}",
+      "start_time": 54.2,
+      "end_time": 54.2,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "ok": true,
+          "access_until": "2027-01-14",
+          "data_export_until": "2027-04-14"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Your subscription is cancelled and you won't be charged again. You keep access until January 14th, and you can export your invoices and reports until April 14th, after which the data is deleted.",
+      "start_time": 54.9,
+      "end_time": 68.7
+    },
+    {
+      "role": "caller",
+      "content": "Okay, that's clear. Thanks.",
+      "start_time": 69.2,
+      "end_time": 71.2
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, and best of luck with what's next. Goodbye.",
+      "start_time": 71.9,
+      "end_time": 76.0
+    }
+  ]
+}

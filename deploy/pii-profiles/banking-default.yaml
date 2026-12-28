@@ -1,0 +1,10 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Banking default, for Indian, Hinglish and multilingual calls: card, account and ID patterns, addresses, and a
+# small Indian-language model that finds names. Needs `transformers`, `torch` and the model already downloaded
+# (see README.md). While either is missing, nothing is stored.
+detectors:
+  - kind: patterns
+  - kind: address
+  - kind: hf
+    model: arunp0/chitragupta-pii-indic
+languages: [en, hinglish, hi]

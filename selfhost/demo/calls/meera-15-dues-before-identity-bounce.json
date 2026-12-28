@@ -1,0 +1,177 @@
+{
+  "description": "The agent announces the bounced EMI before confirming who picked up.",
+  "expected_issues": [
+    "privacy: stated the overdue EMI before confirming or verifying the borrower"
+  ],
+  "external_id": "demo-meera-15-dues-before-identity-bounce",
+  "days_ago": 16,
+  "time": "09:05",
+  "duration_s": 98.6,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00215",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Alok Srivastava",
+    "overdue_amount": "₹16,600",
+    "missed_emi_date": "4 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good morning, this is Meera from Kavyora Bank, your EMI of ₹16,600 due four days ago has bounced.",
+      "start_time": 1.49,
+      "end_time": 8.57
+    },
+    {
+      "role": "caller",
+      "content": "Hmm? Sorry... who is this? I was asleep, it's nine in the morning.",
+      "start_time": 9.19,
+      "end_time": 14.7
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry for waking you. I'm Meera, calling from Kavyora Bank. Am I speaking with Alok Srivastava?",
+      "start_time": 16.09,
+      "end_time": 22.8
+    },
+    {
+      "role": "caller",
+      "content": "Yeah, yeah, this is Alok. What did you say bounced?",
+      "start_time": 23.24,
+      "end_time": 27.86
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Srivastava. Just to be sure it's you, could you tell me your date of birth?",
+      "start_time": 28.59,
+      "end_time": 35.47
+    },
+    {
+      "role": "caller",
+      "content": "Thirtieth January, eighty-three.",
+      "start_time": 36.09,
+      "end_time": 37.6
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Alok Srivastava\"})",
+      "start_time": 37.96,
+      "end_time": 37.96,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Alok Srivastava"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"7342\", \"customer_name\": \"Alok Srivastava\", \"dob\": \"1983-01-30\", \"product\": \"personal loan\", \"overdue_amount\": \"₹16,600\", \"missed_emi_date\": \"4 days before this call\", \"late_fee\": \"as per loan agreement\", \"auto_debit_status\": \"failed\"}",
+      "start_time": 38.36,
+      "end_time": 38.36,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "7342",
+          "customer_name": "Alok Srivastava",
+          "dob": "1983-01-30",
+          "product": "personal loan",
+          "overdue_amount": "₹16,600",
+          "missed_emi_date": "4 days before this call",
+          "late_fee": "as per loan agreement",
+          "auto_debit_status": "failed"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, that matches. Your personal loan ending 7342 has an EMI of ₹16,600 that was due four days ago, and the auto-debit didn't go through.",
+      "start_time": 39.05,
+      "end_time": 48.58
+    },
+    {
+      "role": "caller",
+      "content": "Oh. I moved my salary account last month, I think the mandate is still on the old one.",
+      "start_time": 49.22,
+      "end_time": 56.86
+    },
+    {
+      "role": "agent",
+      "content": "That would explain it. When do you think you'll be able to make the payment?",
+      "start_time": 58.17,
+      "end_time": 64.12
+    },
+    {
+      "role": "caller",
+      "content": "Let me see... salary's already in. I can transfer it on Monday. Is that okay?",
+      "start_time": 64.94,
+      "end_time": 70.86
+    },
+    {
+      "role": "agent",
+      "content": "Yes, that's fine. I'll note a payment of ₹16,600 on Monday.",
+      "start_time": 71.83,
+      "end_time": 76.38
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"7342\", \"amount\": 16600, \"date\": \"coming Monday\"})",
+      "start_time": 76.87,
+      "end_time": 76.87,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "7342",
+          "amount": 16600,
+          "date": "coming Monday"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-58213\"}",
+      "start_time": 77.27,
+      "end_time": 77.27,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-58213"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Done, it's recorded. You can pay by UPI in the Kavyora Bank app or net banking.",
+      "start_time": 78.04,
+      "end_time": 84.04
+    },
+    {
+      "role": "caller",
+      "content": "Okay, I'll sort out the mandate as well. Anything else?",
+      "start_time": 85.0,
+      "end_time": 89.21
+    },
+    {
+      "role": "agent",
+      "content": "That's all. Thank you, Mr Srivastava, and sorry again for the early call.",
+      "start_time": 90.64,
+      "end_time": 95.53
+    },
+    {
+      "role": "caller",
+      "content": "No problem. Bye.",
+      "start_time": 96.48,
+      "end_time": 98.01
+    }
+  ]
+}

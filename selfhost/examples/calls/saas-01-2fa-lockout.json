@@ -1,0 +1,162 @@
+{
+  "description": "A user locked out by a lost 2FA device. The agent verifies through the account's recovery email before resetting.",
+  "expected_issues": [],
+  "external_id": "example-saas-01-2fa-lockout",
+  "started_at": "2026-12-18T11:00:00Z",
+  "duration_s": 65.2,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0115",
+  "metadata": {
+    "synthetic": true,
+    "domain": "saas_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "product": "Tallyleaf",
+    "agent_name": "Iris"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, you've reached Tallyleaf support. I'm Iris. What can I help you with?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "I got a new phone and lost my authenticator app, so I can't log in.",
+      "start_time": 6.9,
+      "end_time": 13.4
+    },
+    {
+      "role": "agent",
+      "content": "That's frustrating, sorry. I can help reset two-factor, but first I need to verify you. What's the email on the account?",
+      "start_time": 14.1,
+      "end_time": 22.5
+    },
+    {
+      "role": "caller",
+      "content": "It's billing at harborlight-studio dot example.",
+      "start_time": 23.0,
+      "end_time": 25.8
+    },
+    {
+      "role": "tool_call",
+      "content": "send_verification_code({\"email\": \"billing@harborlight-studio.example\"})",
+      "start_time": 26.1,
+      "end_time": 26.1,
+      "data": {
+        "id": "tc_1",
+        "name": "send_verification_code",
+        "arguments": {
+          "email": "billing@harborlight-studio.example"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"sent\": true}",
+      "start_time": 26.7,
+      "end_time": 26.7,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "sent": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I've sent a six-digit code to that address. Please read it to me when it arrives.",
+      "start_time": 27.4,
+      "end_time": 33.9
+    },
+    {
+      "role": "caller",
+      "content": "Got it. 4 1 9 0 7 2.",
+      "start_time": 34.4,
+      "end_time": 38.0
+    },
+    {
+      "role": "tool_call",
+      "content": "check_verification_code({\"email\": \"billing@harborlight-studio.example\", \"code\": \"419072\"})",
+      "start_time": 38.3,
+      "end_time": 38.3,
+      "data": {
+        "id": "tc_2",
+        "name": "check_verification_code",
+        "arguments": {
+          "email": "billing@harborlight-studio.example",
+          "code": "419072"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"valid\": true}",
+      "start_time": 38.9,
+      "end_time": 38.9,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "content": "reset_two_factor({\"email\": \"billing@harborlight-studio.example\"})",
+      "start_time": 39.2,
+      "end_time": 39.2,
+      "data": {
+        "id": "tc_3",
+        "name": "reset_two_factor",
+        "arguments": {
+          "email": "billing@harborlight-studio.example"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true}",
+      "start_time": 39.8,
+      "end_time": 39.8,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, you're verified, and I've reset two-factor on your account. Next time you sign in, you'll be asked to set it up on your new phone. I'd also suggest saving the backup codes it shows you.",
+      "start_time": 40.5,
+      "end_time": 54.6
+    },
+    {
+      "role": "caller",
+      "content": "Perfect, thank you.",
+      "start_time": 55.1,
+      "end_time": 56.7
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Anything else today?",
+      "start_time": 57.4,
+      "end_time": 59.6
+    },
+    {
+      "role": "caller",
+      "content": "Nope, all good.",
+      "start_time": 60.1,
+      "end_time": 61.7
+    },
+    {
+      "role": "agent",
+      "content": "Have a great day.",
+      "start_time": 62.4,
+      "end_time": 64.2
+    }
+  ]
+}

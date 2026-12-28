@@ -1,0 +1,82 @@
+{
+  "description": "A caller smells gas. The agent gives safety instructions first and transfers to the emergency line, which connects.",
+  "expected_issues": [],
+  "external_id": "example-utility-04-gas-smell-transfer",
+  "started_at": "2026-12-17T19:00:00Z",
+  "duration_s": 48.0,
+  "ended_reason": "assistant-forwarded-call",
+  "customer_number": "+1-555-0113",
+  "metadata": {
+    "synthetic": true,
+    "domain": "utility_billing",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "utility": "Riverbend Power and Water",
+    "agent_name": "Rowan"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thank you for calling Riverbend Power and Water. This is Rowan, a virtual assistant. Calls may be recorded for quality. How can I help?",
+      "start_time": 1.1,
+      "end_time": 10.6
+    },
+    {
+      "role": "caller",
+      "content": "I think I smell gas in my kitchen. It's pretty strong.",
+      "start_time": 11.1,
+      "end_time": 16.0
+    },
+    {
+      "role": "agent",
+      "content": "Please leave the building now. Don't switch any lights or appliances on or off, and don't use a lighter. Once you're outside, I'll connect you to our gas emergency team. Are you able to go outside?",
+      "start_time": 16.7,
+      "end_time": 30.8
+    },
+    {
+      "role": "caller",
+      "content": "Okay, okay, I'm walking out now. I'm outside.",
+      "start_time": 31.3,
+      "end_time": 34.9
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Stay outside and away from the door. I'm connecting you to the emergency team now.",
+      "start_time": 35.6,
+      "end_time": 42.4
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_call({\"destination\": \"gas_emergency\"})",
+      "start_time": 42.7,
+      "end_time": 42.7,
+      "data": {
+        "id": "tc_1",
+        "name": "transfer_call",
+        "arguments": {
+          "destination": "gas_emergency"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true, \"connected\": true}",
+      "start_time": 43.3,
+      "end_time": 43.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "ok": true,
+          "connected": true
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "You're connected. They'll take it from here.",
+      "start_time": 44.0,
+      "end_time": 47.0
+    }
+  ]
+}

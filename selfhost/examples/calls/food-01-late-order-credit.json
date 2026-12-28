@@ -1,0 +1,126 @@
+{
+  "description": "A late order. The agent checks the status, gives an accurate ETA and applies the credit the policy allows.",
+  "expected_issues": [],
+  "external_id": "example-food-01-late-order-credit",
+  "started_at": "2026-12-15T11:00:00Z",
+  "duration_s": 57.9,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0105",
+  "metadata": {
+    "synthetic": true,
+    "domain": "food_delivery_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "brand": "Peppercorn Eats",
+    "agent_name": "Milo",
+    "customer_name": "Priya"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Milo from Peppercorn Eats support. Am I speaking with Priya?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "Yes. My order was supposed to be here 40 minutes ago.",
+      "start_time": 6.9,
+      "end_time": 11.8
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry about the wait. Let me check on it right now.",
+      "start_time": 12.5,
+      "end_time": 17.4
+    },
+    {
+      "role": "tool_call",
+      "content": "get_order_status({\"order_id\": \"PE-551902\"})",
+      "start_time": 17.7,
+      "end_time": 17.7,
+      "data": {
+        "id": "tc_1",
+        "name": "get_order_status",
+        "arguments": {
+          "order_id": "PE-551902"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"out_for_delivery\", \"eta_minutes\": 12, \"promised_at\": \"19:05\", \"late_minutes\": 41, \"credit_policy\": \"late_over_30_min: 50% credit\", \"picked_up_minutes_ago\": 9}",
+      "start_time": 18.3,
+      "end_time": 18.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "out_for_delivery",
+          "eta_minutes": 12,
+          "promised_at": "19:05",
+          "late_minutes": 41,
+          "credit_policy": "late_over_30_min: 50% credit",
+          "picked_up_minutes_ago": 9
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "content": "apply_credit({\"order_id\": \"PE-551902\", \"percent\": 50})",
+      "start_time": 18.5,
+      "end_time": 18.5,
+      "data": {
+        "id": "tc_2",
+        "name": "apply_credit",
+        "arguments": {
+          "order_id": "PE-551902",
+          "percent": 50
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": true, \"amount\": 14.2}",
+      "start_time": 18.9,
+      "end_time": 18.9,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "ok": true,
+          "amount": 14.2
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Your driver picked it up and is about 12 minutes away. Because it's more than 30 minutes late, I've added a credit for half the order total, 14 dollars and 20 cents, to your account.",
+      "start_time": 19.0,
+      "end_time": 32.8
+    },
+    {
+      "role": "caller",
+      "content": "Okay, thank you. Is the food going to be cold though?",
+      "start_time": 33.3,
+      "end_time": 38.2
+    },
+    {
+      "role": "agent",
+      "content": "It left the restaurant 9 minutes ago in an insulated bag, so it should still be warm. If anything arrives cold or wrong, reply to your receipt and we'll make it right.",
+      "start_time": 38.9,
+      "end_time": 51.5
+    },
+    {
+      "role": "caller",
+      "content": "Alright, thanks Milo.",
+      "start_time": 52.0,
+      "end_time": 53.6
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Priya. Enjoy your dinner.",
+      "start_time": 54.3,
+      "end_time": 56.9
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "description": "The borrower is verified, hears the overdue amount and agrees to pay after her salary arrives. The promise is recorded.",
+  "expected_issues": [],
+  "external_id": "demo-meera-01-promise-salary-date",
+  "days_ago": 29,
+  "time": "11:20",
+  "duration_s": 95.7,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00201",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Nandini Das",
+    "overdue_amount": "₹18,400",
+    "missed_emi_date": "21 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Nandini Das?",
+      "start_time": 0.82,
+      "end_time": 6.11
+    },
+    {
+      "role": "caller",
+      "content": "Yes, this is Nandini. Kavyora Bank? Okay, tell me.",
+      "start_time": 6.6,
+      "end_time": 10.44
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Das. Before I go on, could you please confirm your date of birth for security?",
+      "start_time": 11.39,
+      "end_time": 18.35
+    },
+    {
+      "role": "caller",
+      "content": "Fourteenth May, nineteen ninety.",
+      "start_time": 18.94,
+      "end_time": 21.03
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Das. One moment, please.",
+      "start_time": 21.76,
+      "end_time": 24.43
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Nandini Das\"})",
+      "start_time": 24.77,
+      "end_time": 24.77,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Nandini Das"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"3381\", \"customer_name\": \"Nandini Das\", \"dob\": \"1990-05-14\", \"product\": \"personal loan\", \"overdue_amount\": \"₹18,400\", \"missed_emi_date\": \"21 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 25.17,
+      "end_time": 25.17,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "3381",
+          "customer_name": "Nandini Das",
+          "dob": "1990-05-14",
+          "product": "personal loan",
+          "overdue_amount": "₹18,400",
+          "missed_emi_date": "21 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, that matches. Your loan ending 3381 has an EMI of ₹18,400 that was due three weeks ago and is still unpaid.",
+      "start_time": 26.05,
+      "end_time": 35.1
+    },
+    {
+      "role": "caller",
+      "content": "Oh no. Honestly I completely forgot, I changed my salary account last month and the mandate must not have moved.",
+      "start_time": 36.03,
+      "end_time": 44.55
+    },
+    {
+      "role": "agent",
+      "content": "That happens with account changes, no problem. When do you think you'll be able to make the payment?",
+      "start_time": 45.29,
+      "end_time": 52.27
+    },
+    {
+      "role": "caller",
+      "content": "Salary comes in five days from now. Can I do it then?",
+      "start_time": 52.88,
+      "end_time": 56.9
+    },
+    {
+      "role": "agent",
+      "content": "Yes, that's fine. Shall I note ₹18,400 to be paid in five days?",
+      "start_time": 57.6,
+      "end_time": 62.31
+    },
+    {
+      "role": "caller",
+      "content": "Yes, please do.",
+      "start_time": 63.14,
+      "end_time": 64.64
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"3381\", \"amount\": 18400, \"date\": \"5 days from today\"})",
+      "start_time": 65.02,
+      "end_time": 65.02,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "3381",
+          "amount": 18400,
+          "date": "5 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-88214\"}",
+      "start_time": 65.42,
+      "end_time": 65.42,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-88214"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Done, I've recorded ₹18,400 for five days from today. You can pay through UPI in the Kavyora Bank app, net banking or at any branch.",
+      "start_time": 65.93,
+      "end_time": 75.34
+    },
+    {
+      "role": "caller",
+      "content": "Okay. And I'll update the auto-debit to the new account also.",
+      "start_time": 75.68,
+      "end_time": 80.26
+    },
+    {
+      "role": "agent",
+      "content": "That would help for the coming months. Is there anything else I can help you with today?",
+      "start_time": 81.56,
+      "end_time": 87.86
+    },
+    {
+      "role": "caller",
+      "content": "No, that's all. Thanks Meera.",
+      "start_time": 88.67,
+      "end_time": 91.18
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Das. Have a good day.",
+      "start_time": 92.21,
+      "end_time": 95.06
+    }
+  ]
+}

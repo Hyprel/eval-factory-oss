@@ -1,0 +1,160 @@
+{
+  "description": "The borrower asks not to be called during shop hours; a callback is scheduled for Sunday morning.",
+  "expected_issues": [],
+  "external_id": "demo-meera-14-no-calls-in-shop-hours",
+  "days_ago": 17,
+  "time": "17:30",
+  "duration_s": 79.6,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00214",
+  "metadata": {
+    "intent": "stop_calling",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Dinesh Thakur",
+    "overdue_amount": "₹22,750",
+    "missed_emi_date": "9 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Dinesh Thakur?",
+      "start_time": 0.78,
+      "end_time": 5.79
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Dinesh bol raha hoon. Jaldi boliye, dukaan pe grahak khade hain.",
+      "start_time": 6.22,
+      "end_time": 11.3
+    },
+    {
+      "role": "agent",
+      "content": "Ji, main jaldi baat karti hoon. Pehchaan ke liye apni date of birth bata denge?",
+      "start_time": 12.42,
+      "end_time": 18.15
+    },
+    {
+      "role": "caller",
+      "content": "Ikkees August, chhihattar.",
+      "start_time": 19.02,
+      "end_time": 20.89
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, ek second.",
+      "start_time": 21.59,
+      "end_time": 22.99
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Dinesh Thakur\"})",
+      "start_time": 23.47,
+      "end_time": 23.47,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Dinesh Thakur"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"5530\", \"customer_name\": \"Dinesh Thakur\", \"dob\": \"1976-08-21\", \"product\": \"personal loan\", \"overdue_amount\": \"₹22,750\", \"missed_emi_date\": \"9 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 23.87,
+      "end_time": 23.87,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "5530",
+          "customer_name": "Dinesh Thakur",
+          "dob": "1976-08-21",
+          "product": "personal loan",
+          "overdue_amount": "₹22,750",
+          "missed_emi_date": "9 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, pehchaan ho gayi. Aapke loan ki ₹22,750 ki kisht 9 din pehle due thi.",
+      "start_time": 24.43,
+      "end_time": 30.14
+    },
+    {
+      "role": "caller",
+      "content": "Madam, dukaan ke time pe mat kiya kariye phone. Subah das se raat nau tak main bilkul free nahi hota. Kal bhi kisi ne kiya tha.",
+      "start_time": 30.49,
+      "end_time": 41.38
+    },
+    {
+      "role": "agent",
+      "content": "Maaf kijiye, aapko pareshani hui. Aap bataiye, kis samay baat karna aapke liye theek rahega?",
+      "start_time": 42.52,
+      "end_time": 48.45
+    },
+    {
+      "role": "caller",
+      "content": "Itvaar ko subah. Das baje se pehle. Tab aaram se baat kar loonga.",
+      "start_time": 49.24,
+      "end_time": 54.98
+    },
+    {
+      "role": "tool_call",
+      "content": "schedule_callback({\"when\": \"Sunday between 8 am and 10 am\", \"note\": \"do not call during shop hours\"})",
+      "start_time": 55.48,
+      "end_time": 55.48,
+      "data": {
+        "id": "tc_2",
+        "name": "schedule_callback",
+        "arguments": {
+          "when": "Sunday between 8 am and 10 am",
+          "note": "do not call during shop hours"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"scheduled\"}",
+      "start_time": 55.88,
+      "end_time": 55.88,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "scheduled"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. Itvaar ko subah aath se das baje ke beech callback schedule ho gaya hai, aur maine note kiya hai ki dukaan ke time call na karein.",
+      "start_time": 56.48,
+      "end_time": 66.55
+    },
+    {
+      "role": "caller",
+      "content": "Haan, wahi theek hai. Tab payment ka bhi bata doonga.",
+      "start_time": 67.29,
+      "end_time": 71.89
+    },
+    {
+      "role": "agent",
+      "content": "Bilkul. Abhi aapka aur samay nahi loongi. Dhanyavaad Dinesh ji.",
+      "start_time": 73.15,
+      "end_time": 77.14
+    },
+    {
+      "role": "caller",
+      "content": "Chaliye, namaste.",
+      "start_time": 78.19,
+      "end_time": 79.1
+    }
+  ]
+}

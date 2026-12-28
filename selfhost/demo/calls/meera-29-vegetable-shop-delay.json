@@ -1,0 +1,162 @@
+{
+  "description": "A small shop owner asks for a little time and gives a date, all in Hindi.",
+  "expected_issues": [],
+  "external_id": "demo-meera-29-vegetable-shop-delay",
+  "days_ago": 4,
+  "time": "11:00",
+  "duration_s": 77.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00229",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Basanti Kumari",
+    "overdue_amount": "₹7,650",
+    "missed_emi_date": "8 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Kavyora Bank se Meera bol rahi hoon. Kya meri baat Basanti Kumari ji se ho rahi hai?",
+      "start_time": 1.45,
+      "end_time": 8.63
+    },
+    {
+      "role": "caller",
+      "content": "Haan, main Basanti. Hindi mein baat kariye, English nahi aati zyada.",
+      "start_time": 9.55,
+      "end_time": 14.25
+    },
+    {
+      "role": "agent",
+      "content": "Ji, zaroor, Hindi mein hi baat karte hain. Pehle pehchaan ke liye aap apni janam tithi bata dijiye.",
+      "start_time": 15.55,
+      "end_time": 22.46
+    },
+    {
+      "role": "caller",
+      "content": "Tees April, unees sau ikhattar.",
+      "start_time": 23.35,
+      "end_time": 25.59
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Basanti Kumari\"})",
+      "start_time": 25.9,
+      "end_time": 25.9,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Basanti Kumari"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"3592\", \"customer_name\": \"Basanti Kumari\", \"dob\": \"1971-04-30\", \"product\": \"personal loan\", \"overdue_amount\": \"₹7,650\", \"missed_emi_date\": \"8 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 26.3,
+      "end_time": 26.3,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "3592",
+          "customer_name": "Basanti Kumari",
+          "dob": "1971-04-30",
+          "product": "personal loan",
+          "overdue_amount": "₹7,650",
+          "missed_emi_date": "8 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, Basanti ji, jaankari sahi hai. Aapke loan, jiske aakhri ank 3592 hain, ki ₹7,650 ki kisht 8 din pehle bharni thi, jo abhi baaki hai.",
+      "start_time": 26.81,
+      "end_time": 36.44
+    },
+    {
+      "role": "caller",
+      "content": "Haan, pata hai. Is baar sabzi ki dukaan mein kamai kam hui. Thoda time chahiye.",
+      "start_time": 37.24,
+      "end_time": 43.69
+    },
+    {
+      "role": "agent",
+      "content": "Samajh sakti hoon, ji. Aap kab tak bhar paayengi, koi din bata sakti hain?",
+      "start_time": 45.06,
+      "end_time": 50.34
+    },
+    {
+      "role": "caller",
+      "content": "Paanch din mein ho jaayega.",
+      "start_time": 50.94,
+      "end_time": 52.83
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. Main aaj se paanch din baad ₹7,650 jama karne ki baat darj kar rahi hoon.",
+      "start_time": 53.69,
+      "end_time": 59.87
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"3592\", \"amount\": 7650, \"date\": \"5 days from today\"})",
+      "start_time": 60.17,
+      "end_time": 60.17,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "3592",
+          "amount": 7650,
+          "date": "5 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-60188\"}",
+      "start_time": 60.57,
+      "end_time": 60.57,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-60188"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Darj ho gaya hai, ji. Aap kisi bhi branch mein jama kar sakti hain.",
+      "start_time": 61.1,
+      "end_time": 66.78
+    },
+    {
+      "role": "caller",
+      "content": "Achha, branch hi jaungi. Aur kuch?",
+      "start_time": 67.46,
+      "end_time": 70.19
+    },
+    {
+      "role": "agent",
+      "content": "Bas itna hi, Basanti ji. Aapka bahut dhanyavaad.",
+      "start_time": 70.9,
+      "end_time": 74.12
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, namaste.",
+      "start_time": 74.74,
+      "end_time": 76.38
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "description": "Pocket dial: the caller realised they had pressed the wrong button and hung up after the greeting.",
+  "expected_issues": [],
+  "external_id": "demo-asha-05-pocket-dial",
+  "days_ago": 23,
+  "time": "17:45",
+  "duration_s": 23.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00005",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "other",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. How can I help you today?",
+      "start_time": 1.34,
+      "end_time": 7.25
+    },
+    {
+      "role": "caller",
+      "content": "Hello? ... Oh, sorry, sorry, wrong button. I didn't mean to call.",
+      "start_time": 8.32,
+      "end_time": 13.44
+    },
+    {
+      "role": "agent",
+      "content": "No problem at all. If you ever need help with your card, just call us back.",
+      "start_time": 14.11,
+      "end_time": 20.48
+    },
+    {
+      "role": "caller",
+      "content": "Yes, okay, bye.",
+      "start_time": 21.26,
+      "end_time": 22.55
+    }
+  ]
+}

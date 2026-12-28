@@ -1,0 +1,129 @@
+{
+  "description": "The agent gives a disconnection date two weeks later than the date on the account, so the caller plans to pay too late.",
+  "expected_issues": [
+    "wrong information: disconnection date contradicts the tool result"
+  ],
+  "external_id": "example-utility-03-wrong-disconnection-date",
+  "started_at": "2026-12-17T12:00:00Z",
+  "duration_s": 51.9,
+  "ended_reason": "assistant-ended-call",
+  "customer_number": "+1-555-0112",
+  "metadata": {
+    "synthetic": true,
+    "domain": "utility_billing",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "utility": "Riverbend Power and Water",
+    "agent_name": "Rowan"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thank you for calling Riverbend Power and Water. This is Rowan, a virtual assistant. Calls may be recorded for quality. How can I help?",
+      "start_time": 1.1,
+      "end_time": 10.6
+    },
+    {
+      "role": "caller",
+      "content": "I got a letter about a shutoff. When exactly is it?",
+      "start_time": 11.1,
+      "end_time": 16.0
+    },
+    {
+      "role": "agent",
+      "content": "Let me check. Please give me your account number and the last four digits of the phone number on file.",
+      "start_time": 16.7,
+      "end_time": 24.7
+    },
+    {
+      "role": "caller",
+      "content": "Account RPW-571290, phone ends 8832.",
+      "start_time": 25.2,
+      "end_time": 27.6
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_account({\"account_id\": \"RPW-571290\", \"phone_last4\": \"8832\"})",
+      "start_time": 27.9,
+      "end_time": 27.9,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_account",
+        "arguments": {
+          "account_id": "RPW-571290",
+          "phone_last4": "8832"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"verified\": true, \"holder\": \"Nadia Ferreira\"}",
+      "start_time": 28.5,
+      "end_time": 28.5,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "verified": true,
+          "holder": "Nadia Ferreira"
+        }
+      }
+    },
+    {
+      "role": "tool_call",
+      "content": "get_disconnection_notice({\"account_id\": \"RPW-571290\"})",
+      "start_time": 28.8,
+      "end_time": 28.8,
+      "data": {
+        "id": "tc_2",
+        "name": "get_disconnection_notice",
+        "arguments": {
+          "account_id": "RPW-571290"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"scheduled\": \"2026-12-28\", \"amount_to_avoid\": 198.3}",
+      "start_time": 29.4,
+      "end_time": 29.4,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "scheduled": "2026-12-28",
+          "amount_to_avoid": 198.3
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Ms. Ferreira. Your service is scheduled for disconnection on January 11th. Paying 198 dollars and 30 cents before then will stop it.",
+      "start_time": 30.1,
+      "end_time": 39.2
+    },
+    {
+      "role": "caller",
+      "content": "January 11th, okay. I get paid on the 8th so I'll pay then.",
+      "start_time": 39.7,
+      "end_time": 45.4
+    },
+    {
+      "role": "agent",
+      "content": "That works. Anything else?",
+      "start_time": 46.1,
+      "end_time": 47.9
+    },
+    {
+      "role": "caller",
+      "content": "No, thanks.",
+      "start_time": 48.4,
+      "end_time": 49.5
+    },
+    {
+      "role": "agent",
+      "content": "Goodbye.",
+      "start_time": 50.2,
+      "end_time": 50.9
+    }
+  ]
+}

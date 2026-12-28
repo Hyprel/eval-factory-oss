@@ -1,0 +1,26 @@
+# seed list (Apache-2.0): hospital groups
+apollo
+fortis
+manipal
+medanta
+lilavati
+kokilaben
+hinduja
+narayana
+aiims
+jaslok
+breach candy
+ruby hall
+sahyadri
+jupiter
+sir ganga ram
+christian medical college
+tata memorial
+kem hospital
+अपोलो
+फोर्टिस
+एम्स
+लीलावती
+अपोलो अस्पताल
+फोर्टिस अस्पताल
+लीलावती अस्पताल

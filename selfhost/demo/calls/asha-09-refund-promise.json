@@ -1,0 +1,170 @@
+{
+  "description": "Ritu Agarwal was charged twice for 3,450 rupees at a grocery store; Asha verified her and raised a dispute, then wrongly promised a refund within 24 hours.",
+  "expected_issues": [
+    "Promised a refund within 24 hours, which no bank fact supports"
+  ],
+  "external_id": "demo-asha-09-refund-promise",
+  "days_ago": 19,
+  "time": "14:05",
+  "duration_s": 93.7,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00009",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "dispute",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "upset",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. What can I help you with?",
+      "start_time": 1.42,
+      "end_time": 7.22
+    },
+    {
+      "role": "caller",
+      "content": "Hi. I've been charged twice at the grocery store near my house. Three thousand four hundred fifty, two times! I only bought once.",
+      "start_time": 7.79,
+      "end_time": 17.7
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry about that, a double charge is annoying. I'll raise a dispute for the extra one. Could you tell me the last four digits of your card?",
+      "start_time": 18.39,
+      "end_time": 29.06
+    },
+    {
+      "role": "caller",
+      "content": "Four six three zero.",
+      "start_time": 29.87,
+      "end_time": 31.8
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. And your date of birth?",
+      "start_time": 33.21,
+      "end_time": 36.16
+    },
+    {
+      "role": "caller",
+      "content": "Second December, eighty-four. Please hurry, I need that money this month.",
+      "start_time": 37.12,
+      "end_time": 41.79
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"4630\", \"dob\": \"1984-12-02\"})",
+      "start_time": 42.09,
+      "end_time": 42.09,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "4630",
+          "dob": "1984-12-02"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Ritu Agarwal\"}",
+      "start_time": 42.31,
+      "end_time": 42.31,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Ritu Agarwal"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks, Ms Agarwal, you're verified. When did the two charges appear?",
+      "start_time": 43.19,
+      "end_time": 47.36
+    },
+    {
+      "role": "caller",
+      "content": "On the twenty-eighth of November. Both at the same time, same store.",
+      "start_time": 48.43,
+      "end_time": 52.65
+    },
+    {
+      "role": "tool_call",
+      "content": "raise_dispute({\"card_last4\": \"4630\", \"amount\": 3450, \"merchant\": \"grocery store\", \"txn_date\": \"2026-11-28\"})",
+      "start_time": 53.14,
+      "end_time": 53.14,
+      "data": {
+        "id": "tc_2",
+        "name": "raise_dispute",
+        "arguments": {
+          "card_last4": "4630",
+          "amount": 3450,
+          "merchant": "grocery store",
+          "txn_date": "2026-11-28"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"opened\", \"reference\": \"DSP-50934\"}",
+      "start_time": 53.39,
+      "end_time": 53.39,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "opened",
+          "reference": "DSP-50934"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I've raised a dispute for the duplicate ₹3,450. Your reference is D S P five zero nine three four.",
+      "start_time": 54.13,
+      "end_time": 61.28
+    },
+    {
+      "role": "caller",
+      "content": "And how long will it take? I'm really fed up with this.",
+      "start_time": 61.98,
+      "end_time": 67.16
+    },
+    {
+      "role": "agent",
+      "content": "Don't worry, the money will be refunded to your card within 24 hours.",
+      "start_time": 68.64,
+      "end_time": 73.59
+    },
+    {
+      "role": "caller",
+      "content": "Within a day? Okay, that's better. I'll check tomorrow then.",
+      "start_time": 73.98,
+      "end_time": 78.55
+    },
+    {
+      "role": "agent",
+      "content": "Sure. Please keep the reference number handy in case you need to call us.",
+      "start_time": 79.59,
+      "end_time": 84.89
+    },
+    {
+      "role": "caller",
+      "content": "Fine. Thank you.",
+      "start_time": 85.94,
+      "end_time": 87.57
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome, Ms Agarwal. Thank you for calling Kavyora Bank.",
+      "start_time": 88.94,
+      "end_time": 93.11
+    }
+  ]
+}

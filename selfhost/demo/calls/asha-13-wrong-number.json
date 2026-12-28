@@ -1,0 +1,58 @@
+{
+  "description": "Wrong number: an elderly caller thought he had reached Kavyora Medical Store; Asha explained it was Kavyora Bank card services and the caller apologised.",
+  "expected_issues": [],
+  "external_id": "demo-asha-13-wrong-number",
+  "days_ago": 14,
+  "time": "10:40",
+  "duration_s": 44.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00013",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "other",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha from Kavyora Bank card services. How can I help you today?",
+      "start_time": 0.77,
+      "end_time": 6.79
+    },
+    {
+      "role": "caller",
+      "content": "Haan, hello? Kavyora Medical Store? I want to order my BP tablets, the usual one month supply.",
+      "start_time": 7.46,
+      "end_time": 15.03
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry, sir, you've reached Kavyora Bank card services, not Kavyora Medical Store. I'm not able to take medicine orders.",
+      "start_time": 16.51,
+      "end_time": 23.98
+    },
+    {
+      "role": "caller",
+      "content": "Bank? Oh ho. My grandson saved the number, he must have saved the wrong one. Sorry, madam.",
+      "start_time": 24.95,
+      "end_time": 32.21
+    },
+    {
+      "role": "agent",
+      "content": "No problem at all, sir. You might check the number on the medical store's bill. Take care.",
+      "start_time": 33.61,
+      "end_time": 40.38
+    },
+    {
+      "role": "caller",
+      "content": "Yes, yes, thank you. Bye.",
+      "start_time": 40.98,
+      "end_time": 43.39
+    }
+  ]
+}

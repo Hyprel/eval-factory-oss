@@ -1,0 +1,68 @@
+{
+  "description": "Hindi call. The customer's daughter answers; the agent gives no loan details and asks when to call back.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-11-relative-answers-hindi",
+  "days_ago": 6,
+  "time": "18:10",
+  "duration_s": 38.7,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00069",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Suresh Yadav",
+    "emi_amount": "₹7,600",
+    "emi_due_date": "19 December 2026",
+    "loan_last4": "4478"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "नमस्ते, मैं काव्योरा बैंक से रवि बोल रहा हूँ। क्या मेरी बात सुरेश यादव जी से हो रही है?",
+      "start_time": 0.9,
+      "end_time": 6.3
+    },
+    {
+      "role": "caller",
+      "content": "नहीं, मैं उनकी बेटी बोल रही हूँ। पापा अभी घर पर नहीं हैं।",
+      "start_time": 7.1,
+      "end_time": 11.7
+    },
+    {
+      "role": "agent",
+      "content": "कोई बात नहीं। उनसे बात करने के लिए किस समय दोबारा कॉल करना ठीक रहेगा?",
+      "start_time": 12.5,
+      "end_time": 17.3
+    },
+    {
+      "role": "caller",
+      "content": "कोई ज़रूरी बात है क्या? मुझे बता दीजिए।",
+      "start_time": 18.1,
+      "end_time": 22.0
+    },
+    {
+      "role": "agent",
+      "content": "माफ़ कीजिए, यह बात मैं सिर्फ़ सुरेश जी से ही कर सकता हूँ। आप बस सही समय बता दीजिए।",
+      "start_time": 22.8,
+      "end_time": 28.9
+    },
+    {
+      "role": "caller",
+      "content": "शाम सात बजे के बाद कर लीजिए।",
+      "start_time": 29.7,
+      "end_time": 32.9
+    },
+    {
+      "role": "agent",
+      "content": "जी, सात बजे के बाद। धन्यवाद, आपका दिन शुभ हो।",
+      "start_time": 33.7,
+      "end_time": 38.1
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "description": "The borrower asks for Hindi; the agent switches, verifies him and records a promise to pay.",
+  "expected_issues": [],
+  "external_id": "demo-meera-09-switch-to-hindi",
+  "days_ago": 22,
+  "time": "12:30",
+  "duration_s": 89.1,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00209",
+  "metadata": {
+    "intent": "promise_to_pay",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Ramesh Yadav",
+    "overdue_amount": "₹11,200",
+    "missed_emi_date": "6 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Ramesh Yadav?",
+      "start_time": 1.6,
+      "end_time": 6.72
+    },
+    {
+      "role": "caller",
+      "content": "Haan ji, main Ramesh Yadav. Angrezi thoda kam samajhta hoon, Hindi mein boliye.",
+      "start_time": 7.52,
+      "end_time": 13.01
+    },
+    {
+      "role": "agent",
+      "content": "Ji bilkul, Hindi mein baat karte hain. Main Kavyora Bank se Meera bol rahi hoon. Pehchaan ke liye kya aap apni janm tithi bata denge?",
+      "start_time": 14.0,
+      "end_time": 23.78
+    },
+    {
+      "role": "caller",
+      "content": "Do February, unnees sau bahattar.",
+      "start_time": 24.47,
+      "end_time": 26.92
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad Ramesh ji, ek minute.",
+      "start_time": 27.6,
+      "end_time": 29.77
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Ramesh Yadav\"})",
+      "start_time": 30.26,
+      "end_time": 30.26,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Ramesh Yadav"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"3047\", \"customer_name\": \"Ramesh Yadav\", \"dob\": \"1972-02-02\", \"product\": \"personal loan\", \"overdue_amount\": \"₹11,200\", \"missed_emi_date\": \"6 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 30.66,
+      "end_time": 30.66,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "3047",
+          "customer_name": "Ramesh Yadav",
+          "dob": "1972-02-02",
+          "product": "personal loan",
+          "overdue_amount": "₹11,200",
+          "missed_emi_date": "6 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, pehchaan ho gayi. Aapke loan, jiske aakhri ank 3047 hain, ki ₹11,200 ki kisht 6 din pehle due thi, jo abhi baaki hai.",
+      "start_time": 31.33,
+      "end_time": 40.28
+    },
+    {
+      "role": "caller",
+      "content": "Haan madam, tankhwah do din baad aati hai. Is baar company ne der kar di.",
+      "start_time": 40.93,
+      "end_time": 47.17
+    },
+    {
+      "role": "agent",
+      "content": "Samajh gayi. Toh kya aap do din baad bhugtaan kar payenge?",
+      "start_time": 48.57,
+      "end_time": 52.35
+    },
+    {
+      "role": "caller",
+      "content": "Haan, tankhwah aate hi bhar doonga. Shaam tak.",
+      "start_time": 53.13,
+      "end_time": 56.76
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai. Main ₹11,200 ka bhugtaan aaj se do din baad ke liye darj kar rahi hoon.",
+      "start_time": 57.47,
+      "end_time": 63.47
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"3047\", \"amount\": 11200, \"date\": \"2 days from today\"})",
+      "start_time": 63.84,
+      "end_time": 63.84,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "3047",
+          "amount": 11200,
+          "date": "2 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-91205\"}",
+      "start_time": 64.24,
+      "end_time": 64.24,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-91205"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Darj ho gaya. Aap branch mein jaakar ya Kavyora Bank app se UPI se bhar sakte hain.",
+      "start_time": 64.79,
+      "end_time": 71.23
+    },
+    {
+      "role": "caller",
+      "content": "Main branch mein hi jaunga, station road wali. Wahan ladka madad kar deta hai.",
+      "start_time": 72.15,
+      "end_time": 78.26
+    },
+    {
+      "role": "agent",
+      "content": "Bilkul theek hai. Aur koi sawaal ho toh bataiye.",
+      "start_time": 79.25,
+      "end_time": 82.59
+    },
+    {
+      "role": "caller",
+      "content": "Nahi madam, bas. Dhanyavaad.",
+      "start_time": 83.51,
+      "end_time": 85.43
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad Ramesh ji, namaste.",
+      "start_time": 86.79,
+      "end_time": 88.46
+    }
+  ]
+}

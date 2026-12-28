@@ -1,0 +1,279 @@
+- id: h01_name_phone
+  lang: hinglish
+  phase: 1
+  tags:
+  - names
+  - spoken-digits
+  why: Romanised Hindi digit words for a mobile number.
+  text: 'Customer: Haan ji, mera naam [[PERSON|Rakesh Sharma]] hai, aur mera mobile number [[PHONE|nau aath saat chhe paanch chaar teen do ek shunya]] hai.
+
+    '
+- id: h02_aadhaar_hindi_digits
+  lang: hinglish
+  phase: 1
+  tags:
+  - aadhaar
+  - spoken-digits
+  why: Aadhaar as Hindi digit words with dabal, in groups, after a request.
+  text: 'Agent: Aapka Aadhaar number bata dijiye.
+
+    Customer: [[AADHAAR|chaar nau paanch aath, dabal do ek saat, chhe teen shunya paanch]].
+
+    Agent: Toh aapka Aadhaar hai [[AADHAAR|4958 2217 6305]], sahi?
+
+    '
+- id: h03_kharidni_trap
+  lang: hinglish
+  phase: 1
+  tags:
+  - proper-noun-trap
+  why: Verbs and function words in Hinglish must never be read as names. No PII in this case.
+  text: 'Customer: Meko ek health policy kharidni hai, mere pati ke liye.
+
+    Agent: Ji zaroor. Aapko premium kitna chahiye, aur kab tak lena hai?
+
+    Customer: Mujhe bas pata karna hai ki claim kaise karna padta hai.
+
+    '
+- id: h04_capitalised_trap
+  lang: hinglish
+  phase: 1
+  tags:
+  - proper-noun-trap
+  why: Capitalised Hinglish words at sentence starts (ASR capitalises them) are not names.
+  text: 'Agent: Aapka Claim Status Update Karna Hai? Kharidni Policy Ke Baare Mein Batayein.
+
+    Customer: Haan Ji. Mujhe Renewal Karna Hai, Bhugtan Kal Karunga.
+
+    '
+- id: h05_lowercase_relation
+  lang: hinglish
+  phase: 1
+  tags:
+  - names
+  - health
+  - asr
+  why: Lowercase ASR, a relation cue, and a Hindi condition name.
+  text: 'mere pitaji [[PERSON|ramesh gupta]] ko [[HEALTH|sugar ki bimari]] hai aur woh abhi theek hain
+
+    '
+- id: h06_insurer_trap
+  lang: hinglish
+  phase: 1
+  tags:
+  - insurer
+  - names
+  why: Insurer name must stay; caller name is masked.
+  text: 'Agent: Namaste, {{keep|Prudential Health India}} mein aapka swagat hai.
+
+    Customer: Haan, main [[PERSON|Anjali Verma]] bol rahi hoon.
+
+    '
+- id: h07_pan_email
+  lang: hinglish
+  phase: 1
+  tags:
+  - pan
+  - email
+  - spoken
+  why: Spoken PAN and spoken email inside Hindi sentences.
+  text: 'Customer: Mera PAN hai [[PAN|A B C P D one two three four E]] aur email [[EMAIL|rakesh dot sharma at gmail dot com]].
+
+    '
+- id: h08_address
+  lang: hinglish
+  phase: 1
+  tags:
+  - address
+  - pincode
+  why: Hinglish address with a Hindi-spoken PIN.
+  text: 'Agent: Aapka address bataiye.
+
+    Customer: Mera address hai [[ADDRESS|flat number 402, Sai Krupa Apartments, Viman Nagar]], [[LOCATION|Pune]], pin code [[PINCODE|chaar ek ek zero ek chaar]].
+
+    '
+- id: h09_dob_vs_dates
+  lang: hinglish
+  phase: 1
+  tags:
+  - dob
+  why: Birth date versus policy and claim dates.
+  text: 'Customer: Meri date of birth hai [[DOB|15/03/1985]]. Policy 12/01/2024 se shuru hui thi aur claim date 03/09/2026 hai.
+
+    '
+- id: h10_otp_ticket
+  lang: hinglish
+  phase: 1
+  tags:
+  - otp
+  - ticket
+  why: OTP is secret; a ticket number is not PII.
+  text: 'Customer: OTP aaya hai, [[SECRET|chhe ek teen nau do paanch]].
+
+    Agent: Shukriya. Aapka ticket number 551290 hai.
+
+    '
+- id: h11_amounts
+  lang: hinglish
+  phase: 1
+  tags:
+  - negatives
+  why: Amounts, durations and counts are not PII. No PII in this case.
+  text: 'Agent: Aapka premium 24,500 rupaye hai, sum assured paanch lakh hai, aur waiting period 90 din ka hai. Invoice number 220481937745 hai.
+
+    '
+- id: h12_policy_spelled
+  lang: hinglish
+  phase: 1
+  tags:
+  - policy
+  why: Policy number as spelled letters and digits.
+  text: 'Customer: Meri policy number hai [[POLICY_NO|P L K 2 3 4 5 6 7 8]].
+
+    '
+- id: h13_provider_health
+  lang: hinglish
+  phase: 1
+  tags:
+  - health
+  - provider
+  why: Health and hospital inside a Hindi sentence.
+  text: 'Customer: Mere husband ko [[HEALTH|heart attack]] aaya tha, woh [[PROVIDER|Fortis Hospital]] mein admit the.
+
+    '
+- id: h14_two_people
+  lang: hinglish
+  phase: 1
+  tags:
+  - names
+  - relation
+  why: Caller and a relative named after 'ka naam'.
+  text: 'Customer: Main [[PERSON#a|Sunita]] bol rahi hoon, mere husband ka naam [[PERSON#b|Vikram Joshi]] hai. [[PERSON#b|Vikram]] ji abhi office mein hain.
+
+    '
+- id: h15_vehicle
+  lang: hinglish
+  phase: 1
+  tags:
+  - vehicle
+  why: Registration spoken letter by letter in Hinglish.
+  text: 'Customer: Meri gaadi number hai [[VEHICLE_REG|M H one two A B one two three four]].
+
+    '
+- id: h16_card_cvv
+  lang: hinglish
+  phase: 1
+  tags:
+  - card
+  - secret
+  why: Card in Hindi digit words and a CVV.
+  text: 'Customer: Card number [[CARD|chaar ek ek ek ek ek ek ek ek ek ek ek ek ek ek ek]] hai aur cvv [[SECRET|ek do teen]].
+
+    '
+- id: h17_bank_ifsc
+  lang: hinglish
+  phase: 1
+  tags:
+  - bank
+  - ifsc
+  why: Account number and IFSC in Hindi digits.
+  text: 'Customer: Mera khata number [[BANK_ACCOUNT|paanch ek do teen chaar paanch chhe saat aath nau shunya]] hai aur IFSC [[IFSC|S B I N zero zero zero ek do teen chaar]].
+
+    '
+- id: h18_readback
+  lang: hinglish
+  phase: 1
+  tags:
+  - phone
+  - repeat
+  why: A value read back by the agent is masked again.
+  text: 'Customer: Mera mobile [[PHONE#a|98765 43210]] hai.
+
+    Agent: Toh aapka mobile number [[PHONE#a|nau aath saat chhe paanch chaar teen do ek shunya]] hai na?
+
+    Customer: Haan ji, sahi hai.
+
+    '
+- id: h19_self_correction
+  lang: hinglish
+  phase: 1
+  tags:
+  - phone
+  - correction
+  why: Phone corrected mid-sentence.
+  text: 'Customer: Mera number [[PHONE#a|nau aath saat chhe paanch chaar teen do ek shunya]], nahi nahi, [[PHONE#b|nau aath saat chhe paanch chaar teen do ek ek]] hai.
+
+    '
+- id: h20_lowercase_asr_call
+  lang: hinglish
+  phase: 1
+  tags:
+  - asr
+  - names
+  - phone
+  why: Raw lowercase ASR with a verb phrase that must not become a name.
+  text: 'haan ji mera naam [[PERSON|amit sharma]] hai aur mujhe policy kharidni hai mera number [[PHONE|nau aath saat chhe paanch chaar teen do ek shunya]] hai
+
+    '
+- id: h21_org_trap
+  lang: hinglish
+  phase: 1
+  tags:
+  - insurer
+  - proper-noun-trap
+  why: An aggregator's name is an organisation, not a person.
+  text: 'Customer: Main {{keep|Policybazaar}} pe dekh raha tha, wahan {{keep|Star Health}} ka plan accha laga. Mera naam [[PERSON|Deepak Mehta]] hai.
+
+    '
+- id: h22_children
+  lang: hinglish
+  phase: 1
+  tags:
+  - names
+  - relation
+  why: Two children named after relation words, then a conjunction.
+  text: 'Customer: Meri beti [[PERSON#a|Aanya]] aur beta [[PERSON#b|Aarav]] dono nominee hain.
+
+    '
+- id: h23_honorific
+  lang: hinglish
+  phase: 1
+  tags:
+  - names
+  why: Honorific suffixes. 'haan ji' is not a name.
+  text: 'Agent: Haan ji, bataiye [[PERSON|Priya]] ji, kya problem hai? Aapka claim kal tak process ho jayega.
+
+    '
+- id: h24_codeswitch_long
+  lang: hinglish
+  phase: 1
+  tags:
+  - long
+  - mixed
+  why: Long Hinglish call mixing many types and traps.
+  text: 'Agent: Namaste, {{keep|HDFC Life}} se bol rahi hoon. Aapka naam?
+
+    Customer: Mera naam [[PERSON#a|Rohit Kulkarni]] hai. Mujhe apni policy renew karni hai.
+
+    Agent: Zaroor. Policy number bataiye.
+
+    Customer: [[POLICY_NO|H L F 4 5 6 7 8 9 0 1]].
+
+    Agent: Aur registered mobile?
+
+    Customer: [[PHONE|nau aath saat chhe paanch chaar teen do ek shunya]]. Premium kitna hai? Mujhe lagta hai 18,400 rupaye tha.
+
+    Agent: Ji haan, 18,400 rupaye. Email par bhej deti hoon, [[EMAIL|rohit dot kulkarni at gmail dot com]] sahi hai?
+
+    Customer: Haan ji, aur mere pitaji ko [[HEALTH|diabetes]] hai, uska bhi cover check kar dijiye.
+
+    '
+- id: h25_dob_spoken_year
+  lang: hinglish
+  phase: 1
+  tags:
+  - dob
+  why: Birth date with a spoken year.
+  text: 'Customer: Main 15 March [[DOB|nineteen eighty five]] ko paida hua tha.
+
+    '

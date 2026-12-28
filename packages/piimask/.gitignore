@@ -1,0 +1,15 @@
+.venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+__MACOSX/
+models/
+/data/
+.env
+*.key
+# the repo root ignores every data/; these seed lists ship with the package
+!piimask/data/

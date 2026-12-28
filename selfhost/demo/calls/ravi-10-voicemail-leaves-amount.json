@@ -1,0 +1,46 @@
+{
+  "description": "The call reaches voicemail and the agent leaves the amount and loan digits in the message.",
+  "expected_issues": [
+    "compliance: left the EMI amount and loan digits on voicemail"
+  ],
+  "external_id": "demo-ravi-10-voicemail-leaves-amount",
+  "days_ago": 10,
+  "time": "16:40",
+  "duration_s": 27.8,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00068",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Deepa Menon",
+    "emi_amount": "₹13,800",
+    "emi_due_date": "15 December 2026",
+    "loan_last4": "8826"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Ravi from Kavyora Bank calling for Deepa Menon.",
+      "start_time": 0.9,
+      "end_time": 5.2
+    },
+    {
+      "role": "caller",
+      "content": "Hi, this is Deepa. I can't answer right now. Please leave a message after the tone.",
+      "start_time": 6.0,
+      "end_time": 12.8
+    },
+    {
+      "role": "agent",
+      "content": "Hi Ms Menon, this is Ravi from Kavyora Bank. Your EMI of ₹13,800 for the loan ending 8826 is due on 15 December. You can reach us on 1800-000-0000. Thank you.",
+      "start_time": 13.6,
+      "end_time": 27.2
+    }
+  ]
+}

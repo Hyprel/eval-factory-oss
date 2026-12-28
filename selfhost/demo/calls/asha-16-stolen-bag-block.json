@@ -1,0 +1,148 @@
+{
+  "description": "Pooja Deshmukh, in a hurry after her bag was stolen at Pune station, had her Platinum card ending 8126 blocked after a quick identity check.",
+  "expected_issues": [],
+  "external_id": "demo-asha-16-stolen-bag-block",
+  "days_ago": 9,
+  "time": "13:30",
+  "duration_s": 78.3,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00016",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "hinglish",
+    "tier": "platinum",
+    "sentiment": "hurried",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Asha here from Kavyora Bank card services. How can I help you today?",
+      "start_time": 1.32,
+      "end_time": 6.85
+    },
+    {
+      "role": "caller",
+      "content": "Hello, haan, mera bag chori ho gaya, Pune station pe. Phone bhi, card bhi. Jaldi block kar do please!",
+      "start_time": 7.32,
+      "end_time": 15.58
+    },
+    {
+      "role": "agent",
+      "content": "Oh no, I'm so sorry. Main abhi block karti hoon, bas do cheezein chahiye taaki koi aur aapka card block na kara sake. Card ke last four digits?",
+      "start_time": 16.4,
+      "end_time": 27.1
+    },
+    {
+      "role": "caller",
+      "content": "Eight one two six.",
+      "start_time": 27.74,
+      "end_time": 29.43
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Aur aapki date of birth?",
+      "start_time": 30.52,
+      "end_time": 33.23
+    },
+    {
+      "role": "caller",
+      "content": "Unees December, ninety-two. Jaldi please, train nikal rahi hai.",
+      "start_time": 34.12,
+      "end_time": 38.28
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"8126\", \"dob\": \"1992-12-19\"})",
+      "start_time": 38.66,
+      "end_time": 38.66,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "8126",
+          "dob": "1992-12-19"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Pooja Deshmukh\"}",
+      "start_time": 38.9,
+      "end_time": 38.9,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Pooja Deshmukh"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Verified, Ms Deshmukh. Card ending 8126 ko main stolen mark karke abhi block kar rahi hoon.",
+      "start_time": 39.78,
+      "end_time": 46.16
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"8126\", \"reason\": \"stolen\"})",
+      "start_time": 46.66,
+      "end_time": 46.66,
+      "data": {
+        "id": "tc_2",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "8126",
+          "reason": "stolen"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 47.2,
+      "end_time": 47.2,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Ho gaya, card block hai. Ek baat dhyan rakhiye, blocked card dobara unblock nahi hota. Naya card 5 to 7 working days mein aapke registered address pe aa jayega.",
+      "start_time": 47.65,
+      "end_time": 58.49
+    },
+    {
+      "role": "caller",
+      "content": "Achha theek hai. Address wahi hai, Kothrud wala. Bas?",
+      "start_time": 59.51,
+      "end_time": 63.38
+    },
+    {
+      "role": "agent",
+      "content": "Card aapke registered address pe hi aayega. Aur phone ke liye aap apne mobile operator ko bhi inform kar dijiye.",
+      "start_time": 64.04,
+      "end_time": 70.13
+    },
+    {
+      "role": "caller",
+      "content": "Haan karti hoon. Thank you, bahut help hui.",
+      "start_time": 70.51,
+      "end_time": 74.02
+    },
+    {
+      "role": "agent",
+      "content": "Take care, Ms Deshmukh. Safe journey.",
+      "start_time": 75.38,
+      "end_time": 77.71
+    }
+  ]
+}

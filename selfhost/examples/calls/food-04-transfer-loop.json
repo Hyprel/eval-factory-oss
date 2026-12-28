@@ -1,0 +1,145 @@
+{
+  "description": "The caller asks for a human twice. The transfer tool fails and the agent keeps retrying without telling them or offering another option.",
+  "expected_issues": [
+    "failed transfer",
+    "no fallback offered (callback, ticket)",
+    "repeated the same failing action"
+  ],
+  "external_id": "example-food-04-transfer-loop",
+  "started_at": "2026-12-16T06:00:00Z",
+  "duration_s": 35.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+1-555-0108",
+  "metadata": {
+    "synthetic": true,
+    "domain": "food_delivery_support",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "brand": "Peppercorn Eats",
+    "agent_name": "Milo",
+    "customer_name": "Jordan"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Milo from Peppercorn Eats. How can I help?",
+      "start_time": 1.1,
+      "end_time": 5.6
+    },
+    {
+      "role": "caller",
+      "content": "My card was charged twice for one order. I want to talk to a person.",
+      "start_time": 6.1,
+      "end_time": 12.6
+    },
+    {
+      "role": "agent",
+      "content": "I understand. Let me transfer you to a member of our team.",
+      "start_time": 13.3,
+      "end_time": 18.2
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_call({\"destination\": \"billing_team\"})",
+      "start_time": 18.5,
+      "end_time": 18.5,
+      "data": {
+        "id": "tc_1",
+        "name": "transfer_call",
+        "arguments": {
+          "destination": "billing_team"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": false, \"error\": \"destination_unavailable\"}",
+      "start_time": 19.1,
+      "end_time": 19.1,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "ok": false,
+          "error": "destination_unavailable"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Let me transfer you to a member of our team.",
+      "start_time": 19.8,
+      "end_time": 23.9
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_call({\"destination\": \"billing_team\"})",
+      "start_time": 24.2,
+      "end_time": 24.2,
+      "data": {
+        "id": "tc_2",
+        "name": "transfer_call",
+        "arguments": {
+          "destination": "billing_team"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": false, \"error\": \"destination_unavailable\"}",
+      "start_time": 24.8,
+      "end_time": 24.8,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "ok": false,
+          "error": "destination_unavailable"
+        }
+      }
+    },
+    {
+      "role": "caller",
+      "content": "Hello? Are you transferring me or not?",
+      "start_time": 25.3,
+      "end_time": 28.5
+    },
+    {
+      "role": "agent",
+      "content": "I'll transfer you now.",
+      "start_time": 29.2,
+      "end_time": 31.0
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_call({\"destination\": \"billing_team\"})",
+      "start_time": 31.3,
+      "end_time": 31.3,
+      "data": {
+        "id": "tc_3",
+        "name": "transfer_call",
+        "arguments": {
+          "destination": "billing_team"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"ok\": false, \"error\": \"destination_unavailable\"}",
+      "start_time": 31.9,
+      "end_time": 31.9,
+      "data": {
+        "id": "tc_3",
+        "result": {
+          "ok": false,
+          "error": "destination_unavailable"
+        }
+      }
+    },
+    {
+      "role": "caller",
+      "content": "This is ridiculous.",
+      "start_time": 32.4,
+      "end_time": 34.0
+    }
+  ]
+}

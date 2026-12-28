@@ -1,0 +1,117 @@
+{
+  "description": "Tarun Malhotra, travelling to Singapore, asked about the foreign transaction markup on his Platinum card; Asha checked the fee schedule and said 3.5 percent.",
+  "expected_issues": [],
+  "external_id": "demo-asha-24-forex-markup",
+  "days_ago": 3,
+  "time": "15:15",
+  "duration_s": 61.1,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00024",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "fee_query",
+    "language": "hinglish",
+    "tier": "platinum",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, Asha here, Kavyora Bank card services. Kaise help kar sakti hoon?",
+      "start_time": 1.15,
+      "end_time": 5.93
+    },
+    {
+      "role": "caller",
+      "content": "Hi Asha. Main next week Singapore ja raha hoon, office trip. Foreign transaction pe kitna markup lagta hai?",
+      "start_time": 6.88,
+      "end_time": 14.86
+    },
+    {
+      "role": "agent",
+      "content": "Sure. Aapka card Classic hai ya Platinum?",
+      "start_time": 16.14,
+      "end_time": 18.89
+    },
+    {
+      "role": "caller",
+      "content": "Platinum.",
+      "start_time": 19.61,
+      "end_time": 20.39
+    },
+    {
+      "role": "tool_call",
+      "content": "get_card_fees({\"card_type\": \"platinum\"})",
+      "start_time": 20.87,
+      "end_time": 20.87,
+      "data": {
+        "id": "tc_1",
+        "name": "get_card_fees",
+        "arguments": {
+          "card_type": "platinum"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"card_type\": \"platinum\", \"annual_fee\": \"1,500 rupees plus GST\", \"annual_fee_waiver\": \"yearly spend above 2 lakh rupees\", \"late_payment_fee\": \"500 rupees\", \"foreign_currency_markup\": \"3.5 percent\"}",
+      "start_time": 21.28,
+      "end_time": 21.28,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "card_type": "platinum",
+          "annual_fee": "1,500 rupees plus GST",
+          "annual_fee_waiver": "yearly spend above 2 lakh rupees",
+          "late_payment_fee": "500 rupees",
+          "foreign_currency_markup": "3.5 percent"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Platinum card pe foreign currency markup 3.5 percent hai.",
+      "start_time": 22.05,
+      "end_time": 25.59
+    },
+    {
+      "role": "caller",
+      "content": "3.5 percent. Matlab agar main wahan 10,000 rupees ka kuch kharidun toh?",
+      "start_time": 26.33,
+      "end_time": 31.68
+    },
+    {
+      "role": "agent",
+      "content": "Toh 10,000 pe 3.5 percent, yaani 350 rupees markup lagega.",
+      "start_time": 32.39,
+      "end_time": 36.55
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Aur hotel booking jo main yahan se karunga, dollars mein, uspe bhi?",
+      "start_time": 36.91,
+      "end_time": 42.64
+    },
+    {
+      "role": "agent",
+      "content": "Haan, agar charge foreign currency mein hai toh uspe bhi 3.5 percent markup lagega, chahe aap India se hi book karein.",
+      "start_time": 45.32,
+      "end_time": 53.34
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, samajh gaya. Thanks yaar.",
+      "start_time": 53.84,
+      "end_time": 56.48
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Have a great trip.",
+      "start_time": 57.26,
+      "end_time": 60.52
+    }
+  ]
+}

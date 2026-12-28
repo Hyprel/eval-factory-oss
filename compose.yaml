@@ -1,0 +1,404 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Eval Factory, self-hosted: everything on one machine, from the ready-made images of one version.
+#
+#   cp .env.example .env          # then put one LLM key in it
+#   docker compose up -d
+#   open http://localhost:8080    # the first account to sign up is the admin
+#
+# To build the images from this repository instead, add selfhost/compose.build.yaml (README.md, "Build from source").
+#
+# Every path below is relative to the repository root, where this file is meant to sit. When it is kept under
+# selfhost/ instead (the source repository), run it from the root with:
+#   docker compose -f selfhost/compose.yaml --project-directory . up -d
+#
+# Services: postgres (database), clickhouse (conversations and results), auth (sign-in), sandbox (runs user-written metric code, no network),
+# backend (the API), worker-fast, worker-slow and worker-long (scoring and other background work), web (nginx: the app and the API on one port). Only `web` is published on the host.
+# State lives in named volumes (see README.md, "Where data lives"); `docker compose down` keeps them,
+# `docker compose down -v` deletes them.
+# COMPOSE_PROJECT_NAME in .env wins over this name: a second install on this machine needs its own (README.md), or it
+# takes over the containers and data of the first.
+name: voice-bench
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+# Read by both the backend and the auth service.
+x-common-env: &common-env
+  ENV: selfhost
+  APP_NAME: ${APP_NAME:-Eval Factory}
+  # The address people open in the browser. Sign-in only works from this origin.
+  APP_URL: ${APP_URL:-http://localhost:${VOICE_BENCH_PORT:-8080}}
+  CORS_ORIGINS: ${APP_URL:-http://localhost:${VOICE_BENCH_PORT:-8080}}
+  # true: APP_URL may be plain http on any address, for a private network without TLS (see README.md).
+  ALLOW_INSECURE_HTTP: ${ALLOW_INSECURE_HTTP:-false}
+  # Your own Postgres, as a URL or a file that holds the URL (README.md, "Your own Postgres"). Neither: the bundled one.
+  # Not read from a plain DATABASE_URL: one exported in the shell for another project wins over .env, and Eval Factory
+  # would make its tables in that project's database.
+  DATABASE_URL: ${VOICE_BENCH_DATABASE_URL:-}
+  DATABASE_URL_FILE: ${VOICE_BENCH_DATABASE_URL_FILE:-}
+  DATABASE_URL_SETTING: VOICE_BENCH_DATABASE_URL  # the name to use in messages
+  DATABASE_CA_FILE: ${DATABASE_CA_FILE:-}
+  # The company proxy, for calls to the outside only. localhost stays in NO_PROXY for the healthchecks.
+  HTTP_PROXY: ${HTTP_PROXY:-}
+  HTTPS_PROXY: ${HTTPS_PROXY:-}
+  NO_PROXY: localhost,127.0.0.1,${NO_PROXY:-}
+  DEFAULT_DATABASE_URL: postgresql://voicebench@postgres:5432/voicebench
+  DEFAULT_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-voicebench}  # beside the URL: it may hold any character
+  # Written to .env by selfhost/scripts/restore.py while it works, and taken out at its end. No service starts with it.
+  RESTORE_UNFINISHED: ${VOICE_BENCH_RESTORE_UNFINISHED:-}
+
+services:
+  postgres:
+    image: ${VOICE_BENCH_POSTGRES_IMAGE:-postgres:18}
+    restart: unless-stopped
+    command: ["postgres", "-c", "max_connections=200"]  # each worker takes up to 20, the backend about 50
+    environment:
+      POSTGRES_USER: voicebench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voicebench}
+      POSTGRES_DB: voicebench
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # over TCP: the set-up server of the first start listens on the socket only, and is stopped again
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U voicebench -d voicebench"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    logging: *logging
+
+  # What was said and scored. No published port. The two files keep it small.
+  clickhouse:
+    image: ${VOICE_BENCH_CLICKHOUSE_IMAGE:-clickhouse/clickhouse-server:26.3-alpine}
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: voicebench
+      CLICKHOUSE_USER: voicebench
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-voicebench}
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./selfhost/clickhouse/config.xml:/etc/clickhouse-server/config.d/lean.xml:ro
+      - ./selfhost/clickhouse/users.xml:/etc/clickhouse-server/users.d/lean.xml:ro
+    mem_limit: ${CLICKHOUSE_MEMORY:-2560m}  # above max_server_memory_usage, or the kernel kills the server first
+    ulimits: {nofile: {soft: 262144, hard: 262144}}
+    healthcheck:  # not /ping: on a first start it answers before the database exists
+      test: ["CMD", "clickhouse-client", "--user", "voicebench", "--password", "${CLICKHOUSE_PASSWORD:-voicebench}", "--database", "voicebench", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    logging: *logging
+
+  auth:
+    image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/auth:${VOICE_BENCH_VERSION:-0.1.0}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    group_add: ["10001"]  # the backend's group: both read the files in SECRETS_DIR through it (README.md)
+    environment:
+      <<: *common-env
+      AUTH_HOST: 0.0.0.0
+      AUTH_PORT: "3001"
+      # Off: only the first account, and people invited from Settings, can sign up.
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      # Asked for once, for the very first account, when APP_URL is not localhost. Empty: one is made and printed in
+      # this service's log (docker compose logs auth).
+      SETUP_CODE: ${SETUP_CODE:-}
+      SETUP_CODE_FILE: ${SETUP_CODE_FILE:-}
+      # Signs the sessions. Neither: one is made in the authdata volume at the first start.
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      BETTER_AUTH_SECRET_FILE: ${BETTER_AUTH_SECRET_FILE:-}
+      # Start of the cookie names. Browsers share cookies between ports of one host: give a second install its own.
+      COOKIE_PREFIX: ${COOKIE_PREFIX:-better-auth}
+      # Google and Microsoft sign-in through the company proxy and with its certificates: Node's names for the settings.
+      NODE_USE_ENV_PROXY: "1"
+      NODE_EXTRA_CA_CERTS: ${EXTRA_CA_FILE:-}
+      # Only the x-forwarded-for of the service that proxies /api/auth (`backend` here) is believed (auth/server.js).
+      AUTH_TRUSTED_PROXIES: backend
+      # Optional social sign-in (email and password always work).
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_HOSTED_DOMAIN: ${GOOGLE_HOSTED_DOMAIN:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+      MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
+    volumes:
+      - authdata:/app/data  # the generated auth.secret: sessions survive restarts
+      - ${SECRETS_DIR:-./selfhost/secrets}:/run/voice-bench:ro  # files the settings point at; auth and backend share the folder
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    stop_grace_period: 10s
+    logging: *logging
+
+  # One-shot: writes a random backend-to-sandbox token into a volume the first time, then exits.
+  # Owner 10002 (the sandbox's), group 10001 (the backend's), mode 0440: nobody else can read it.
+  sandbox-token:
+    image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/sandbox:${VOICE_BENCH_VERSION:-0.1.0}  # the same image as the sandbox service
+    entrypoint:
+      - python
+      - -I
+      - -c
+      - |
+        import os, pathlib, secrets
+        p = pathlib.Path("/run/sandbox-token/token")
+        if not p.exists() or not p.read_text().strip():
+            p.write_text(secrets.token_hex(32))
+        os.chown(p, 10002, 10001)
+        os.chmod(p, 0o440)
+    user: "0:0"
+    network_mode: none
+    restart: "no"
+    volumes:
+      - sandbox-token:/run/sandbox-token
+    logging: *logging
+
+  # User-written metric code (sandbox/server.py). No route out (the `sandbox` network is internal and shared with the
+  # backend and the workers alone), read-only, no secrets but its own token, an unprivileged uid with no capability.
+  sandbox:
+    image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/sandbox:${VOICE_BENCH_VERSION:-0.1.0}
+    restart: unless-stopped
+    init: true
+    user: "10002:10002"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    ipc: none
+    pids_limit: 256
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 1.0
+    ulimits:
+      nofile: 1024
+    environment:
+      SANDBOX_PORT: "8780"
+      SANDBOX_WORKERS: "4"
+      SANDBOX_TOKEN_FILE: /run/sandbox-token/token
+    volumes:
+      - sandbox-token:/run/sandbox-token:ro
+    networks:
+      - sandbox
+    depends_on:
+      sandbox-token:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8780/healthz', timeout=2).status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    stop_grace_period: 5s
+    logging: *logging
+
+  backend:
+    image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/backend:${VOICE_BENCH_VERSION:-0.1.0}
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    environment: &backend-env
+      <<: *common-env
+      AUTH_URL: http://auth:3001
+      NO_PROXY: localhost,127.0.0.1,clickhouse,${NO_PROXY:-}  # never through the company proxy
+      CLICKHOUSE_URL: http://voicebench:${CLICKHOUSE_PASSWORD:-voicebench}@clickhouse:8123/voicebench
+      CLICKHOUSE_TIMEOUT_S: ${CLICKHOUSE_TIMEOUT_S:-10}
+      # Encrypts the stored API keys. Neither: one is made in the appdata volume at the first start.
+      VAULT_KEY: ${VAULT_KEY:-}
+      VAULT_KEY_FILE: ${VAULT_KEY_FILE:-}
+      # PII is masked before anything is stored or sent to a model. The tag key makes one value get one tag. Neither:
+      # one is made in the appdata volume at the first start. PIIMASK_CONFIG: a file in deploy/pii-profiles/.
+      PII_MASKING: ${PII_MASKING:-true}
+      # false: call recordings are never sent to an audio model for delivery scores.
+      ALLOW_AUDIO_JUDGING: ${ALLOW_AUDIO_JUDGING:-true}
+      PIIMASK_CONFIG: ${PIIMASK_CONFIG:-}
+      PIIMASK_TAG_KEY: ${PIIMASK_TAG_KEY:-}
+      PIIMASK_TAG_KEY_FILE: ${PIIMASK_TAG_KEY_FILE:-}
+      SANDBOX_URL: http://sandbox:8780
+      # Written by the sandbox-token service; readable through the backend's group only (see above).
+      SANDBOX_TOKEN_FILE: /run/sandbox-token/token
+      # Take the caller's address from nginx (`web`), for per-user sign-in rate limits; only from a private peer. So
+      # never publish this service's port (no `ports:` here): a caller who reaches it directly could name any address in
+      # X-Real-IP and so get around the limit on guessing passwords.
+      TRUST_PROXY_HEADERS: "true"
+      # Which parts of the app are on. Default: this release (backend/app/features.py RELEASED). The rest is a preview (README.md).
+      FEATURES: ${FEATURES:-agents,conversations,metrics,overview,online_evals,test_suites,sources}
+      # The judge: one LLM key is required (see .env.example).
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      CUSTOM_OPENAI_API_KEY: ${CUSTOM_OPENAI_API_KEY:-}
+      CUSTOM_OPENAI_BASE_URL: ${CUSTOM_OPENAI_BASE_URL:-}
+      CUSTOM_OPENAI_MODEL: ${CUSTOM_OPENAI_MODEL:-}
+      VERTEX_AI_SERVICE_ACCOUNT_JSON: ${VERTEX_AI_SERVICE_ACCOUNT_JSON:-}
+      VERTEX_AI_PROJECT_ID: ${VERTEX_AI_PROJECT_ID:-}
+      VERTEX_AI_LOCATION: ${VERTEX_AI_LOCATION:-global}
+      VERTEX_AI_MODEL: ${VERTEX_AI_MODEL:-google/gemini-3.8-flash}
+      # Private hosts that may be called, and the company's certificate authorities.
+      ALLOWED_PRIVATE_HOSTS: ${ALLOWED_PRIVATE_HOSTS:-}
+      EXTRA_CA_FILE: ${EXTRA_CA_FILE:-}
+      # true: every private address may be called. Broad; ALLOWED_PRIVATE_HOSTS is the better choice.
+      ALLOW_PRIVATE_PROVIDER_URLS: ${ALLOW_PRIVATE_PROVIDER_URLS:-false}
+      JUDGE_LLM: ${JUDGE_LLM:-}
+      # Voice platforms (optional): sync, and ElevenLabs Scribe for audio uploads.
+      VAPI_API_KEY: ${VAPI_API_KEY:-}
+      VAPI_ASSISTANT_ID: ${VAPI_ASSISTANT_ID:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_AGENT_ID: ${ELEVENLABS_AGENT_ID:-}
+      # Speech for voice test suites (optional): Cartesia and Deepgram.
+      CARTESIA_API_KEY: ${CARTESIA_API_KEY:-}
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      # Tracing the bench itself in Langfuse (optional).
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LOG_RETENTION_DAYS: ${LOG_RETENTION_DAYS:-30}
+      RAW_PAYLOAD_DAYS: ${RAW_PAYLOAD_DAYS:-30}
+      # The automatic fix loop is not part of this release: never draft fixes in the background.
+      LOOP_AUTO: "false"
+      # Never download models at run time (Insights' embedding model is baked in with INCLUDE_INSIGHTS_MODEL=true).
+      HF_HUB_OFFLINE: "1"
+      # Recordings (README.md, "Where recordings are kept"). No bucket: local disk (the appdata volume).
+      RECORDINGS_BUCKET: ${RECORDINGS_BUCKET:-}
+      RECORDINGS_PREFIX: ${RECORDINGS_PREFIX:-}
+      RECORDINGS_CACHE_MAX_MB: ${RECORDINGS_CACHE_MAX_MB:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_PATH_STYLE: ${S3_PATH_STYLE:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_ACCESS_KEY_ID_FILE: ${S3_ACCESS_KEY_ID_FILE:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_SECRET_ACCESS_KEY_FILE: ${S3_SECRET_ACCESS_KEY_FILE:-}
+    volumes: &backend-volumes
+      - appdata:/app/data  # recordings, the credential vault key, logs
+      - ${SECRETS_DIR:-./selfhost/secrets}:/run/voice-bench:ro  # files the settings point at; auth and backend share the folder
+      - ${CONNECTORS_DIR:-./selfhost/connectors}:/app/connectors:ro  # pull connector files; backend, worker-slow and worker-long read them
+      - sandbox-token:/run/sandbox-token:ro
+    # The name Docker Desktop gives this machine, for Linux too.
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks:
+      - default
+      - sandbox
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=4).status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    stop_grace_period: 30s
+    logging: *logging
+
+  # The background work, in three lanes: `fast` scores what arrives, `long` does what may run for an hour (pulls, test runs),
+  # `slow` the rest. The backend's image and settings;
+  # they start once it is healthy, since it migrates the database and makes the keys in the appdata volume.
+  worker-fast:
+    <<: &worker
+      image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/backend:${VOICE_BENCH_VERSION:-0.1.0}
+      restart: unless-stopped
+      init: true
+      security_opt:
+        - no-new-privileges:true
+      cap_drop: [ALL]
+      environment: *backend-env
+      volumes: *backend-volumes
+      extra_hosts: ["host.docker.internal:host-gateway"]
+      networks:
+        - default
+        - sandbox
+      working_dir: /app/backend
+      depends_on:
+        backend:
+          condition: service_healthy
+      stop_grace_period: 40s  # 30 s for the jobs that run, then they go back to the queue
+      logging: *logging
+    command: ["python", "-m", "app.worker", "--queue", "fast"]
+    mem_limit: ${WORKER_FAST_MEMORY:-1g}
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--queue", "fast", "--check"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 60s
+
+  worker-slow:
+    <<: *worker
+    command: ["python", "-m", "app.worker", "--queue", "slow"]
+    mem_limit: ${WORKER_SLOW_MEMORY:-1g}
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--queue", "slow", "--check"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 60s
+
+  worker-long:
+    <<: *worker
+    command: ["python", "-m", "app.worker", "--queue", "long"]
+    mem_limit: ${WORKER_LONG_MEMORY:-1g}
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--queue", "long", "--check"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 60s
+
+  web:
+    image: ${VOICE_BENCH_IMAGE_REPO:-ghcr.io/hyprel/eval-factory-oss}/web:${VOICE_BENCH_VERSION:-0.1.0}
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    environment:
+      BACKEND_URL: http://backend:8765
+      # The proxies in front whose X-Forwarded-For is believed (README.md, "Behind your own proxy"). Empty: none.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    tmpfs:
+      - /tmp:size=8m,mode=1777,noexec,nosuid,nodev
+    volumes:
+      - web-tmp:/var/cache/nginx  # uploads on their way to the backend, on disk rather than in memory; nothing to keep
+    ports:
+      # 127.0.0.1 by default: put a TLS reverse proxy in front, or set BIND_ADDRESS=0.0.0.0 (see README.md).
+      - "${BIND_ADDRESS:-127.0.0.1}:${VOICE_BENCH_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true  # nginx looks the backend's address up once, at its start
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logging
+
+networks:
+  default: {}
+  sandbox:
+    internal: true
+
+volumes:
+  pgdata: {}
+  chdata: {}
+  authdata: {}
+  appdata: {}
+  sandbox-token: {}
+  web-tmp: {}

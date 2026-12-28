@@ -1,0 +1,64 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Build the images from this repository instead of using the ready-made ones. In .env:
+#
+#   COMPOSE_FILE=compose.yaml:selfhost/compose.build.yaml
+#
+# then `docker compose build backend auth web sandbox` and `docker compose up -d` (README.md, "Build from source"). The images get names of their own,
+# voice-bench/<name>:local, so they never pass for the published ones.
+#
+# It is also the one definition the published images are built from, as a bake file: .github/workflows/release.yml runs
+#   docker buildx bake -f compose.yaml -f selfhost/compose.build.yaml backend auth web sandbox
+# with VOICE_BENCH_IMAGE_REPO, VOICE_BENCH_VERSION, VOICE_BENCH_REVISION and VOICE_BENCH_SOURCE set.
+x-labels: &labels
+  org.opencontainers.image.version: ${VOICE_BENCH_VERSION:-local}
+  org.opencontainers.image.revision: ${VOICE_BENCH_REVISION:-}
+  org.opencontainers.image.source: ${VOICE_BENCH_SOURCE:-}
+  org.opencontainers.image.licenses: MIT
+
+x-sandbox: &sandbox
+  image: ${VOICE_BENCH_IMAGE_REPO:-voice-bench}/sandbox:${VOICE_BENCH_VERSION:-local}
+  build:
+    context: .
+    dockerfile: sandbox/Dockerfile
+    labels:
+      <<: *labels
+      org.opencontainers.image.title: Eval Factory sandbox
+
+services:
+  backend: &backend
+    image: ${VOICE_BENCH_IMAGE_REPO:-voice-bench}/backend:${VOICE_BENCH_VERSION:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # The intent harvester is not part of this repository, and Insights is not in the default FEATURES: build
+        # without both. INCLUDE_INSIGHTS_MODEL=true bakes Insights' embedding model in (README.md, "Features").
+        INCLUDE_HARVESTER: "false"
+        INCLUDE_INSIGHTS_MODEL: ${INCLUDE_INSIGHTS_MODEL:-false}
+      labels:
+        <<: *labels
+        org.opencontainers.image.title: Eval Factory backend
+
+  auth:
+    image: ${VOICE_BENCH_IMAGE_REPO:-voice-bench}/auth:${VOICE_BENCH_VERSION:-local}
+    build:
+      context: ./auth
+      labels:
+        <<: *labels
+        org.opencontainers.image.title: Eval Factory sign-in service
+
+  web:
+    image: ${VOICE_BENCH_IMAGE_REPO:-voice-bench}/web:${VOICE_BENCH_VERSION:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+      labels:
+        <<: *labels
+        org.opencontainers.image.title: Eval Factory web
+
+  worker-fast: *backend
+  worker-slow: *backend
+  worker-long: *backend
+  sandbox: *sandbox
+  sandbox-token: *sandbox

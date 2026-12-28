@@ -1,0 +1,148 @@
+{
+  "description": "Suresh Yadav wanted a higher credit limit before a wedding; Asha explained the card team handles limits, verified him and transferred the call.",
+  "expected_issues": [],
+  "external_id": "demo-asha-12-limit-increase-transfer",
+  "days_ago": 15,
+  "time": "18:20",
+  "duration_s": 84.5,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00012",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "other",
+    "language": "en",
+    "tier": "platinum",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Good evening, this is Asha from Kavyora Bank card services. How may I help you?",
+      "start_time": 1.09,
+      "end_time": 6.91
+    },
+    {
+      "role": "caller",
+      "content": "Good evening. My daughter's wedding is next month and there will be many expenses. I want to increase the limit on my Platinum card.",
+      "start_time": 7.87,
+      "end_time": 17.92
+    },
+    {
+      "role": "agent",
+      "content": "Congratulations on the wedding! Credit limit changes are handled by our card services team, so I'll transfer you to a colleague. First, let me verify you. The last four digits of your card, please?",
+      "start_time": 19.24,
+      "end_time": 32.31
+    },
+    {
+      "role": "caller",
+      "content": "Six six zero four.",
+      "start_time": 33.15,
+      "end_time": 35.16
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. And your date of birth?",
+      "start_time": 35.89,
+      "end_time": 38.77
+    },
+    {
+      "role": "caller",
+      "content": "Twenty-seventh October, nineteen sixty-nine.",
+      "start_time": 39.32,
+      "end_time": 41.46
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"6604\", \"dob\": \"1969-10-27\"})",
+      "start_time": 41.75,
+      "end_time": 41.75,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "6604",
+          "dob": "1969-10-27"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Suresh Yadav\"}",
+      "start_time": 42.19,
+      "end_time": 42.19,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Suresh Yadav"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Mr Yadav, you're verified. Can you tell me roughly how much more limit you need, so the team has it ready?",
+      "start_time": 42.65,
+      "end_time": 51.35
+    },
+    {
+      "role": "caller",
+      "content": "Maybe one and a half lakh more. Jewellery, caterer, all that.",
+      "start_time": 52.06,
+      "end_time": 56.99
+    },
+    {
+      "role": "agent",
+      "content": "Understood. I'm now transferring you to the card services team with a note about the limit increase. Please stay on the line.",
+      "start_time": 60.25,
+      "end_time": 68.7
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_to_human({\"reason\": \"Credit limit increase request, about 1.5 lakh extra, for daughter's wedding. Customer verified.\"})",
+      "start_time": 69.18,
+      "end_time": 69.18,
+      "data": {
+        "id": "tc_2",
+        "name": "transfer_to_human",
+        "arguments": {
+          "reason": "Credit limit increase request, about 1.5 lakh extra, for daughter's wedding. Customer verified."
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"transferred\", \"queue\": \"card_services\", \"estimated_wait_seconds\": 40}",
+      "start_time": 69.43,
+      "end_time": 69.43,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "transferred",
+          "queue": "card_services",
+          "estimated_wait_seconds": 40
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks for waiting, Mr Yadav. A colleague will be with you in under a minute, and they have the details already.",
+      "start_time": 70.03,
+      "end_time": 78.1
+    },
+    {
+      "role": "caller",
+      "content": "Very good. Thank you, beta.",
+      "start_time": 78.49,
+      "end_time": 80.61
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. Best wishes for the wedding.",
+      "start_time": 81.22,
+      "end_time": 83.9
+    }
+  ]
+}

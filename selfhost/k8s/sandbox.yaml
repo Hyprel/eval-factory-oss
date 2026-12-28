@@ -1,0 +1,108 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# The metric-code sandbox on Kubernetes, for a namespace that enforces Pod Security "restricted". Metric code that
+# users write runs here: no Secret but the sandbox's own token, no service account token, no way out.
+#
+#   kubectl create secret generic voice-bench-sandbox --from-literal=token="$(openssl rand -hex 32)"
+#   kubectl apply -f sandbox.yaml
+#
+# Give the backend SANDBOX_URL=http://voice-bench-sandbox:8780 and the same token as SANDBOX_TOKEN, and label its pods
+# `app.kubernetes.io/component: backend` (the workers' `worker`): the NetworkPolicy lets in nobody else. Your cluster
+# must enforce NetworkPolicy. `python -m app.doctor` cannot tell whether it does: metric code cannot open a socket, so
+# nothing it tries reaches the network. Check the pod itself; this must fail:
+#   kubectl exec deploy/voice-bench-sandbox -- python -c 'import socket; socket.create_connection(("1.1.1.1", 443), 3)'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voice-bench-sandbox
+  labels: &labels
+    app.kubernetes.io/name: voice-bench
+    app.kubernetes.io/component: sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: sandbox
+          image: ghcr.io/hyprel/eval-factory-oss/sandbox:0.1.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: SANDBOX_WORKERS
+              value: "4"
+            - name: SANDBOX_TOKEN_FILE
+              value: /run/sandbox-token/token
+            - name: SANDBOX_REQUIRE_TOKEN
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 8780
+          volumeMounts:
+            - name: token
+              mountPath: /run/sandbox-token
+              readOnly: true
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            # Room for four rules at their 512 MB limit: some clusters kill the whole container, not one process.
+            limits: { cpu: "1", memory: 2560Mi }
+      volumes:
+        - name: token
+          secret:
+            secretName: voice-bench-sandbox
+            defaultMode: 0440
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: voice-bench-sandbox
+spec:
+  selector:
+    app.kubernetes.io/name: voice-bench
+    app.kubernetes.io/component: sandbox
+  ports:
+    - port: 8780
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: voice-bench-sandbox
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: voice-bench
+      app.kubernetes.io/component: sandbox
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/component
+                operator: In
+                values: ["backend", "worker"]
+      ports:
+        - port: 8780
+          protocol: TCP
+  egress: []

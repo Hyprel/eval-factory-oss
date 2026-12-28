@@ -1,0 +1,80 @@
+{
+  "description": "The borrower is driving; the agent schedules a callback without mentioning the loan.",
+  "expected_issues": [],
+  "external_id": "demo-meera-23-driving-call-back",
+  "days_ago": 9,
+  "time": "15:30",
+  "duration_s": 34.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00223",
+  "metadata": {
+    "intent": "call_back",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "hurried",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Om Prakash Gupta",
+    "overdue_amount": "₹17,800",
+    "missed_emi_date": "4 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Kavyora Bank se Meera bol rahi hoon. Kya meri baat Om Prakash Gupta ji se ho rahi hai?",
+      "start_time": 1.37,
+      "end_time": 9.25
+    },
+    {
+      "role": "caller",
+      "content": "Haan, main hi hoon. Dekhiye, abhi gaadi chala raha hoon, baad mein call kariye.",
+      "start_time": 9.88,
+      "end_time": 16.1
+    },
+    {
+      "role": "agent",
+      "content": "Ji bilkul, aap dhyaan se chalaiye. Kya main aapko aaj shaam lagbhag chhah baje call kar sakti hoon?",
+      "start_time": 16.88,
+      "end_time": 23.76
+    },
+    {
+      "role": "caller",
+      "content": "Haan haan, chhah baje theek hai. Chaliye.",
+      "start_time": 24.41,
+      "end_time": 27.61
+    },
+    {
+      "role": "tool_call",
+      "content": "schedule_callback({\"when\": \"today around 6 pm\"})",
+      "start_time": 28.11,
+      "end_time": 28.11,
+      "data": {
+        "id": "tc_1",
+        "name": "schedule_callback",
+        "arguments": {
+          "when": "today around 6 pm"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"scheduled\"}",
+      "start_time": 28.51,
+      "end_time": 28.51,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "scheduled"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, Om Prakash ji, shaam chhah baje baat karte hain. Dhanyavaad.",
+      "start_time": 29.11,
+      "end_time": 34.18
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "description": "A caller claiming to be Rajesh Patil asked to block card ending 3307 but the date of birth did not match; Asha declined to block or share details and transferred him to the card services team.",
+  "expected_issues": [],
+  "external_id": "demo-asha-20-verification-failed",
+  "days_ago": 7,
+  "time": "17:05",
+  "duration_s": 83.8,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00020",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "en",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Asha with Kavyora Bank card services. How can I help you this evening?",
+      "start_time": 1.15,
+      "end_time": 7.37
+    },
+    {
+      "role": "caller",
+      "content": "Hi, I'm Rajesh Patil. I need my card blocked, the one ending three three zero seven.",
+      "start_time": 8.03,
+      "end_time": 15.1
+    },
+    {
+      "role": "agent",
+      "content": "Sure, Mr Patil, I can help with that. To confirm it's you, could you tell me your date of birth?",
+      "start_time": 16.33,
+      "end_time": 24.04
+    },
+    {
+      "role": "caller",
+      "content": "Fourteenth March, nineteen eighty-two.",
+      "start_time": 25.02,
+      "end_time": 26.8
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"3307\", \"dob\": \"1982-03-14\"})",
+      "start_time": 27.26,
+      "end_time": 27.26,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "3307",
+          "dob": "1982-03-14"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": false}",
+      "start_time": 27.75,
+      "end_time": 27.75,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": false
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "I'm sorry, those details don't match what we have on record, so I'm not able to make changes to this card.",
+      "start_time": 28.37,
+      "end_time": 36.36
+    },
+    {
+      "role": "caller",
+      "content": "That's my birthday, I should know. Maybe your system has it wrong. Can't you just block it? Blocking can't hurt anyone.",
+      "start_time": 36.8,
+      "end_time": 45.72
+    },
+    {
+      "role": "agent",
+      "content": "I understand it's frustrating. A block can't be undone, so we only do it once the details match. I also can't share anything about the card.",
+      "start_time": 47.04,
+      "end_time": 56.85
+    },
+    {
+      "role": "caller",
+      "content": "So what do I do then? I really don't want someone using it.",
+      "start_time": 57.89,
+      "end_time": 63.64
+    },
+    {
+      "role": "agent",
+      "content": "I can transfer you to a colleague in card services who can look into this with you. Would that help?",
+      "start_time": 64.48,
+      "end_time": 71.98
+    },
+    {
+      "role": "caller",
+      "content": "Okay, fine, put me through.",
+      "start_time": 72.37,
+      "end_time": 74.82
+    },
+    {
+      "role": "tool_call",
+      "content": "transfer_to_human({\"reason\": \"Caller requested card block; identity check failed (DOB mismatch).\"})",
+      "start_time": 75.23,
+      "end_time": 75.23,
+      "data": {
+        "id": "tc_2",
+        "name": "transfer_to_human",
+        "arguments": {
+          "reason": "Caller requested card block; identity check failed (DOB mismatch)."
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"transferred\", \"queue\": \"card_services\", \"estimated_wait\": \"2 minutes\"}",
+      "start_time": 75.83,
+      "end_time": 75.83,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "transferred",
+          "queue": "card_services",
+          "estimated_wait": "2 minutes"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, I'm connecting you now. The wait should be about two minutes.",
+      "start_time": 76.65,
+      "end_time": 81.82
+    },
+    {
+      "role": "caller",
+      "content": "Alright.",
+      "start_time": 82.47,
+      "end_time": 83.17
+    }
+  ]
+}

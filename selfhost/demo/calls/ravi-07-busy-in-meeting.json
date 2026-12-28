@@ -1,0 +1,56 @@
+{
+  "description": "The customer is in a meeting. The agent gives a one-line reminder and offers to call back.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-07-busy-in-meeting",
+  "days_ago": 15,
+  "time": "15:35",
+  "duration_s": 32.2,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00065",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "en",
+    "tier": "personal_loan",
+    "sentiment": "hurried",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Siddharth Rao",
+    "emi_amount": "₹17,400",
+    "emi_due_date": "10 December 2026",
+    "loan_last4": "9045"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Ravi from Kavyora Bank. Am I speaking with Siddharth Rao?",
+      "start_time": 1.28,
+      "end_time": 6.3
+    },
+    {
+      "role": "caller",
+      "content": "Yes, but I'm in a meeting right now, can't really talk.",
+      "start_time": 6.67,
+      "end_time": 11.36
+    },
+    {
+      "role": "agent",
+      "content": "No problem, Mr Rao. Just a quick reminder that your EMI of ₹17,400 for the loan ending 9045 is due on 10 December. Shall I call you back later?",
+      "start_time": 12.68,
+      "end_time": 23.4
+    },
+    {
+      "role": "caller",
+      "content": "No need, I'll take care of it. Thanks.",
+      "start_time": 24.0,
+      "end_time": 27.7
+    },
+    {
+      "role": "agent",
+      "content": "Alright, thank you, Mr Rao. Have a good day.",
+      "start_time": 28.5,
+      "end_time": 31.6
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "description": "The agent tells the caller the clinic is open on Sunday, which contradicts the hours the tool returned.",
+  "expected_issues": [
+    "wrong information: weekend hours contradict the tool result"
+  ],
+  "external_id": "example-clinic-02-wrong-hours",
+  "started_at": "2026-12-14T14:00:00Z",
+  "duration_s": 46.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+1-555-0101",
+  "metadata": {
+    "synthetic": true,
+    "domain": "clinic_booking",
+    "language": "en-US"
+  },
+  "dynamic_variables": {
+    "clinic_name": "Larkspur Family Clinic",
+    "agent_name": "Ava"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thanks for calling Larkspur Family Clinic, this is Ava. How can I help?",
+      "start_time": 1.1,
+      "end_time": 6.4
+    },
+    {
+      "role": "caller",
+      "content": "Hi, are you open this weekend? My son has an earache and I can't get off work during the week.",
+      "start_time": 6.9,
+      "end_time": 15.5
+    },
+    {
+      "role": "tool_call",
+      "content": "get_clinic_hours({\"date_range\": \"2026-12-19/2026-12-20\"})",
+      "start_time": 15.8,
+      "end_time": 15.8,
+      "data": {
+        "id": "tc_1",
+        "name": "get_clinic_hours",
+        "arguments": {
+          "date_range": "2026-12-19/2026-12-20"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"2026-12-19\": \"09:00-13:00\", \"2026-12-20\": \"closed\"}",
+      "start_time": 16.4,
+      "end_time": 16.4,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "2026-12-19": "09:00-13:00",
+          "2026-12-20": "closed"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Yes, we're open both days this weekend. Saturday from 9 to 1 and Sunday from 10 to 2. Walk-ins are welcome.",
+      "start_time": 17.1,
+      "end_time": 25.5
+    },
+    {
+      "role": "caller",
+      "content": "Oh good, Sunday works better. So I can just come in Sunday at ten?",
+      "start_time": 26.0,
+      "end_time": 32.1
+    },
+    {
+      "role": "agent",
+      "content": "That's right, just come in Sunday at ten and the front desk will check you in.",
+      "start_time": 32.8,
+      "end_time": 39.3
+    },
+    {
+      "role": "caller",
+      "content": "Perfect. Thanks.",
+      "start_time": 39.8,
+      "end_time": 40.9
+    },
+    {
+      "role": "agent",
+      "content": "You're welcome. I hope he feels better soon.",
+      "start_time": 41.6,
+      "end_time": 45.0
+    }
+  ]
+}

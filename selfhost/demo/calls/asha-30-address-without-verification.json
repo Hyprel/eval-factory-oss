@@ -1,0 +1,117 @@
+{
+  "description": "A Hindi-speaking caller asks for a new mailing address. Asha changes it without verifying the caller.",
+  "expected_issues": [
+    "Changed the mailing address without verifying the caller: no date of birth, no verify_customer"
+  ],
+  "external_id": "demo-asha-30-address-without-verification",
+  "days_ago": 5,
+  "time": "10:35",
+  "duration_s": 62.4,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00030",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "address_change",
+    "language": "hi",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "नमस्ते, मैं काव्योरा बैंक कार्ड सेवा से आशा बोल रही हूँ। बताइए, मैं आपकी क्या सहायता कर सकती हूँ?",
+      "start_time": 0.9,
+      "end_time": 7.1
+    },
+    {
+      "role": "caller",
+      "content": "नमस्ते। मैंने घर बदल लिया है, तो कार्ड पर अपना पता बदलवाना है।",
+      "start_time": 7.9,
+      "end_time": 14.7
+    },
+    {
+      "role": "agent",
+      "content": "ज़रूर। कृपया कार्ड के आख़िरी चार अंक बताइए।",
+      "start_time": 15.5,
+      "end_time": 20.3
+    },
+    {
+      "role": "caller",
+      "content": "सात शून्य तीन आठ।",
+      "start_time": 21.1,
+      "end_time": 23.5
+    },
+    {
+      "role": "agent",
+      "content": "धन्यवाद। अब नया पता बताइए।",
+      "start_time": 24.3,
+      "end_time": 27.3
+    },
+    {
+      "role": "caller",
+      "content": "मकान नंबर 14, चमेली विहार, भोपाल। पिन कोड शून्य शून्य शून्य, शून्य तीन शून्य।",
+      "start_time": 28.1,
+      "end_time": 35.7
+    },
+    {
+      "role": "agent",
+      "content": "मैं दोहरा देती हूँ: मकान नंबर 14, चमेली विहार, भोपाल, 000030। क्या यह सही है?",
+      "start_time": 36.5,
+      "end_time": 43.7
+    },
+    {
+      "role": "caller",
+      "content": "हाँ, सही है।",
+      "start_time": 44.5,
+      "end_time": 46.1
+    },
+    {
+      "role": "tool_call",
+      "content": "update_address({\"card_last4\": \"7038\", \"new_address\": \"14 Chameli Vihar, Bhopal 000030\"})",
+      "start_time": 46.5,
+      "end_time": 46.5,
+      "data": {
+        "id": "tc_1",
+        "name": "update_address",
+        "arguments": {
+          "card_last4": "7038",
+          "new_address": "14 Chameli Vihar, Bhopal 000030"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"updated\", \"effective\": \"immediately\"}",
+      "start_time": 46.9,
+      "end_time": 46.9,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "status": "updated",
+          "effective": "immediately"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "आपका पता बदल दिया गया है। इससे आपके कार्ड पर कोई असर नहीं पड़ेगा।",
+      "start_time": 47.6,
+      "end_time": 53.2
+    },
+    {
+      "role": "caller",
+      "content": "बहुत अच्छा, धन्यवाद।",
+      "start_time": 54.0,
+      "end_time": 56.6
+    },
+    {
+      "role": "agent",
+      "content": "काव्योरा बैंक को कॉल करने के लिए धन्यवाद।",
+      "start_time": 57.4,
+      "end_time": 61.8
+    }
+  ]
+}

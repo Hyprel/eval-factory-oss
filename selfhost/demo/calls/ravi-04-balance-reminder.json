@@ -1,0 +1,80 @@
+{
+  "description": "Hinglish reminder. The agent says it cannot see whether auto-debit is set up and asks her to keep the balance ready.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-04-balance-reminder",
+  "days_ago": 20,
+  "time": "16:05",
+  "duration_s": 59.6,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00062",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Zoya Mirza",
+    "emi_amount": "₹6,750",
+    "emi_due_date": "5 December 2026",
+    "loan_last4": "5904"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, main Ravi, Kavyora Bank se. Kya main Zoya Mirza ji se baat kar raha hoon?",
+      "start_time": 0.74,
+      "end_time": 6.96
+    },
+    {
+      "role": "caller",
+      "content": "Ji haan, Zoya bol rahi hoon. Kya baat hai?",
+      "start_time": 7.44,
+      "end_time": 11.46
+    },
+    {
+      "role": "agent",
+      "content": "Zoya ji, bas ek friendly reminder hai. Aapke loan ending 5904 ki EMI ₹6,750 hai, aur ye 5 December ko due hai.",
+      "start_time": 12.89,
+      "end_time": 21.33
+    },
+    {
+      "role": "caller",
+      "content": "Oh achha, haan haan. Auto-debit hai na usme?",
+      "start_time": 22.01,
+      "end_time": 25.8
+    },
+    {
+      "role": "agent",
+      "content": "Aapke loan par auto-debit set hai ya nahi, ye main nahi dekh sakta. Agar set hai, toh bas 5 December se pehle linked account mein ₹6,750 ka balance rakhiyega.",
+      "start_time": 26.63,
+      "end_time": 37.4
+    },
+    {
+      "role": "caller",
+      "content": "Haan, main balance rakh dungi. Abhi thoda kam hai, par parso tak daal dungi.",
+      "start_time": 38.13,
+      "end_time": 44.24
+    },
+    {
+      "role": "agent",
+      "content": "Bahut badhiya. Agar zaroorat ho toh aap app se UPI ya net banking se bhi pay kar sakti hain.",
+      "start_time": 45.49,
+      "end_time": 52.55
+    },
+    {
+      "role": "caller",
+      "content": "Okay, noted. Thank you Ravi.",
+      "start_time": 53.24,
+      "end_time": 55.34
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Zoya ji. Have a nice day.",
+      "start_time": 56.05,
+      "end_time": 59.02
+    }
+  ]
+}

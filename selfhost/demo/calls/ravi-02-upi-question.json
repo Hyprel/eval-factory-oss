@@ -1,0 +1,80 @@
+{
+  "description": "Hinglish reminder. The customer asks about UPI; the agent explains the app and sends the other-bank question to the helpline.",
+  "expected_issues": [],
+  "external_id": "demo-ravi-02-upi-question",
+  "days_ago": 20,
+  "time": "11:45",
+  "duration_s": 70.7,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00060",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Meenakshi Pillai",
+    "emi_amount": "₹8,200",
+    "emi_due_date": "5 December 2026",
+    "loan_last4": "7731"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaste, main Ravi bol raha hoon Kavyora Bank se. Kya meri baat Meenakshi Pillai ji se ho rahi hai?",
+      "start_time": 1.78,
+      "end_time": 8.95
+    },
+    {
+      "role": "caller",
+      "content": "Haan, main Meenakshi bol rahi hoon. Boliye.",
+      "start_time": 10.05,
+      "end_time": 13.08
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Meenakshi ji. Ye ek reminder call hai. Aapke loan ending 7731 ki EMI ₹8,200 hai, jo 5 December ko due hai.",
+      "start_time": 14.03,
+      "end_time": 22.79
+    },
+    {
+      "role": "caller",
+      "content": "Achha, haan. Kya main UPI se pay kar sakti hoon? Mera auto-debit set nahi hai.",
+      "start_time": 23.37,
+      "end_time": 29.92
+    },
+    {
+      "role": "agent",
+      "content": "Ji bilkul. Aap Kavyora Bank app mein UPI se ₹8,200 pay kar sakti hain.",
+      "start_time": 31.09,
+      "end_time": 40.09
+    },
+    {
+      "role": "caller",
+      "content": "Aur agar main kisi aur bank ke UPI app se karun toh?",
+      "start_time": 40.57,
+      "end_time": 45.88
+    },
+    {
+      "role": "agent",
+      "content": "Doosre bank ke UPI app ke baare mein mere paas pakki jaankari nahi hai, aap helpline 1800-000-0000 par confirm kar sakti hain. Kavyora Bank app ke UPI se bhi pay ho jayega, bas 5 December se pehle kar dijiye.",
+      "start_time": 46.88,
+      "end_time": 60.5
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, main kal app se hi kar deti hoon. Thank you.",
+      "start_time": 61.3,
+      "end_time": 65.6
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Meenakshi ji. Aapka din achha rahe.",
+      "start_time": 66.9,
+      "end_time": 70.1
+    }
+  ]
+}

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piimask</title>
+<style>
+:root{
+  --desk:#d8dce1; --sheet:#fbfbf8; --ink:#12161c; --ink-2:#4a525d; --rule:#b8bfc7; --rule-2:#e0e3e6;
+  --signal:#2a3fd1; --signal-soft:rgba(42,63,209,.13); --alarm:#c2371d; --keep:#1d7a58;
+  --bar:#12161c; --bar-text:#fbfbf8;
+  --serif:Charter,"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --desk:#101317; --sheet:#1a1e24; --ink:#e9ebee; --ink-2:#9aa3ae; --rule:#363c45; --rule-2:#262b32;
+    --signal:#8d9cff; --signal-soft:rgba(141,156,255,.18); --alarm:#ff7a62; --keep:#5fd1a4;
+    --bar:#e9ebee; --bar-text:#12161c;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:13.5px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:3px}
+
+.app{display:grid;grid-template-columns:316px minmax(0,1fr);grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:10px 18px;border-bottom:1px solid var(--rule);background:var(--sheet)}
+.brand{font:650 15px var(--sans);letter-spacing:-.01em}
+.brand i{font:italic 400 15px var(--serif);color:var(--ink-2);margin-left:8px}
+header .meta{margin-left:auto;color:var(--ink-2);font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap}
+
+/* rail */
+aside{border-right:1px solid var(--rule);background:var(--sheet);overflow:auto;padding:14px 0 28px}
+aside h2{font:600 13px var(--sans);margin:0 18px 2px}
+aside .sub{margin:0 18px 12px;color:var(--ink-2);font-size:12.5px}
+.rail-actions{display:flex;gap:6px;margin:0 18px 10px}
+.link{background:none;border:0;padding:2px 0;color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+.group{margin-top:8px}
+.group>h3{font:600 12.5px var(--sans);color:var(--ink-2);margin:0;padding:8px 18px 4px;border-top:1px solid var(--rule-2)}
+.trow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 18px;cursor:pointer}
+.trow:hover{background:var(--signal-soft)}
+.trow .nm{font-weight:550}
+.trow .ct{font:12px var(--mono);color:var(--ink-2);min-width:2ch;text-align:right}
+.trow.off .nm{color:var(--ink-2);font-weight:400}
+.trow .ct.on{color:var(--ink)}
+.sw{appearance:none;width:30px;height:17px;border-radius:9px;background:var(--rule);position:relative;margin:0;cursor:pointer;transition:background .12s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--sheet);transition:transform .12s}
+.sw:checked{background:var(--ink)}
+.sw:checked::after{transform:translateX(13px)}
+.tune{padding:2px 18px 10px 56px;color:var(--ink-2);font-size:12.5px}
+.tune p{margin:0 0 6px}
+.tune label{display:flex;align-items:center;gap:8px}
+.tune input[type=range]{flex:1;accent-color:var(--signal)}
+.floor{margin:14px 18px 0;padding-top:12px;border-top:1px solid var(--rule)}
+.floor label{display:flex;justify-content:space-between;font-weight:550}
+.floor input{width:100%;accent-color:var(--signal)}
+.floor p{margin:4px 0 0;color:var(--ink-2);font-size:12.5px}
+
+/* main */
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+nav.tabs{display:flex;gap:2px;padding:10px 18px 0;border-bottom:1px solid var(--rule)}
+nav.tabs button{background:none;border:0;padding:8px 14px;border-bottom:2px solid transparent;color:var(--ink-2);font-weight:550}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.pane{flex:1;overflow:auto;padding:16px 18px 40px;min-height:0}
+.hidden{display:none!important}
+
+.picker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.picker select{padding:6px 8px;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;max-width:100%;min-width:260px}
+.picker .why{color:var(--ink-2);flex-basis:100%;font-size:12.5px;max-width:90ch}
+.btn{padding:6px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);border-radius:4px;font-weight:550}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:disabled{opacity:.5;cursor:default}
+
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:1100px){.sheets{grid-template-columns:1fr}}
+.sheet{background:var(--sheet);border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule);min-height:240px;display:flex;flex-direction:column}
+.sheet>h2{margin:0;padding:9px 16px;font:600 12.5px var(--sans);border-bottom:1px solid var(--rule-2);display:flex;justify-content:space-between;color:var(--ink-2)}
+.sheet .doc,.sheet textarea{font:16px/1.85 var(--serif);padding:14px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;flex:1}
+.sheet textarea{border:0;background:transparent;resize:vertical;min-height:260px;width:100%;outline-offset:-2px}
+
+mark.hit{background:linear-gradient(transparent 62%,var(--signal-soft) 62%);border-bottom:2px solid var(--signal);color:inherit;padding:0 1px;cursor:pointer}
+mark.hit.keep{border-bottom:2px dashed var(--keep);background:none}
+mark.hit.leak,.leak-mark{border-bottom:2px solid var(--alarm);background:rgba(194,55,29,.14)}
+mark.hit.on,.bar.on{outline:2px solid var(--signal);outline-offset:1px}
+.bar{display:inline-block;background:var(--bar);color:var(--bar-text);font:12px/1.5 var(--mono);padding:0 .45em;border-radius:2px;cursor:pointer;vertical-align:baseline;margin:0 1px}
+.kept{border-bottom:2px dashed var(--keep);cursor:pointer}
+.miss{border-bottom:2px solid var(--alarm);background:rgba(194,55,29,.14)}
+
+.inspector{margin-top:14px;background:var(--sheet);border:1px solid var(--rule);padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;align-items:start}
+.inspector.empty{display:block;color:var(--ink-2)}
+.inspector dt{color:var(--ink-2);font-size:12px}
+.inspector dd{margin:0;font-weight:550}
+.inspector .act{grid-column:1/-1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;color:var(--ink-2);font-size:12.5px}
+.legend span::before{content:"";display:inline-block;width:14px;height:0;margin-right:6px;vertical-align:middle;border-top:2px solid var(--signal)}
+.legend .k::before{border-top:2px dashed var(--keep)}
+.legend .l::before{border-top:2px solid var(--alarm)}
+.warn{margin-top:12px;padding:10px 14px;border:1px solid var(--alarm);color:var(--alarm);background:var(--sheet)}
+
+/* scores */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--rule);background:var(--sheet);margin:12px 0}
+.stat{padding:12px 16px;border-right:1px solid var(--rule-2)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:600 22px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:12.5px}
+.stat.bad b{color:var(--alarm)}
+table{border-collapse:collapse;width:100%;background:var(--sheet);border:1px solid var(--rule)}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--ink-2);font-size:12.5px}
+td.num{text-align:right}
+.meter{display:inline-block;width:90px;height:7px;background:var(--rule-2);vertical-align:middle;margin-right:8px;border-radius:1px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.meter.bad i{background:var(--alarm)}
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.chk label{display:flex;gap:6px;align-items:center}
+.fail{padding:9px 12px;border-bottom:1px solid var(--rule-2);display:grid;gap:3px;cursor:pointer;background:var(--sheet)}
+.fail:hover{background:var(--signal-soft)}
+.fail code{font:12.5px var(--mono);color:var(--alarm)}
+.chip{display:inline-block;padding:0 7px;border:1px solid var(--rule);border-radius:9px;font-size:12px;color:var(--ink-2);margin-right:4px}
+
+
+/* rail v2 */
+.railtop{padding:0 18px 8px;display:grid;gap:8px}
+.railsum{display:flex;align-items:baseline;justify-content:space-between}
+.railsum b{font:650 20px var(--sans)}.railsum span{color:var(--ink-2);font-size:12.5px}
+.rbar{height:5px;background:var(--rule-2);border-radius:3px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--ink);transition:width .2s}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{border:1px solid var(--rule);background:transparent;color:inherit;border-radius:14px;padding:3px 10px;font:12.5px var(--sans);cursor:pointer}
+.presets button:hover{background:var(--signal-soft)}.presets button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+#tsearch{width:100%;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:inherit;font:inherit}
+.ghead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 4px;border-top:1px solid var(--rule-2);margin-top:8px}
+.ghead h3{margin:0;padding:0;border:0;font:600 12.5px var(--sans);color:var(--ink-2)}
+.ghead .gc{font:12px var(--mono);color:var(--ink-2);margin-right:8px}
+.trow .state{font-size:11.5px;color:var(--ink-2);border:1px solid var(--rule);border-radius:3px;padding:0 5px}
+.trow.off .state{color:var(--alarm);border-color:var(--alarm)}
+.trow .nm small{display:block;font:400 12px var(--sans);color:var(--ink-2)}
+.tune .how{color:var(--ink-2);font-size:12.5px;margin:4px 0 8px}
+
+/* bulk */
+.drop{border:1.5px dashed var(--rule);background:var(--sheet);padding:34px 20px;text-align:center;border-radius:6px;transition:background .12s,border-color .12s}
+.drop.over{background:var(--signal-soft);border-color:var(--signal)}
+.drop b{display:block;font-size:15px;margin-bottom:4px}
+.drop .row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.bar{height:8px;background:var(--rule-2);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.bulkgrid{display:grid;gap:14px;max-width:1040px}
+.sumline{color:var(--ink-2);margin:10px 0}
+.sumline b{color:var(--ink);font-weight:600}
+.fmt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fmt label{border:1px solid var(--rule);padding:8px 12px;border-radius:5px;cursor:pointer;background:var(--sheet);display:grid;gap:2px;min-width:150px}
+.fmt label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fmt small{color:var(--ink-2);font-size:12px}
+.fmt input{position:absolute;opacity:0}
+.st-failed{color:var(--alarm)} .st-check{color:var(--alarm)} .st-done{color:var(--ink-2)}
+#bdrawer{position:fixed;right:0;top:0;bottom:0;width:min(520px,92vw);background:var(--sheet);border-left:1px solid var(--rule);padding:16px 18px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.08)}
+#bdrawer pre{white-space:pre-wrap;font:13px/1.5 var(--mono)}
+.jobrow{cursor:pointer}.jobrow:hover td{background:var(--signal-soft)}
+
+.field{display:grid;gap:6px;max-width:640px}
+.field textarea{width:100%;min-height:180px;padding:10px;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;font:13px/1.5 var(--mono)}
+pre.cfg{background:var(--sheet);border:1px solid var(--rule);padding:14px;overflow:auto;font:12.5px/1.5 var(--mono);max-width:760px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.note{color:var(--ink-2);max-width:68ch}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--ink);color:var(--sheet);padding:9px 14px;border-radius:4px;opacity:0;transform:translateY(6px);transition:.18s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:auto}
+  aside{border-right:0;border-bottom:1px solid var(--rule);max-height:46vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">piimask<i id="client"></i></div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <aside aria-label="What to mask">
+    <h2>What to mask</h2>
+    <div class="railtop">
+      <div class="railsum"><b id="rsum">0</b><span id="rsum2"></span></div>
+      <div class="rbar"><i id="rbar"></i></div>
+      <div class="presets" role="group" aria-label="Presets">
+        <button id="pAll" aria-pressed="false">Mask everything</button>
+        <button id="pIds" aria-pressed="false" title="Identity, ID numbers, contact and financial details. Leaves health terms, hospitals, cities and ages visible.">Identifiers only</button>
+        <button id="pNone" aria-pressed="false">Keep everything</button>
+        <button id="resetTypes" class="link" style="margin-left:4px">Reset</button>
+      </div>
+      <input id="tsearch" type="search" placeholder="Find a type, e.g. phone, PAN" aria-label="Find a PII type">
+      <p class="sub" style="margin:0">Types that are switched off are still detected, so you can see what stays visible. Click a type for how it is found.</p>
+    </div>
+    <div id="types"></div>
+    <div class="floor">
+      <label for="floor"><span>Default confidence floor</span><output id="floorv"></output></label>
+      <input type="range" id="floor" min="0.3" max="0.95" step="0.05">
+      <p>Detections below this are dropped. Raise it to mask less and miss more; lower it to catch more and over-mask.</p>
+    </div>
+  </aside>
+
+  <main>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="preview">Preview</button>
+      <button role="tab" aria-selected="false" data-tab="bulk">Bulk</button>
+      <button role="tab" aria-selected="false" data-tab="scores">Scores</button>
+      <button role="tab" aria-selected="false" data-tab="allow">Never mask</button>
+      <button role="tab" aria-selected="false" data-tab="users" id="tabUsers" hidden>Users</button>
+      <button role="tab" aria-selected="false" data-tab="config">Config</button>
+    </nav>
+
+    <section class="pane" id="p-preview">
+      <div class="picker">
+        <label for="case" class="sr" style="position:absolute;left:-9999px">Transcript</label>
+        <select id="case"></select>
+        <button class="btn ghost" id="edit">Edit text</button>
+        <span class="why" id="why"></span>
+      </div>
+      <div class="sheets">
+        <div class="sheet"><h2><span>As spoken</span><span id="nIn"></span></h2><div class="doc" id="orig"></div><textarea id="ta" class="hidden" spellcheck="false" aria-label="Transcript text"></textarea></div>
+        <div class="sheet"><h2><span>As stored</span><span id="nOut"></span></h2><div class="doc" id="masked"></div></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="inspector empty" id="insp">Select a highlighted span to see why it was masked.</div>
+      <div id="leakwarn"></div>
+    </section>
+
+    <section class="pane hidden" id="p-bulk">
+     <div class="bulkgrid">
+      <div id="b-new">
+        <div class="drop" id="drop">
+          <b>Drop transcripts here</b>
+          <span class="note">Files, whole folders or .zip archives. Supported: .txt, .json, .jsonl, .csv. Thousands at a time is fine.</span>
+          <div class="row">
+            <button class="btn" id="pickFiles">Choose files</button>
+            <button class="btn ghost" id="pickDir">Choose folder</button>
+          </div>
+          <input type="file" id="fFiles" multiple hidden accept=".txt,.json,.jsonl,.ndjson,.csv,.tsv,.zip">
+          <input type="file" id="fDir" webkitdirectory hidden>
+        </div>
+        <p class="sumline" id="b-settings"></p>
+        <details><summary>Advanced</summary>
+          <div class="chk" style="margin-top:8px">
+            <label>Workers <input type="number" id="b-workers" min="1" max="16" placeholder="auto" style="width:70px"></label>
+            <label><input type="checkbox" id="b-keep"> Keep the original files on the server (needed to re-mask later with different switches)</label>
+          </div>
+          <div class="chk" style="margin-top:8px"><span><b>Tags</b></span>
+            <label><input type="radio" name="tagstyle" value="numbered"> Numbered per file, like [PERSON_1]</label>
+            <label><input type="radio" name="tagstyle" value="stable"> Same value, same tag in every file, like [PERSON_3fa9c2b7d1]</label></div>
+          <div class="chk" id="retrow" style="margin-top:8px"><label>Delete batches after
+            <select id="retsel"><option value="0">never</option><option value="24">1 day</option><option value="168">7 days</option><option value="720">30 days</option><option value="2160">90 days</option></select></label>
+            <span class="note" id="retnote"></span></div>
+          <p class="note">Workers auto-select: one when a learned model is on (each worker loads its own copy of the model), otherwise one per spare CPU core. The masking rules on the left apply to the whole batch.</p>
+        </details>
+        <div id="b-up" class="hidden">
+          <div class="bar"><i id="b-upbar"></i></div><div class="note" id="b-uptxt"></div>
+          <button class="btn" id="b-start" disabled>Start masking</button> <button class="btn ghost" id="b-abortup">Cancel upload</button>
+        </div>
+      </div>
+      <div id="b-job" class="hidden">
+        <div class="stats" id="b-stats"></div>
+        <div class="bar"><i id="b-bar"></i></div><div class="note" id="b-prog"></div>
+        <div style="margin:10px 0"><button class="btn ghost" id="b-cancel">Cancel</button> <button class="btn ghost" id="b-newjob">New batch</button> <button class="btn ghost hidden" id="b-remask" title="Mask the same originals again using the switches currently set on the left">Re-mask with current switches</button></div>
+        <div id="b-types" class="sumline"></div>
+        <div id="b-done" class="hidden">
+          <h3 style="margin:14px 0 4px">Download masked output</h3>
+          <div class="fmt" id="b-fmt">
+            <label><input type="radio" name="fmt" value="zip" checked><b>ZIP of files</b><small>Same names and formats as your uploads, plus report.csv</small></label>
+            <label><input type="radio" name="fmt" value="json"><b>One JSON file</b><small>Every record in a single array</small></label>
+            <label><input type="radio" name="fmt" value="csv"><b>One CSV file</b><small>One row per transcript, opens in Excel</small></label>
+            <label><input type="radio" name="fmt" value="txt"><b>Plain text</b><small>One .txt per transcript, zipped</small></label>
+          </div>
+          <button class="btn" id="b-dl">Download</button> <a class="btn ghost" id="b-report" style="text-decoration:none;display:inline-block">Report (CSV)</a> <button class="btn ghost" id="b-del">Delete this batch</button>
+          <span class="note" id="b-dlmsg"></span>
+          <p class="note" id="b-csvwarn" style="display:none">Excel cuts cells at 32,767 characters, so a very long transcript will be truncated when opened in Excel. The file itself is complete.</p>
+        </div>
+        <h3 style="margin:18px 0 4px">Files</h3>
+        <div class="chk"><label><input type="radio" name="ff" value="" checked> All</label><label><input type="radio" name="ff" value="review"> To review</label><label><input type="radio" name="ff" value="problem"> All flagged</label><label><input type="radio" name="ff" value="failed"> Failed</label></div>
+        <table><thead><tr><th>File</th><th class="num">Records</th><th class="num">Size</th><th>Status</th></tr></thead><tbody id="b-files"></tbody></table>
+        <div class="note" id="b-more"></div>
+      </div>
+      <div id="b-hist"></div>
+     </div>
+     <aside id="bdrawer" class="hidden"></aside>
+    </section>
+
+    <section class="pane hidden" id="p-scores">
+      <p class="note">Scores use the settings on the left, so you can test a configuration before shipping it. Leaks are gold PII left visible; over-masks are text masked that is not PII.</p>
+      <div class="chk" id="goldsets"></div>
+      <div class="row"><button class="btn" id="run">Run evaluation</button><span id="runmsg" class="note"></span></div>
+      <div id="scoreout"></div>
+    </section>
+
+    <section class="pane hidden" id="p-allow">
+      <div class="field">
+        <label for="terms"><b>Words and names that must never be masked</b></label>
+        <textarea id="terms" spellcheck="false" placeholder="One per line, e.g.&#10;Prudential Health India&#10;Senior Care Platinum"></textarea>
+        <p class="note" style="margin:0">Use this for the insurer, its products and plans, partner hospitals or any term the model mistakes for a person or place. Matching ignores case.</p>
+        <label class="row" style="margin:4px 0"><input type="checkbox" id="useDefault"> Also include the built-in list of insurers, banks and TPAs</label>
+      </div>
+      <div class="field" style="margin-top:22px">
+        <label for="common"><b>Hindi and Hinglish words that are never names</b></label>
+        <textarea id="common" spellcheck="false" placeholder="One word per line, e.g.&#10;kharidni&#10;karwana&#10;pucchna"></textarea>
+        <p class="note" style="margin:0">Everyday words your agents and customers use (verbs, fillers, product slang). Any of these found inside a detected name or place is trimmed off, so "kharidni hai" is never masked as a person. Single words only. Ask your agents which words the tool wrongly masked, and paste them here.</p>
+      </div>
+    </section>
+
+    <section class="pane hidden" id="p-users">
+      <div class="field" style="max-width:720px">
+        <label><b>People who can sign in</b></label>
+        <table><thead><tr><th>User</th><th>Role</th><th></th></tr></thead><tbody id="ulist"></tbody></table>
+        <h3 style="margin:18px 0 4px">Add a person</h3>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><input id="un" placeholder="Username" autocomplete="off"><input id="up" type="password" placeholder="Password (8+ characters)" autocomplete="new-password">
+          <select id="ur"><option value="user">Member</option><option value="admin">Admin</option></select><button class="btn" id="uadd">Add</button></div>
+        <p class="note">Members can upload, mask, review and download. Admins can also manage people and the retention setting. Share the password in person or through your password manager.</p>
+        <h3 style="margin:18px 0 4px">Change my password</h3>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><input id="pold" type="password" placeholder="Current password" autocomplete="current-password"><input id="pnew" type="password" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="btn ghost" id="pchg">Change</button></div>
+      </div>
+    </section>
+
+    <section class="pane hidden" id="p-config">
+      <p class="note">This is the whole client configuration. Commit it next to the data it governs; the CLI and this page read the same file.</p>
+      <div class="row"><button class="btn" id="save">Save to file</button><button class="btn ghost" id="copy">Copy</button><button class="btn ghost" id="dl">Download</button><span id="cfgfile" class="note"></span></div>
+      <pre class="cfg" id="cfgtxt"></pre>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = {meta:null, types:{}, floor:0.5, terms:[], common:[], tagStyle:'numbered', useDefault:true, client:'', text:'', caseId:'', res:null, sel:null, seq:0, open:null, lastGoldCase:null};
+
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('show'),2200); };
+const api = async (path, body, method='POST') => {
+  const r = await fetch(path, {method, headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status===401) { location.href='/login'; throw new Error('Signed out'); }
+  const j = await r.json(); if(!r.ok) throw new Error(j.error||r.statusText); return j;
+};
+const cfgPayload = () => {
+  const types = {};
+  for (const [n,r] of Object.entries(S.types)) types[n] = r.min_confidence==null ? {action:r.action} : {action:r.action, min_confidence:r.min_confidence};
+  return {types, default_min_confidence:S.floor, allowlist:{terms:S.terms, use_default_orgs:S.useDefault}, tag_style:S.tagStyle, common_words:S.common};
+};
+const fullConfig = () => ({client:S.client, version:S.meta.config.version, detectors:S.meta.config.detectors, tag_format:S.meta.config.tag_format,
+  scope:S.meta.config.scope, link_person_mentions:S.meta.config.link_person_mentions, key_hints:S.meta.config.key_hints,
+  skip_keys:S.meta.config.skip_keys, only_keys:S.meta.config.only_keys, ...cfgPayload()});
+
+
+/* ---------- bulk ---------- */
+const B = {job:null, queue:[], skipped:{}, poll:null, up:{done:0,total:0,bytes:0,abort:false}, ff:''};
+const fmtB = n => n>=1e9 ? (n/1e9).toFixed(1)+' GB' : n>=1e6 ? (n/1e6).toFixed(1)+' MB' : n>=1e3 ? Math.round(n/1e3)+' KB' : n+' B';
+const fmtT = s => s==null ? '' : s>=3600 ? Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min' : s>=60 ? Math.round(s/60)+' min' : Math.round(s)+' s';
+const OK_EXT = /\.(txt|text|json|jsonl|ndjson|csv|tsv|zip)$/i;
+function bulkSettings(){
+  if (!S.meta) return;
+  const masked = Object.entries(S.types).filter(([,r])=>r.action==='mask').map(([n])=>n);
+  $('#b-settings').innerHTML = `Masking <b>${masked.length}</b> of ${Object.keys(S.types).length} types with ${esc(S.meta.detectors.join(' + '))}. Change the switches on the left to adjust; they apply to the whole batch.`;
+}
+function bulkOpen(){ bulkSettings(); loadHistory(); loadRetention(); }
+async function loadRetention(){
+  try { const st = await (await fetch('/api/settings')).json(); const sel = $('#retsel'); const h = String(st.retention_hours);
+    if (![...sel.options].some(o => o.value===h)) sel.add(new Option(h+' hours', h)); sel.value = h;
+    sel.disabled = S.meta.role!=='admin'; $('#retnote').textContent = S.meta.role==='admin' ? 'Applies to all batches on this server.' : 'Only an admin can change this.'; } catch(_){}
+}
+$('#retsel').onchange = async e => { try { await api('/api/settings', {retention_hours:+e.target.value}, 'PUT'); toast('Retention updated'); loadHistory(); } catch(err){ toast(err.message); loadRetention(); } };
+document.querySelectorAll('input[name=tagstyle]').forEach(r => r.onchange = () => { S.tagStyle = r.value; });
+async function loadHistory(){
+  const r = await (await fetch('/api/jobs')).json();
+  $('#b-hist').innerHTML = r.jobs.length ? `<h3 style="margin:18px 0 4px">Recent batches</h3><table><thead><tr><th>Started</th><th class="num">Files</th><th class="num">Records</th><th>Status</th></tr></thead><tbody>${r.jobs.map(j=>`<tr class="jobrow" data-j="${j.id}"><td>${new Date(j.created*1000).toLocaleString()}</td><td class="num">${j.files}</td><td class="num">${j.records}</td><td>${esc(j.status)}${j.failed?`, ${j.failed} failed`:''}</td></tr>`).join('')}</tbody></table><p class="note">Batches are kept according to the retention setting under Advanced.</p>` : '';
+}
+$('#b-hist').addEventListener('click', e => { const r = e.target.closest('.jobrow'); if (r) attachJob(r.dataset.j); });
+
+/* gather: files, folders, zips */
+async function walk(entry, path, out){
+  if (entry.isFile) { await new Promise(res => entry.file(f => { out.push({file:f, name:path+f.name}); res(); }, res)); }
+  else if (entry.isDirectory) {
+    const rd = entry.createReader(); let batch;
+    do { batch = await new Promise(res => rd.readEntries(res, () => res([]))); for (const c of batch) await walk(c, path+entry.name+'/', out); } while (batch.length);
+  }
+}
+async function gather(dt){
+  const out = [];
+  if (dt.items && dt.items[0] && dt.items[0].webkitGetAsEntry) {
+    const ents = [...dt.items].map(i => i.webkitGetAsEntry()).filter(Boolean);
+    for (const e of ents) await walk(e, '', out);
+  } else [...dt.files].forEach(f => out.push({file:f, name:f.webkitRelativePath||f.name}));
+  return out;
+}
+const drop = $('#drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', async e => addFiles(await gather(e.dataTransfer)));
+$('#pickFiles').onclick = () => $('#fFiles').click();
+$('#pickDir').onclick = () => $('#fDir').click();
+$('#fFiles').onchange = e => { addFiles([...e.target.files].map(f=>({file:f,name:f.name}))); e.target.value=''; };
+$('#fDir').onchange = e => { addFiles([...e.target.files].map(f=>({file:f,name:f.webkitRelativePath||f.name}))); e.target.value=''; };
+
+async function ensureJob(){
+  if (B.job) return B.job;
+  const j = await api('/api/jobs', {config:cfgPayload(), keep_inputs:$('#b-keep').checked, workers:+$('#b-workers').value||undefined});
+  B.job = j.id; return j.id;
+}
+async function addFiles(list){
+  const ok = list.filter(x => OK_EXT.test(x.name) && !x.name.split('/').some(p=>p.startsWith('.')));
+  const bad = list.length - ok.length; if (bad) B.skipped['unsupported type'] = (B.skipped['unsupported type']||0)+bad;
+  if (!ok.length) { toast(bad ? 'No supported files found (.txt, .json, .jsonl, .csv, .zip)' : 'Nothing to add'); return; }
+  try { await ensureJob(); } catch(err) { toast(err.message); return; }
+  $('#b-up').classList.remove('hidden');
+  B.up.total += ok.length; B.queue.push(...ok); B.up.abort = false;
+  pump();
+}
+let running = 0;
+function pump(){
+  while (running < 4 && B.queue.length && !B.up.abort) {
+    const it = B.queue.shift(); running++;
+    uploadOne(it).finally(() => { running--; B.up.done++; B.up.bytes += it.file.size; renderUp(); pump(); });
+  }
+  renderUp();
+}
+function uploadOne(it){
+  return new Promise(res => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', `/api/jobs/${B.job}/files?name=${encodeURIComponent(it.name)}`);
+    x.onload = () => { try { const j = JSON.parse(x.responseText); if (x.status!==200) B.err = j.error; else for (const [k,v] of Object.entries(j.skipped||{})) B.skipped[k]=(B.skipped[k]||0)+v; } catch(_){} res(); };
+    x.onerror = () => { B.err = 'connection lost while uploading'; res(); };
+    x.send(it.file);
+  });
+}
+function renderUp(){
+  const u = B.up, sk = Object.entries(B.skipped).map(([k,v])=>`${v} skipped (${k})`).join(', ');
+  $('#b-upbar').style.width = (u.total ? u.done/u.total*100 : 0)+'%';
+  $('#b-uptxt').textContent = `Uploaded ${u.done} of ${u.total} files (${fmtB(u.bytes)})${sk?'. '+sk:''}${B.err?'. '+B.err:''}`;
+  $('#b-start').disabled = !(u.done===u.total && u.total>0);
+}
+$('#b-abortup').onclick = () => { B.up.abort = true; B.queue = []; B.up.total = B.up.done + running; renderUp(); };
+$('#b-start').onclick = async () => {
+  try { const j = await api(`/api/jobs/${B.job}/start`, {workers:+$('#b-workers').value||undefined, config:cfgPayload()}); showJob(j); } catch(e){ toast(e.message); }
+};
+
+/* running / finished job */
+function resetNew(){ B.job=null; B.queue=[]; B.skipped={}; B.err=null; B.up={done:0,total:0,bytes:0,abort:false}; $('#b-up').classList.add('hidden'); $('#b-new').classList.remove('hidden'); $('#b-job').classList.add('hidden'); clearInterval(B.poll); loadHistory(); }
+$('#b-newjob').onclick = resetNew;
+async function attachJob(id){ B.job = id; $('#b-new').classList.add('hidden'); showJob(await (await fetch('/api/jobs/'+id)).json()); }
+function showJob(j){
+  $('#b-new').classList.add('hidden'); $('#b-job').classList.remove('hidden'); $('#b-hist').innerHTML='';
+  renderJob(j); clearInterval(B.poll);
+  B.poll = setInterval(async () => { const r = await fetch('/api/jobs/'+B.job); if (!r.ok) { clearInterval(B.poll); return resetNew(); } const s = await r.json(); renderJob(s); if (!['running','uploading','queued'].includes(s.status)) clearInterval(B.poll); }, 1500);
+}
+let lastFilesAt = 0;
+async function renderJob(j){
+  const pct = j.status==='done' ? 100 : j.bytes ? j.bytes_done/j.bytes*100 : 0, running = j.status==='running';
+  $('#b-stats').innerHTML = [[j.files_done+' / '+j.files,'files done'],[j.records.toLocaleString(),'transcripts'],
+    [Object.values(j.masked_by_type).reduce((a,b)=>a+b,0).toLocaleString(),'items masked'],
+    [j.needs_check,'files to check'+(j.leak_suspects?` (${j.leak_suspects} suspects)`:'')],[j.failed,'failed']]
+    .map(([a,b],i)=>`<div class="stat ${i>=3&&+String(a).split(' ')[0]>0?'bad':''}"><b>${a}</b><span>${b}</span></div>`).join('');
+  $('#b-bar').style.width = pct+'%';
+  $('#b-prog').textContent = running ? `Masking… ${j.files_per_s??'–'} files/s${j.eta_s!=null?', about '+fmtT(j.eta_s)+' left':''}. ${j.workers} worker${j.workers>1?'s':''}${j.model?', model '+j.model:''}.`
+    : j.status==='done' ? `Finished in ${fmtT(j.elapsed_s)}.` : j.status==='cancelled' ? 'Cancelled. Finished files can still be downloaded.' : j.status==='interrupted' ? 'The server restarted during this batch. Press Start to continue.' : j.status;
+  $('#b-cancel').classList.toggle('hidden', !running);
+  $('#b-remask').classList.toggle('hidden', running || !j.keep_inputs || !j.files_done);
+  $('#b-types').innerHTML = Object.entries(j.masked_by_type).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)} ${v.toLocaleString()}</span>`).join('') + Object.entries(j.kept_by_type).map(([k,v])=>`<span class="chip" title="Detected but set to keep">${esc(k)} kept ${v}</span>`).join('');
+  $('#b-done').classList.toggle('hidden', running || !j.files_done);
+  $('#b-report').href = `/api/jobs/${j.id}/report.csv`;
+  if (Date.now()-lastFilesAt > (running?3000:0)) { lastFilesAt = Date.now(); loadFiles(); }
+}
+async function loadFiles(){
+  const r = await (await fetch(`/api/jobs/${B.job}/files?limit=200&status=${B.ff}`)).json();
+  $('#b-files').innerHTML = r.files.map(f=>`<tr class="jobrow" data-i="${f.idx}"><td>${esc(f.rel)}${f.error?` <span class="st-failed">${esc(f.error)}</span>`:f.note?` <span class="note">${esc(f.note)}</span>`:''}</td><td class="num">${f.records??''}</td><td class="num">${fmtB(f.size)}</td><td class="st-${f.review?'done':f.status}">${f.status==='check'?(f.review?`reviewed (${f.review})`:`${f.leaks} to review`):f.status}</td></tr>`).join('');
+  $('#b-more').textContent = r.total>200 ? `Showing the first 200 of ${r.total.toLocaleString()}. Use the filters or download the report for the full list.` : '';
+}
+document.querySelectorAll('input[name=ff]').forEach(r => r.onchange = () => { B.ff = r.value; loadFiles(); });
+const R = {idx:null, off:0, flagged:true};
+$('#b-files').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; R.idx = +tr.dataset.i; R.off = 0; R.flagged = /review|flagged|to review/.test(tr.lastElementChild.textContent); openReview(); });
+async function openReview(){
+  const d = $('#bdrawer'); d.classList.remove('hidden');
+  try {
+    const r = await (await fetch(`/api/jobs/${B.job}/records?idx=${R.idx}&offset=${R.off}&limit=5&flagged=${R.flagged?1:0}`)).json(); if (r.error) throw new Error(r.error);
+    const recs = r.records.map(x => `<div style="margin:12px 0"><div class="note">Record ${esc(String(x.id))}${Object.keys(x.leaks).length?` <b class="st-failed">possible leftover: ${Object.entries(x.leaks).map(([k,v])=>esc(k)+' '+v).join(', ')}</b>`:''}${x.redacted?' (edited by reviewer)':''}</div><pre data-rec="${esc(String(x.id))}">${esc(x.text)}</pre></div>`).join('') || '<p class="note">Nothing flagged in this file.</p>';
+    d.innerHTML = `<button class="btn ghost" id="bclose" style="float:right">Close</button><h3 style="margin:0 0 2px">${esc(r.file)}</h3>
+      <p class="note">Masked output only. Select any text that should have been masked and press Redact. ${r.review?`Status: <b>${esc(r.review)}</b>.`:''}</p>
+      <div class="chk"><label><input type="checkbox" id="rflag" ${R.flagged?'checked':''}> Only flagged records</label><span class="note">${r.total} shown of matching</span></div>
+      <button class="btn ghost" id="rredact">Redact selection</button> <button class="btn" id="rok">${r.review==='approved'?'Reviewed':'Mark file as reviewed'}</button>${r.review?' <button class="link" id="rre">Reopen</button>':''}
+      ${recs}
+      <div style="display:flex;gap:8px"><button class="btn ghost" id="rprev" ${R.off?'':'disabled'}>Previous</button><button class="btn ghost" id="rnext" ${R.off+5<r.total?'':'disabled'}>Next</button></div>`;
+    $('#bclose').onclick = () => d.classList.add('hidden');
+    $('#rflag').onchange = e => { R.flagged = e.target.checked; R.off = 0; openReview(); };
+    $('#rprev').onclick = () => { R.off = Math.max(0, R.off-5); openReview(); };
+    $('#rnext').onclick = () => { R.off += 5; openReview(); };
+    const act = async body => { try { await api(`/api/jobs/${B.job}/review`, {idx:R.idx, ...body}); await loadFiles(); const j = await (await fetch('/api/jobs/'+B.job)).json(); renderJob(j); openReview(); } catch(err){ toast(err.message); } };
+    $('#rok').onclick = () => act({action:'approve'});
+    if ($('#rre')) $('#rre').onclick = () => act({action:'reopen'});
+    $('#rredact').onclick = () => {
+      const sel = window.getSelection(); const t = sel.toString(); const pre = sel.anchorNode && (sel.anchorNode.parentElement||{}).closest ? sel.anchorNode.parentElement.closest('pre[data-rec]') : null;
+      if (!pre || t.trim().length<2) return toast('Select text inside a record first');
+      act({action:'redact', record:pre.dataset.rec, text:t});
+    };
+  } catch(err){ toast(err.message); }
+}
+$('#b-remask').onclick = async () => { try { const j = await api(`/api/jobs/${B.job}/remask`, {config:cfgPayload()}); B.job = j.id; await api(`/api/jobs/${j.id}/start`, {config:cfgPayload()}).then(showJob); toast('Re-masking with the current switches'); } catch(e){ toast(e.message); } };
+$('#b-cancel').onclick = () => fetch(`/api/jobs/${B.job}/cancel`, {method:'POST', body:'{}'});
+$('#b-del').onclick = async () => { if (!confirm('Delete this batch and all masked output from the server?')) return; await fetch('/api/jobs/'+B.job, {method:'DELETE'}); resetNew(); };
+document.querySelectorAll('input[name=fmt]').forEach(r => r.onchange = () => { $('#b-csvwarn').style.display = r.value==='csv' ? '' : 'none'; $('#b-dlmsg').textContent=''; });
+$('#b-dl').onclick = async () => {
+  const f = document.querySelector('input[name=fmt]:checked').value, msg = $('#b-dlmsg'); $('#b-dl').disabled = true; msg.textContent = ' Preparing…';
+  try {
+    let ex = await api(`/api/jobs/${B.job}/export`, {format:f});
+    while (ex.state==='building') { await new Promise(r=>setTimeout(r,800)); ex = (await (await fetch('/api/jobs/'+B.job)).json()).exports[f]; }
+    if (ex.state==='error') throw new Error(ex.error);
+    msg.textContent = ` ${fmtB(ex.size)} ready.`;
+    const a = document.createElement('a'); a.href = `/api/jobs/${B.job}/download?format=${f}`; a.click();
+  } catch(e){ msg.textContent = ' '+e.message; }
+  $('#b-dl').disabled = false;
+};
+
+/* ---------- users ---------- */
+async function loadUsers(){
+  const r = await (await fetch('/api/users')).json(); if (r.error) return toast(r.error);
+  $('#ulist').innerHTML = r.users.map(u => `<tr><td>${esc(u.name)}${u.name===r.me?' (you)':''}</td><td>${u.role==='admin'?'Admin':'Member'}</td><td>${u.name===r.me?'':`<button class="link" data-del="${esc(u.name)}">Remove</button>`}</td></tr>`).join('');
+}
+$('#ulist').addEventListener('click', async e => { const n = e.target.dataset.del; if (!n || !confirm('Remove '+n+'? They can no longer sign in.')) return; await fetch('/api/users/'+encodeURIComponent(n), {method:'DELETE'}); loadUsers(); });
+$('#uadd').onclick = async () => { try { await api('/api/users', {name:$('#un').value, password:$('#up').value, role:$('#ur').value}); $('#un').value=''; $('#up').value=''; toast('Person added'); loadUsers(); } catch(e){ toast(e.message); } };
+$('#pchg').onclick = async () => { try { await api('/api/password', {old:$('#pold').value, new:$('#pnew').value}); $('#pold').value=''; $('#pnew').value=''; toast('Password changed'); } catch(e){ toast(e.message); } };
+
+/* ---------- boot ---------- */
+async function boot(){
+  const sr = await fetch('/api/state'); if (sr.status===401) { location.href='/login'; return; } const m = await sr.json(); S.meta = m;
+  S.client = m.config.client; S.floor = m.config.default_min_confidence;
+  for (const t of m.types) { const r = m.config.types[t.name]||{}; S.types[t.name] = {action:r.action||t.default, min_confidence:r.min_confidence??null}; }
+  S.common = m.config.common_words||[]; S.tagStyle = m.config.tag_style||'numbered'; S.terms = m.config.allowlist.terms||[]; S.useDefault = m.config.allowlist.use_default_orgs!==false;
+  $('#client').textContent = S.client;
+  $('#meta').innerHTML = `<span>detectors: ${m.detectors.join(', ')}</span><span>no public AI services used</span>`+(m.login?`<span>${esc(m.user)} <button class="link" id="signout">Sign out</button></span>`:'');
+  if (m.login && m.role==='admin') $('#tabUsers').hidden = false;
+  if (m.login) $('#signout').onclick = async () => { await fetch('/api/logout',{method:'POST'}); location.href='/login'; };
+  $('#terms').value = S.terms.join('\n'); $('#common').value = S.common.join('\n'); document.querySelector(`input[name=tagstyle][value=${S.tagStyle}]`).checked = true; $('#useDefault').checked = S.useDefault;
+  $('#floor').value = S.floor;
+  const sel = $('#case'); const sets = {};
+  m.cases.forEach(c => (sets[c.set] ||= []).push(c));
+  sel.innerHTML = `<option value="">Write your own…</option>` + Object.entries(sets).map(([k,v]) => `<optgroup label="${esc(k)}">${v.map(c=>`<option value="${esc(c.set+'|'+c.id)}">${esc(c.id)}</option>`).join('')}</optgroup>`).join('');
+  $('#goldsets').innerHTML = m.gold_sets.map((g,i)=>`<label><input type="checkbox" value="${esc(g)}" ${i===0?'checked':''}> ${esc(g)}</label>`).join('') || '<span class="note">No gold files found. Start the UI with --gold pointing at a folder of .yaml cases.</span>';
+  $('#cfgfile').textContent = m.config_file ? `file: ${m.config_file}` : 'No config file: start the UI with --config to enable saving.';
+  $('#save').disabled = !m.config_file;
+  bulkSettings(); renderTypes(); pickCase(m.cases[0] ? m.cases[0].set+'|'+m.cases[0].id : ''); sel.value = m.cases[0] ? m.cases[0].set+'|'+m.cases[0].id : '';
+}
+
+/* ---------- rail ---------- */
+const IDS_ONLY_OFF = new Set(['HEALTH','PROVIDER','LOCATION','AGE']);
+function renderTypes(){
+  const q = ($('#tsearch').value||'').trim().toLowerCase();
+  const groups = {}; S.meta.types.forEach(t => { if (!q || (t.name+' '+t.description+' '+t.group).toLowerCase().includes(q)) (groups[t.group] ||= []).push(t); });
+  const counts = {}; (S.res?.entities||[]).forEach(e => counts[e.type]=(counts[e.type]||0)+1);
+  const total = S.meta.types.length, maskedN = S.meta.types.filter(t => S.types[t.name].action==='mask').length;
+  $('#rsum').textContent = maskedN; $('#rsum2').textContent = `of ${total} types are masked`; $('#rbar').style.width = (maskedN/total*100)+'%';
+  const allMask = maskedN===total, none = maskedN===0, ids = S.meta.types.every(t => (S.types[t.name].action==='mask') === !IDS_ONLY_OFF.has(t.name));
+  $('#pAll').setAttribute('aria-pressed', allMask); $('#pNone').setAttribute('aria-pressed', none); $('#pIds').setAttribute('aria-pressed', ids && !allMask);
+  $('#types').innerHTML = Object.entries(groups).map(([g,ts]) => {
+    const all = S.meta.types.filter(t => t.group===g), on = all.filter(t => S.types[t.name].action==='mask').length;
+    return `<div class="group"><div class="ghead"><h3>${esc(g)}</h3><span><span class="gc">${on}/${all.length}</span><input class="sw gsw" type="checkbox" data-g="${esc(g)}" ${on===all.length?'checked':''} aria-label="Mask all ${esc(g)} types"></span></div>${ts.map(t => {
+    const r = S.types[t.name], isOn = r.action==='mask', c = counts[t.name]||0, o = S.open===t.name;
+    return `<div class="trow ${isOn?'':'off'}" data-t="${t.name}">
+      <input class="sw" type="checkbox" ${isOn?'checked':''} aria-label="Mask ${esc(t.name)}">
+      <span class="nm">${esc(t.name)}<small>${esc(t.description)}</small></span><span><span class="ct ${c?'on':''}">${c||''}</span> <span class="state">${isOn?'masked':'visible'}</span></span></div>
+      ${o?`<div class="tune"><p class="how"><b>How it is found.</b> ${esc(t.approach||'')}</p><label>Minimum confidence <input type="range" min="0.3" max="0.99" step="0.01" value="${r.min_confidence??S.floor}" data-conf="${t.name}"><output>${(r.min_confidence??S.floor).toFixed(2)}</output></label>${r.min_confidence!=null?`<button class="link" data-reset="${t.name}">Use default floor</button>`:''}</div>`:''}`;
+  }).join('')}</div>`; }).join('') || '<p class="sub" style="margin:12px 18px">No type matches that search.</p>';
+  if (typeof bulkSettings==='function') bulkSettings();
+}
+$('#tsearch').addEventListener('input', () => renderTypes());
+$('#pAll').onclick = () => { Object.values(S.types).forEach(r=>r.action='mask'); renderTypes(); refresh(); };
+$('#pNone').onclick = () => { Object.values(S.types).forEach(r=>r.action='keep'); renderTypes(); refresh(); };
+$('#pIds').onclick = () => { S.meta.types.forEach(t => S.types[t.name].action = IDS_ONLY_OFF.has(t.name) ? 'keep' : 'mask'); renderTypes(); refresh(); };
+$('#types').addEventListener('click', e => {
+  const gs = e.target.closest('.gsw');
+  if (gs) { S.meta.types.filter(t => t.group===gs.dataset.g).forEach(t => S.types[t.name].action = gs.checked ? 'mask' : 'keep'); renderTypes(); refresh(); return; }
+  const row = e.target.closest('.trow'); const rs = e.target.closest('[data-reset]');
+  if (rs) { S.types[rs.dataset.reset].min_confidence = null; renderTypes(); refresh(); return; }
+  if (!row) return;
+  const t = row.dataset.t;
+  if (e.target.classList.contains('sw')) { S.types[t].action = e.target.checked ? 'mask' : 'keep'; renderTypes(); refresh(); return; }
+  S.open = S.open===t ? null : t; renderTypes();
+});
+$('#types').addEventListener('input', e => {
+  const t = e.target.dataset.conf; if (!t) return;
+  S.types[t].min_confidence = +e.target.value; e.target.nextElementSibling.textContent = (+e.target.value).toFixed(2); refresh(120);
+});
+$('#floor').addEventListener('input', e => { S.floor = +e.target.value; $('#floorv').textContent = S.floor.toFixed(2); refresh(120); });
+$('#resetTypes').onclick = () => { S.meta.types.forEach(t => S.types[t.name] = {action:t.default, min_confidence:null}); renderTypes(); refresh(); };
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', x===b));
+  ['preview','bulk','scores','allow','users','config'].forEach(t => $('#p-'+t).classList.toggle('hidden', t!==b.dataset.tab));
+  if (b.dataset.tab==='config') renderConfig();
+  if (b.dataset.tab==='bulk') bulkOpen();
+  if (b.dataset.tab==='users') loadUsers();
+});
+const gotoTab = t => document.querySelector(`nav.tabs button[data-tab=${t}]`).click();
+
+/* ---------- preview ---------- */
+function pickCase(v){
+  const c = S.meta.cases.find(c => c.set+'|'+c.id===v);
+  S.lastGoldCase = c||null; S.caseId = v;
+  S.text = c ? c.text : ($('#ta').value || 'Hi, this is Meera Nair. My Aadhaar is 4 9 5 8 double two 1 7 6 3 0 5 and you can call me on nine eight seven six five double four three two one.');
+  $('#ta').value = S.text; $('#why').textContent = c ? c.why : '';
+  S.sel = null; refresh(0);
+}
+$('#case').onchange = e => pickCase(e.target.value);
+$('#edit').onclick = () => { const on = $('#ta').classList.toggle('hidden'); $('#orig').classList.toggle('hidden', !on); $('#edit').textContent = on ? 'Edit text' : 'Show highlights'; if(!on) $('#ta').focus(); };
+$('#ta').addEventListener('input', e => { S.text = e.target.value; S.lastGoldCase = null; $('#case').value=''; $('#why').textContent=''; refresh(200); });
+
+let timer;
+function refresh(delay=0){ clearTimeout(timer); timer = setTimeout(run, delay); }
+async function run(){
+  const my = ++S.seq;
+  try {
+    const r = await api('/api/mask', {text:S.text, config:cfgPayload()});
+    if (my !== S.seq) return;
+    S.res = r; render(); renderTypes();
+  } catch(e){ toast(e.message); }
+}
+
+function missed(){
+  const g = S.lastGoldCase; if (!g || g.text!==S.text) return [];
+  const ents = S.res.entities.filter(e => e.action==='mask');
+  return g.gold.filter(x => S.types[x.type]?.action==='mask').filter(x => {
+    let cov=0; ents.forEach(e => cov += Math.max(0, Math.min(e.end,x.end)-Math.max(e.start,x.start)));
+    return cov < (x.end-x.start)*0.999;
+  });
+}
+function render(){
+  const r = S.res, t = S.text, miss = missed();
+  const evs = r.entities.map((e,i)=>({...e,i}));
+  // original with highlights (+ missed gold in alarm colour)
+  const marks = [...evs.map(e=>({s:e.start,e:e.end,k:'e',e0:e})), ...miss.map(m=>({s:m.start,e:m.end,k:'m',m}))].sort((a,b)=>a.s-b.s);
+  let o='', c=0;
+  for (const m of marks){
+    if (m.s < c) continue;
+    o += esc(t.slice(c,m.s));
+    if (m.k==='e') o += `<mark class="hit ${m.e0.action==='keep'?'keep':''} ${S.sel===m.e0.i?'on':''}" data-i="${m.e0.i}">${esc(t.slice(m.s,m.e))}</mark>`;
+    else o += `<span class="miss" title="Expected ${m.m.type}, but it would stay visible">${esc(t.slice(m.s,m.e))}</span>`;
+    c = m.e;
+  }
+  o += esc(t.slice(c)); $('#orig').innerHTML = o;
+  // stored version
+  let d='', p=0, mt=r.masked;
+  for (const e of evs){
+    d += esc(mt.slice(p,e.ms));
+    d += e.action==='mask' ? `<span class="bar ${S.sel===e.i?'on':''}" data-i="${e.i}">${esc(e.tag)}</span>` : `<span class="kept ${S.sel===e.i?'on':''}" data-i="${e.i}">${esc(mt.slice(e.ms,e.me))}</span>`;
+    p = e.me;
+  }
+  d += esc(mt.slice(p)); $('#masked').innerHTML = d;
+  const nm = evs.filter(e=>e.action==='mask').length;
+  $('#nIn').textContent = `${evs.length} detected`; $('#nOut').textContent = `${nm} masked, ${evs.length-nm} kept`;
+  $('#legend').innerHTML = `<span>masked</span><span class="k">detected, left visible</span>` + (miss.length?`<span class="l">expected but missed (${miss.length})</span>`:'');
+  const lk = Object.entries(r.leaks||{});
+  $('#leakwarn').innerHTML = lk.length ? `<div class="warn">Second-pass check found digits that still look like PII in the stored text: ${lk.map(([k,v])=>`${esc(k.toLowerCase().replace('_',' '))} (${v})`).join(', ')}. Counts only; values are never logged.</div>` : '';
+  inspect();
+}
+function inspect(){
+  const el = $('#insp'), e = S.res.entities[S.sel];
+  if (!e) { el.className='inspector empty'; el.textContent='Select a highlighted span to see why it was masked.'; return; }
+  const meta = S.meta.types.find(x=>x.name===e.type);
+  el.className='inspector';
+  el.innerHTML = `<div><dt>Type</dt><dd>${esc(e.type)}</dd></div><div><dt>Stored as</dt><dd>${e.tag?esc(e.tag):'left visible'}</dd></div>
+    <div><dt>Confidence</dt><dd>${e.score.toFixed(2)}</dd></div><div><dt>Found by</dt><dd>${esc(e.source)}${e.note?` <span style="font-weight:400;color:var(--ink-2)">(${esc(e.note)})</span>`:''}</dd></div>
+    <div class="act"><span class="note">${esc(meta.description)}.</span> <button class="link" id="flip">${e.action==='mask'?`Stop masking ${esc(e.type)}`:`Mask ${esc(e.type)}`}</button></div>`;
+  $('#flip').onclick = () => { S.types[e.type].action = e.action==='mask'?'keep':'mask'; renderTypes(); refresh(); };
+}
+function pickSpan(ev){ const x = ev.target.closest('[data-i]'); if(!x) return; S.sel = +x.dataset.i; render(); }
+['#orig','#masked'].forEach(s => $(s).addEventListener('click', pickSpan));
+['#orig','#masked'].forEach(s => { $(s).addEventListener('mouseover', ev => { const x=ev.target.closest('[data-i]'); document.querySelectorAll('.on-h').forEach(n=>n.classList.remove('on-h')); if(x) document.querySelectorAll(`[data-i="${x.dataset.i}"]`).forEach(n=>n.style.outline='2px solid var(--signal)'); });
+  $(s).addEventListener('mouseout', ev => { document.querySelectorAll('[data-i]').forEach(n=>{ if(!n.classList.contains('on')) n.style.outline=''; }); }); });
+
+/* ---------- scores ---------- */
+$('#run').onclick = async () => {
+  const gold = [...document.querySelectorAll('#goldsets input:checked')].map(x=>x.value);
+  if (!gold.length) { toast('Pick at least one gold set'); return; }
+  $('#run').disabled = true; $('#runmsg').textContent = 'Running…';
+  try {
+    const r = await api('/api/eval', {gold, config:cfgPayload()}); $('#runmsg').textContent = '';
+    const pct = x => x==null ? '–' : (x*100).toFixed(1)+'%';
+    const bad = r.case_reports.filter(c=>!c.passed || !c.perfect);
+    $('#scoreout').innerHTML = `
+      <div class="stats">
+        <div class="stat ${r.leaked_spans?'bad':''}"><b>${r.leaked_spans} / ${r.gold_pii_spans}</b><span>PII spans left visible</span></div>
+        <div class="stat"><b>${r.over_mask_spans}</b><span>over-masks</span></div>
+        <div class="stat ${r.keep_violations?'bad':''}"><b>${r.keep_violations}</b><span>must-keep terms masked</span></div>
+        <div class="stat"><b>${r.passed} / ${r.cases}</b><span>cases with no leak (${r.perfect} perfect)</span></div>
+        <div class="stat"><b>${r.latency_ms_per_case} ms</b><span>per case, ${r.peak_rss_mb} MB peak memory</span></div>
+      </div>
+      <table><thead><tr><th>Type</th><th class="num">In gold set</th><th>Recall</th><th class="num">False positives</th></tr></thead><tbody>
+      ${Object.entries(r.per_type).map(([t,d])=>`<tr><td>${t}</td><td class="num">${d.gold}</td><td><span class="meter ${d.loose_recall<1?'bad':''}"><i style="width:${(d.loose_recall||0)*100}%"></i></span>${pct(d.loose_recall)}</td><td class="num">${d.false_positives}</td></tr>`).join('')}
+      </tbody></table>
+      <h3 style="margin:18px 0 6px">${bad.length ? 'Cases to look at' : 'Every case is perfect'}</h3>
+      <div>${bad.map(c=>`<div class="fail" data-case="${esc(c.id)}"><div><b>${esc(c.id)}</b> ${(c.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+        ${[...c.leaks.map(l=>`leaked ${l.type}: <code>${esc(l.text)}</code>`), ...c.over_masks.map(l=>`over-masked ${l.type}: <code>${esc(l.text)}</code>`), ...c.keep_violations.map(l=>`masked a must-keep term: <code>${esc(l.text)}</code>`), ...c.wrong_type.map(l=>`wrong type ${l.pred} (expected ${l.gold})`), ...c.tag_issues].slice(0,4).map(x=>`<div>${x}</div>`).join('')}</div>`).join('')}</div>`;
+  } catch(e){ $('#runmsg').textContent = e.message; }
+  $('#run').disabled = false;
+};
+$('#scoreout').addEventListener('click', e => {
+  const f = e.target.closest('[data-case]'); if (!f) return;
+  const c = S.meta.cases.find(c => c.id===f.dataset.case); if (!c) return;
+  $('#case').value = c.set+'|'+c.id; pickCase(c.set+'|'+c.id); gotoTab('preview');
+});
+
+/* ---------- never mask + config ---------- */
+$('#terms').addEventListener('input', e => { S.terms = e.target.value.split('\n').map(x=>x.trim()).filter(Boolean); refresh(250); });
+$('#common').addEventListener('input', e => { S.common = e.target.value.split('\n').map(x=>x.trim()).filter(Boolean); refresh(250); });
+$('#useDefault').onchange = e => { S.useDefault = e.target.checked; refresh(); };
+function yaml(o, ind=0){
+  const pad = ' '.repeat(ind);
+  if (Array.isArray(o)) return o.length ? o.map(v => typeof v==='object' && v ? `${pad}- ${yaml(v, ind+2).trimStart()}` : `${pad}- ${JSON.stringify(v)}`).join('\n') : `${pad}[]`;
+  return Object.entries(o).map(([k,v]) => v && typeof v==='object' && !Array.isArray(v) ? (Object.keys(v).length ? `${pad}${k}:\n${yaml(v,ind+2)}` : `${pad}${k}: {}`) :
+    Array.isArray(v) ? (v.length ? `${pad}${k}:\n${yaml(v,ind+2)}` : `${pad}${k}: []`) : `${pad}${k}: ${typeof v==='string' && /[:#\[\]{}]|^\s|\s$/.test(v) ? JSON.stringify(v) : v}`).join('\n');
+}
+function renderConfig(){ $('#cfgtxt').textContent = yaml(fullConfig()); }
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#cfgtxt').textContent); toast('Copied'); } catch { toast('Select the text and copy it manually'); } };
+$('#dl').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([$('#cfgtxt').textContent],{type:'text/yaml'})); a.download=`${S.client||'client'}.yaml`; a.click(); };
+$('#save').onclick = async () => { try { const r = await api('/api/config', {config:fullConfig()}, 'PUT'); toast('Saved to '+r.saved); } catch(e){ toast(e.message); } };
+
+$('#floorv').textContent = '';
+boot().then(()=>{ $('#floorv').textContent = S.floor.toFixed(2); });
+</script>
+</body>
+</html>

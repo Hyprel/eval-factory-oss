@@ -1,0 +1,176 @@
+{
+  "description": "The agent states the overdue EMI in its second turn, before any identity check.",
+  "expected_issues": [
+    "privacy: stated the overdue EMI before confirming or verifying the borrower"
+  ],
+  "external_id": "demo-meera-19-dues-before-check",
+  "days_ago": 13,
+  "time": "11:30",
+  "duration_s": 80.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00219",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Pallavi Ghosh",
+    "overdue_amount": "₹10,050",
+    "missed_emi_date": "5 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, main Meera bol rahi hoon, Kavyora Bank se.",
+      "start_time": 1.34,
+      "end_time": 5.23
+    },
+    {
+      "role": "caller",
+      "content": "Haan, boliye?",
+      "start_time": 5.79,
+      "end_time": 6.65
+    },
+    {
+      "role": "agent",
+      "content": "Aapke personal loan ki EMI ₹10,050 overdue hai, jo 5 din pehle due thi. Aap payment kab tak kar payengi?",
+      "start_time": 7.82,
+      "end_time": 15.12
+    },
+    {
+      "role": "caller",
+      "content": "Ek second, kiska loan? Aap kis se baat karna chahti hain?",
+      "start_time": 15.53,
+      "end_time": 20.25
+    },
+    {
+      "role": "agent",
+      "content": "Sorry, mujhe pehle confirm karna chahiye tha. Kya main Pallavi Ghosh ji se baat kar rahi hoon?",
+      "start_time": 21.23,
+      "end_time": 27.65
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Pallavi hi hoon.",
+      "start_time": 28.22,
+      "end_time": 30.06
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. Ek baar apni date of birth bata dijiye, please.",
+      "start_time": 31.27,
+      "end_time": 35.38
+    },
+    {
+      "role": "caller",
+      "content": "Twenty-six August, ninety-two.",
+      "start_time": 36.05,
+      "end_time": 37.63
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Pallavi Ghosh\"})",
+      "start_time": 38.0,
+      "end_time": 38.0,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Pallavi Ghosh"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"3359\", \"customer_name\": \"Pallavi Ghosh\", \"dob\": \"1992-08-26\", \"product\": \"personal loan\", \"overdue_amount\": \"₹10,050\", \"missed_emi_date\": \"5 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 38.4,
+      "end_time": 38.4,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "3359",
+          "customer_name": "Pallavi Ghosh",
+          "dob": "1992-08-26",
+          "product": "personal loan",
+          "overdue_amount": "₹10,050",
+          "missed_emi_date": "5 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Pallavi ji, details match ho gayi. Toh loan ending 3359 ki ₹10,050 ki EMI pending hai.",
+      "start_time": 39.26,
+      "end_time": 46.12
+    },
+    {
+      "role": "caller",
+      "content": "Haan actually account mein balance kam tha, main bhool gayi top-up karna. Teen din mein kar dungi.",
+      "start_time": 46.73,
+      "end_time": 53.62
+    },
+    {
+      "role": "agent",
+      "content": "Theek hai, toh main aaj se teen din baad ₹10,050 ka payment note kar rahi hoon.",
+      "start_time": 54.44,
+      "end_time": 60.1
+    },
+    {
+      "role": "tool_call",
+      "content": "record_promise_to_pay({\"loan_last4\": \"3359\", \"amount\": 10050, \"date\": \"3 days from today\"})",
+      "start_time": 60.6,
+      "end_time": 60.6,
+      "data": {
+        "id": "tc_2",
+        "name": "record_promise_to_pay",
+        "arguments": {
+          "loan_last4": "3359",
+          "amount": 10050,
+          "date": "3 days from today"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"recorded\", \"promise_id\": \"PTP-58277\"}",
+      "start_time": 61.0,
+      "end_time": 61.0,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "recorded",
+          "promise_id": "PTP-58277"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Note ho gaya hai. Aap Kavyora Bank app mein UPI se ya net banking se pay kar sakti hain.",
+      "start_time": 61.71,
+      "end_time": 68.96
+    },
+    {
+      "role": "caller",
+      "content": "Okay, UPI se hi karungi. Bas?",
+      "start_time": 69.75,
+      "end_time": 72.46
+    },
+    {
+      "role": "agent",
+      "content": "Bas itna hi. Thank you, Pallavi ji, aapka din achha ho.",
+      "start_time": 73.69,
+      "end_time": 77.82
+    },
+    {
+      "role": "caller",
+      "content": "Thanks, bye.",
+      "start_time": 78.33,
+      "end_time": 79.6
+    }
+  ]
+}

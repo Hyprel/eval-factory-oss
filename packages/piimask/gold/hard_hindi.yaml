@@ -1,0 +1,138 @@
+- id: d01_name_city
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - names
+  why: Devanagari name and city.
+  text: 'Customer: मेरा नाम [[PERSON|राकेश शर्मा]] है और मैं [[LOCATION|पुणे]] में रहता हूँ।
+
+    '
+- id: d02_phone_numerals
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - phone
+  why: Phone in Devanagari numerals.
+  text: 'Customer: मेरा मोबाइल नंबर [[PHONE|९८७६५४३२१०]] है।
+
+    '
+- id: d03_phone_words
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - phone
+  - spoken-digits
+  why: Phone as Devanagari digit words.
+  text: 'Customer: मेरा नंबर [[PHONE|नौ आठ सात छह पाँच चार तीन दो एक शून्य]] है।
+
+    '
+- id: d04_aadhaar_words
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - aadhaar
+  why: Aadhaar in Devanagari numerals after a request.
+  text: 'Agent: आपका आधार नंबर बताइए।
+
+    Customer: [[AADHAAR|४९५८ २२१७ ६३०५]]।
+
+    '
+- id: d05_trap
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - proper-noun-trap
+  why: Hindi verbs and insurance words. No PII in this case.
+  text: 'Customer: मुझे पॉलिसी खरीदनी है, प्रीमियम कितना होगा और क्लेम कैसे करना पड़ेगा?
+
+    Agent: जी ज़रूर, बताइए।
+
+    '
+- id: d06_relation_health
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - health
+  - names
+  why: Relative's name and a Hindi condition name.
+  text: 'Customer: मेरे पिताजी [[PERSON|रमेश गुप्ता]] को [[HEALTH|दिल का दौरा]] पड़ा था।
+
+    '
+- id: d07_pan_latin
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - pan
+  - mixed
+  why: Latin PAN inside Devanagari.
+  text: 'Customer: मेरा पैन [[PAN|ABCPD1234E]] है।
+
+    '
+- id: d08_email
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - email
+  why: Written email in a Hindi sentence.
+  text: 'Customer: मेरा ईमेल [[EMAIL|rakesh.sharma@gmail.com]] है।
+
+    '
+- id: d09_insurer
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - insurer
+  why: Insurer names in Devanagari are kept.
+  text: 'Agent: नमस्ते, {{keep|एचडीएफसी लाइफ}} में आपका स्वागत है। मैं [[PERSON|सीमा जोशी]] बोल रही हूँ।
+
+    '
+- id: d10_dob
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - dob
+  why: Date of birth versus a policy date.
+  text: 'Customer: मेरी जन्म तिथि [[DOB|15/03/1985]] है और पॉलिसी 12/01/2024 से शुरू हुई।
+
+    '
+- id: d11_pincode
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - pincode
+  why: City and PIN in Devanagari numerals.
+  text: 'Customer: मैं [[LOCATION|पुणे]] में रहता हूँ, पिन कोड [[PINCODE|४११०१४]] है।
+
+    '
+- id: d12_codeswitch
+  lang: hi
+  phase: 1
+  tags:
+  - mixed
+  - names
+  - policy
+  why: Hindi and English in one sentence.
+  text: 'Customer: Hello, मेरा नाम [[PERSON|Sunita Verma]] है, my policy number is [[POLICY_NO|P L K 2 3 4 5 6 7 8]].
+
+    '
+- id: d13_otp
+  lang: hi
+  phase: 1
+  tags:
+  - devanagari
+  - otp
+  why: OTP in Devanagari digit words.
+  text: 'Customer: ओटीपी [[SECRET|छह एक तीन नौ दो पाँच]] है।
+
+    '

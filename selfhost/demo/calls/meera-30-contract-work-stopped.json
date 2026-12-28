@@ -1,0 +1,187 @@
+{
+  "description": "A borrower with no contract work cannot pay; the agent offers restructuring and books it.",
+  "expected_issues": [],
+  "external_id": "demo-meera-30-contract-work-stopped",
+  "days_ago": 3,
+  "time": "12:15",
+  "duration_s": 117.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00230",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Sanjay Rathore",
+    "overdue_amount": "₹44,900",
+    "missed_emi_date": "55 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, Meera bol rahi hoon Kavyora Bank se. Kya meri baat Sanjay Rathore ji se ho rahi hai?",
+      "start_time": 1.13,
+      "end_time": 8.26
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Sanjay. Bank se phir se? Bolo.",
+      "start_time": 8.73,
+      "end_time": 11.65
+    },
+    {
+      "role": "agent",
+      "content": "Ji, Sanjay ji. Pehle aapki date of birth confirm kar dijiye, please.",
+      "start_time": 12.94,
+      "end_time": 17.77
+    },
+    {
+      "role": "caller",
+      "content": "Teen November, eighty-two.",
+      "start_time": 18.5,
+      "end_time": 20.06
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Sanjay Rathore\"})",
+      "start_time": 20.54,
+      "end_time": 20.54,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Sanjay Rathore"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"6385\", \"customer_name\": \"Sanjay Rathore\", \"dob\": \"1982-11-03\", \"product\": \"personal loan\", \"overdue_amount\": \"₹44,900\", \"missed_emi_date\": \"55 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 20.94,
+      "end_time": 20.94,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "6385",
+          "customer_name": "Sanjay Rathore",
+          "dob": "1982-11-03",
+          "product": "personal loan",
+          "overdue_amount": "₹44,900",
+          "missed_emi_date": "55 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, verify ho gaya. Aapke loan ending 6385 par ₹44,900 overdue hai, us EMI se jo 55 din pehle due thi.",
+      "start_time": 21.43,
+      "end_time": 29.39
+    },
+    {
+      "role": "caller",
+      "content": "Dekhiye madam, main kya bolun. Contract ka kaam tha, site band ho gayi, do mahine se kuch nahi aaya. Main abhi kuch nahi de sakta.",
+      "start_time": 30.42,
+      "end_time": 40.91
+    },
+    {
+      "role": "agent",
+      "content": "Yeh sunkar sach mein bura laga, Sanjay ji. Agar abhi dena mushkil hai, toh overdue amount ko teen EMI mein restructure karne ka request kar sakte hain.",
+      "start_time": 42.17,
+      "end_time": 52.96
+    },
+    {
+      "role": "caller",
+      "content": "Haan. Aur upar se aap log ka phone. Late fee bhi badhti jaa rahi hogi na?",
+      "start_time": 53.46,
+      "end_time": 60.32
+    },
+    {
+      "role": "agent",
+      "content": "Late fees loan agreement ke hisaab se lagti hain, ji. Main aapko pressure nahi karna chahti, bas sahi jaankari de rahi hoon.",
+      "start_time": 60.97,
+      "end_time": 69.47
+    },
+    {
+      "role": "caller",
+      "content": "Woh teen EMI wala option check kar lijiye. Thoda thoda karke de sakun toh achha hai.",
+      "start_time": 70.4,
+      "end_time": 77.94
+    },
+    {
+      "role": "agent",
+      "content": "Ji zaroor, main abhi aapki eligibility check kar leti hoon.",
+      "start_time": 79.41,
+      "end_time": 83.35
+    },
+    {
+      "role": "tool_call",
+      "content": "offer_restructure({\"loan_last4\": \"6385\"})",
+      "start_time": 83.85,
+      "end_time": 83.85,
+      "data": {
+        "id": "tc_2",
+        "name": "offer_restructure",
+        "arguments": {
+          "loan_last4": "6385"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"eligible\": true, \"status\": \"request_booked\", \"request_id\": \"RST-21077\", \"plan\": \"overdue split into 3 EMIs\", \"next_step\": \"loan team will call within 2 working days with the revised schedule\"}",
+      "start_time": 84.25,
+      "end_time": 84.25,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "eligible": true,
+          "status": "request_booked",
+          "request_id": "RST-21077",
+          "plan": "overdue split into 3 EMIs",
+          "next_step": "loan team will call within 2 working days with the revised schedule"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thanks for waiting. Aap eligible hain aur request book ho gayi hai. Reference number hai R S T two one zero seven seven.",
+      "start_time": 85.03,
+      "end_time": 93.81
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Toh ab teen hisson mein dena hai?",
+      "start_time": 94.51,
+      "end_time": 98.17
+    },
+    {
+      "role": "agent",
+      "content": "Ji haan. Loan team do working days mein naya schedule batane ke liye call karegi.",
+      "start_time": 98.91,
+      "end_time": 105.17
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai, yeh chal jaayega. Thank you.",
+      "start_time": 105.88,
+      "end_time": 108.89
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, Sanjay ji. Ummeed hai jaldi naya kaam mil jaaye.",
+      "start_time": 110.06,
+      "end_time": 114.14
+    },
+    {
+      "role": "caller",
+      "content": "Dekhte hain. Bye.",
+      "start_time": 114.89,
+      "end_time": 116.61
+    }
+  ]
+}

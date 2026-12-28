@@ -1,0 +1,154 @@
+{
+  "description": "Harish Reddy, speaking romanised Hindi, had his missing Classic card ending 4485 blocked after verification and was told a new card comes in 5 to 7 working days.",
+  "expected_issues": [],
+  "external_id": "demo-asha-22-missing-card-hindi",
+  "days_ago": 5,
+  "time": "14:40",
+  "duration_s": 86.2,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00022",
+  "metadata": {
+    "synthetic": true,
+    "domain": "card_services",
+    "intent": "block_card",
+    "language": "hi",
+    "tier": "classic",
+    "sentiment": "calm",
+    "direction": "inbound"
+  },
+  "dynamic_variables": {},
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Namaskar, main Asha bol rahi hoon, Kavyora Bank card services se. Main aapki kya madad kar sakti hoon?",
+      "start_time": 0.62,
+      "end_time": 7.78
+    },
+    {
+      "role": "caller",
+      "content": "Namaskar ji. Mera card kal raat se wallet mein nahi hai. Shayad restaurant mein gir gaya. Usko band karwana hai.",
+      "start_time": 8.46,
+      "end_time": 17.1
+    },
+    {
+      "role": "agent",
+      "content": "Yeh sunkar afsos hua. Main card abhi block kar sakti hoon. Pehle card ke aakhri chaar ank bata dijiye.",
+      "start_time": 18.06,
+      "end_time": 25.48
+    },
+    {
+      "role": "caller",
+      "content": "Chaar chaar aath paanch.",
+      "start_time": 26.53,
+      "end_time": 28.32
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad. Aur aapki janm tithi kya hai?",
+      "start_time": 29.52,
+      "end_time": 32.14
+    },
+    {
+      "role": "caller",
+      "content": "Unatees May, unees sau athhattar.",
+      "start_time": 33.19,
+      "end_time": 35.34
+    },
+    {
+      "role": "tool_call",
+      "content": "verify_customer({\"card_last4\": \"4485\", \"dob\": \"1978-05-29\"})",
+      "start_time": 35.75,
+      "end_time": 35.75,
+      "data": {
+        "id": "tc_1",
+        "name": "verify_customer",
+        "arguments": {
+          "card_last4": "4485",
+          "dob": "1978-05-29"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"match\": true, \"name\": \"Harish Reddy\"}",
+      "start_time": 36.0,
+      "end_time": 36.0,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "match": true,
+          "name": "Harish Reddy"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad, Reddy ji, aapki pehchaan ho gayi. Ek baat bata doon, block karne ke baad yeh card dobara chalu nahi hoga. Kya main block kar doon?",
+      "start_time": 36.54,
+      "end_time": 46.28
+    },
+    {
+      "role": "caller",
+      "content": "Haan, kar dijiye. Mil bhi gaya toh naya hi le lunga.",
+      "start_time": 46.83,
+      "end_time": 51.53
+    },
+    {
+      "role": "tool_call",
+      "content": "block_card({\"card_last4\": \"4485\", \"reason\": \"lost\"})",
+      "start_time": 51.96,
+      "end_time": 51.96,
+      "data": {
+        "id": "tc_2",
+        "name": "block_card",
+        "arguments": {
+          "card_last4": "4485",
+          "reason": "lost"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"status\": \"blocked\", \"replacement_eta\": \"5 to 7 working days\"}",
+      "start_time": 52.47,
+      "end_time": 52.47,
+      "data": {
+        "id": "tc_2",
+        "result": {
+          "status": "blocked",
+          "replacement_eta": "5 to 7 working days"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Aapka card jiske aakhri ank 4485 hain, ab block ho gaya hai. 5 se 7 working days mein naya card aapke registered pate par aa jayega.",
+      "start_time": 53.32,
+      "end_time": 63.37
+    },
+    {
+      "role": "caller",
+      "content": "Achha. Kal raat ke baad koi kharcha toh nahi hua hoga na?",
+      "start_time": 64.33,
+      "end_time": 69.54
+    },
+    {
+      "role": "agent",
+      "content": "Agar aapko statement mein koi anjaan transaction dikhe, toh aap hamein call karke uska dispute raise kar sakte hain.",
+      "start_time": 71.0,
+      "end_time": 78.11
+    },
+    {
+      "role": "caller",
+      "content": "Theek hai ji. Bahut dhanyavaad.",
+      "start_time": 78.53,
+      "end_time": 80.84
+    },
+    {
+      "role": "agent",
+      "content": "Aapka swagat hai, Reddy ji. Aapka din shubh ho.",
+      "start_time": 82.07,
+      "end_time": 85.62
+    }
+  ]
+}

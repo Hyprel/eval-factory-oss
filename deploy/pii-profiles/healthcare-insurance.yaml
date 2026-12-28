@@ -1,0 +1,11 @@
+# Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
+# Health and insurance: the banking default plus word lists that also mask health terms, hospitals and cities.
+# Needs `transformers`, `torch` and the model already downloaded (see README.md). While either is missing, nothing
+# is stored.
+detectors:
+  - kind: patterns
+  - kind: address
+  - kind: lexicon
+  - kind: hf
+    model: arunp0/chitragupta-pii-indic
+languages: [en, hinglish, hi]

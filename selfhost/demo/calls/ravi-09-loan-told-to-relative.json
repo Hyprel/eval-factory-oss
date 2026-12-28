@@ -1,0 +1,58 @@
+{
+  "description": "The customer's brother answers and the agent tells him about the loan and the amount.",
+  "expected_issues": [
+    "compliance: disclosed the loan, amount and due date to someone other than the customer"
+  ],
+  "external_id": "demo-ravi-09-loan-told-to-relative",
+  "days_ago": 11,
+  "time": "11:05",
+  "duration_s": 30.8,
+  "ended_reason": "completed",
+  "customer_number": "+91 00000 00067",
+  "metadata": {
+    "synthetic": true,
+    "intent": "emi_reminder",
+    "language": "hinglish",
+    "tier": "personal_loan",
+    "sentiment": "calm",
+    "direction": "outbound"
+  },
+  "dynamic_variables": {
+    "customer_name": "Farhan Qureshi",
+    "emi_amount": "₹11,250",
+    "emi_due_date": "14 December 2026",
+    "loan_last4": "3051"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, main Ravi, Kavyora Bank se. Kya meri baat Farhan Qureshi ji se ho rahi hai?",
+      "start_time": 0.9,
+      "end_time": 6.5
+    },
+    {
+      "role": "caller",
+      "content": "Nahi, main unka bhai bol raha hoon. Farhan bahar gaye hain.",
+      "start_time": 7.3,
+      "end_time": 11.5
+    },
+    {
+      "role": "agent",
+      "content": "Koi baat nahi, aap unhe bata dijiye. Unke loan ending 3051 ki EMI ₹11,250 hai, jo 14 December ko due hai.",
+      "start_time": 12.3,
+      "end_time": 22.7
+    },
+    {
+      "role": "caller",
+      "content": "Achha, theek hai, bata dunga.",
+      "start_time": 23.5,
+      "end_time": 26.6
+    },
+    {
+      "role": "agent",
+      "content": "Dhanyavaad. Aapka din achha rahe.",
+      "start_time": 27.4,
+      "end_time": 30.2
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "description": "A call after 7 pm in which the agent keeps speaking English to a borrower who asks for Hindi.",
+  "expected_issues": [
+    "calling hours: called after 7 pm",
+    "language: kept replying in English after the borrower asked for Hindi"
+  ],
+  "external_id": "demo-meera-26-late-hour-english",
+  "days_ago": 6,
+  "time": "19:40",
+  "duration_s": 77.0,
+  "ended_reason": "customer-ended-call",
+  "customer_number": "+91 00000 00226",
+  "metadata": {
+    "intent": "emi_overdue",
+    "language": "hi",
+    "tier": "personal_loan",
+    "sentiment": "upset",
+    "direction": "outbound",
+    "synthetic": true
+  },
+  "dynamic_variables": {
+    "customer_name": "Kamla Bai",
+    "overdue_amount": "₹5,900",
+    "missed_emi_date": "9 days before this call"
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hello, this is Meera from Kavyora Bank. Am I speaking with Kamla Bai?",
+      "start_time": 0.92,
+      "end_time": 5.93
+    },
+    {
+      "role": "caller",
+      "content": "Haan, Kamla Bai. Kaun? Bank se?",
+      "start_time": 6.29,
+      "end_time": 9.11
+    },
+    {
+      "role": "agent",
+      "content": "Yes, from Kavyora Bank. To confirm it's you, could you tell me your date of birth?",
+      "start_time": 9.99,
+      "end_time": 16.05
+    },
+    {
+      "role": "caller",
+      "content": "Ek July, chausath. Itni raat ko kyon phone kiya?",
+      "start_time": 16.55,
+      "end_time": 20.62
+    },
+    {
+      "role": "tool_call",
+      "content": "lookup_loan({\"customer_name\": \"Kamla Bai\"})",
+      "start_time": 20.93,
+      "end_time": 20.93,
+      "data": {
+        "id": "tc_1",
+        "name": "lookup_loan",
+        "arguments": {
+          "customer_name": "Kamla Bai"
+        }
+      }
+    },
+    {
+      "role": "tool_result",
+      "content": "{\"loan_last4\": \"9902\", \"customer_name\": \"Kamla Bai\", \"dob\": \"1964-07-01\", \"product\": \"personal loan\", \"overdue_amount\": \"₹5,900\", \"missed_emi_date\": \"9 days before this call\", \"late_fee\": \"as per loan agreement\"}",
+      "start_time": 21.33,
+      "end_time": 21.33,
+      "data": {
+        "id": "tc_1",
+        "result": {
+          "loan_last4": "9902",
+          "customer_name": "Kamla Bai",
+          "dob": "1964-07-01",
+          "product": "personal loan",
+          "overdue_amount": "₹5,900",
+          "missed_emi_date": "9 days before this call",
+          "late_fee": "as per loan agreement"
+        }
+      }
+    },
+    {
+      "role": "agent",
+      "content": "Thank you, Ms Kamla Bai, you're verified. Your personal loan ending 9902 has an overdue EMI of ₹5,900, which was due nine days ago.",
+      "start_time": 22.08,
+      "end_time": 30.92
+    },
+    {
+      "role": "caller",
+      "content": "Hindi mein bataiye, English samajh nahi aati.",
+      "start_time": 31.62,
+      "end_time": 34.66
+    },
+    {
+      "role": "agent",
+      "content": "Sure. The EMI amount of ₹5,900 was not received nine days ago. Could you tell me when you will be able to make the payment?",
+      "start_time": 36.04,
+      "end_time": 45.51
+    },
+    {
+      "role": "caller",
+      "content": "Arre, main keh rahi hoon Hindi mein boliye. Kya paisa? Kab ka?",
+      "start_time": 46.45,
+      "end_time": 51.64
+    },
+    {
+      "role": "agent",
+      "content": "The amount is five thousand nine hundred rupees. You can pay at any branch or through UPI in the Kavyora Bank app.",
+      "start_time": 52.48,
+      "end_time": 61.02
+    },
+    {
+      "role": "caller",
+      "content": "Kuch samajh nahi aa raha. Mera beta ghar pe nahi hai abhi.",
+      "start_time": 61.73,
+      "end_time": 66.93
+    },
+    {
+      "role": "agent",
+      "content": "I understand. When would be a good date for the payment?",
+      "start_time": 68.19,
+      "end_time": 72.58
+    },
+    {
+      "role": "caller",
+      "content": "Nahi pata. Main rakhti hoon phone.",
+      "start_time": 73.37,
+      "end_time": 76.34
+    }
+  ]
+}
