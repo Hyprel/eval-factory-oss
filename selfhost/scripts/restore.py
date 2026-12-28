@@ -460,7 +460,7 @@ class Restore:
         if found := sorted({*others, *(named & listed - ours)} | {v["name"] for v in install.config["volumes"].values() if v.get("external")}):
             raise Stop(f"{', '.join(found)} {'is' if len(found) == 1 else 'are'} on this machine already, or not a part of the project {install.project}, and a restore only fills a new install. "
                        "To put the backup beside another install, unpack or clone Eval Factory into a new folder, without its .env and compose.override.yaml, and run this there with --as NAME --port PORT "
-                       f"(README.md, Back up and restore). {UNCHANGED}")
+                       f"(docs/self-hosting/backup.md). {UNCHANGED}")
         if ours:
             raise Stop(f"{install.project} is from a restore in this folder that did not finish. Remove it, and run this again:\n  {removal(install)}")
 
@@ -531,7 +531,7 @@ class Restore:
             try:
                 install.compose("--profile", "*", "pull", "--quiet", what="fetching the images")
             except Stop as exc:
-                raise Stop(f"{exc}\nLoad or build the images first (README.md, Install). {UNCHANGED}") from None
+                raise Stop(f"{exc}\nLoad or build the images first (docs/self-hosting/install.md). {UNCHANGED}") from None
 
     def must_be_empty(self, database: Database) -> None:
         """The client's own Postgres."""
@@ -543,7 +543,7 @@ class Restore:
                        f"they must have the same name. {UNCHANGED}")
         if database.sql(TOO_STRONG) != "f":
             raise Stop("the user in VOICE_BENCH_DATABASE_URL is a superuser of your Postgres, or may make roles or read and write the server's files, and SQL from a backup file must not run as one. Use a user that owns only this "
-                       f"database (README.md, Your own Postgres). {UNCHANGED}")
+                       f"database (docs/self-hosting/configuration.md, Your own Postgres). {UNCHANGED}")
 
     def wrong_keys(self, install: Install) -> list[str]:
         """The keys that are not the backup's. With another one, what it says in KEYS is lost."""

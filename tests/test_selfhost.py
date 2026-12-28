@@ -101,6 +101,7 @@ def bundle_file(name: str) -> str:
 
 def test_a_second_install_and_the_setup_code_are_wired_and_explained():
     compose, example, readme = bundle_file("compose.yaml"), bundle_file(".env.example"), bundle_file("README.md")
+    readme += "".join(p.read_text() for p in sorted((ROOT / "docs" / "self-hosting").glob("*.md")))
     auth = compose[compose.index("\n  auth:\n"):compose.index("\n  sandbox-token:\n")]
     backend = compose[compose.index("\n  backend:\n"):compose.index("\n  web:\n")]
     assert "SETUP_CODE: ${SETUP_CODE:-}" in auth and "SETUP_CODE" not in backend

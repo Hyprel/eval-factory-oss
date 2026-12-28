@@ -69,6 +69,7 @@ def test_an_older_install_keeps_its_data():
 
 def test_the_image_and_proxy_settings_are_passed_on_and_explained():
     example, readme = (first(f"selfhost/{n}", n).read_text() for n in (".env.example", "README.md"))
+    readme += "".join(p.read_text() for p in sorted((ROOT / "docs" / "self-hosting").glob("*.md")))
     assert services(COMPOSE)["web"]["environment"]["TRUSTED_PROXIES"] == "${TRUSTED_PROXIES:-}"
     for name in ("TRUSTED_PROXIES", "VOICE_BENCH_IMAGE_REPO", "VOICE_BENCH_VERSION", "VOICE_BENCH_POSTGRES_IMAGE"):
         assert f"\n{name}=\n" in example and name in readme, name
@@ -265,7 +266,7 @@ def test_what_is_packed_can_be_loaded(tmp_path, docker):
     assert sorted(p.name for p in out.iterdir()) == [f"{name}.tar", f"{name}.tar.sha256"]
     subprocess.run(["tar", "xf", str(out / f"{name}.tar"), "-C", str(tmp_path)], check=True)
     folder = tmp_path / name
-    for file in ("compose.yaml", ".env.example", "README.md", "LICENSE", "selfhost/compose.external-db.yaml", "selfhost/load_examples.py", "selfhost/clickhouse/config.xml", "selfhost/clickhouse/users.xml", "selfhost/connectors/turn_pairs.py", "selfhost/scripts/backup.py", "selfhost/scripts/restore.py", "docs/network.md", "images/images.tar.gz"):
+    for file in ("compose.yaml", ".env.example", "README.md", "LICENSE", "selfhost/compose.external-db.yaml", "selfhost/load_examples.py", "selfhost/clickhouse/config.xml", "selfhost/clickhouse/users.xml", "selfhost/connectors/turn_pairs.py", "selfhost/scripts/backup.py", "selfhost/scripts/restore.py", "docs/network.md", "docs/self-hosting/install.md", "images/images.tar.gz"):
         assert (folder / file).is_file(), file
 
     load = folder / "selfhost" / "scripts" / "load-images.sh"

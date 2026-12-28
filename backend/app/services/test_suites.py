@@ -68,7 +68,7 @@ def save(db: Session, row: _Row, what: str, before_commit: Callable[[], None] | 
 
 
 def personas(db: Session, p: Principal) -> Sequence[SuitePersona]:
-    if p.role != Role.VIEWER:  # a viewer's GET writes nothing
+    if p.role != Role.VIEWER:  # a viewer's GET writes nothing (docs/backend/app/permissions.md)
         _seed_personas(db, p.project_id)
     return db.scalars(select(SuitePersona).where(SuitePersona.project_id == p.project_id).order_by(SuitePersona.id)).all()
 

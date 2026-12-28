@@ -1,7 +1,7 @@
 # Writing a pull connector (`backend/hyprel_ingest/`)
 
 A connector is one Python file that reads your database or warehouse and yields conversations. Eval Factory does the rest:
-the window, validation, PII masking, dedupe, scoring and the run history.
+the window, validation, PII masking, dedupe, scoring and the run history (docs/backend/app/pull.md).
 
 Sources are set up under Settings → Ingestion (feature `sources`). The `hyprel-connector` launcher is not in this build yet.
 
@@ -15,7 +15,7 @@ On a self-hosted install that folder is `selfhost/connectors/` (or `CONNECTORS_D
 mounts read-only in `backend`, `worker-slow` and `worker-long`. Files are read when those start: after adding or changing
 one, run `docker compose restart backend worker-slow worker-long`.
 The `sources` feature is on by default on a self-hosted install. A `.env` that names its own `FEATURES` list adds `sources` to it
-(selfhost/README.md, "Your own connectors").
+(docs/self-hosting/configuration.md, "Your own connectors").
 
 | Part | Rule |
 | --- | --- |

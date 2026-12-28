@@ -580,7 +580,7 @@ def test_the_offline_bundle_carries_the_connectors_folder():
     assert "selfhost/connectors" in script, "expected save-images.sh to copy selfhost/connectors into the bundle, got no mention of it"
 
 
-@pytest.mark.parametrize("doc", ["selfhost/README.md"])
+@pytest.mark.parametrize("doc", ["docs/self-hosting/configuration.md"])
 def test_the_docs_say_where_to_put_a_file_and_what_to_restart(doc):
     """Text presence only: the folder variable, and the three services within reach of the word restart."""
     text = (ROOT / doc).read_text(encoding="utf-8")

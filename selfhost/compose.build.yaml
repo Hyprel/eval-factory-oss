@@ -3,7 +3,7 @@
 #
 #   COMPOSE_FILE=compose.yaml:selfhost/compose.build.yaml
 #
-# then `docker compose build backend auth web sandbox` and `docker compose up -d` (README.md, "Build from source"). The images get names of their own,
+# then `docker compose build backend auth web sandbox` and `docker compose up -d` (docs/self-hosting/install.md, "Build from source"). The images get names of their own,
 # voice-bench/<name>:local, so they never pass for the published ones.
 #
 # It is also the one definition the published images are built from, as a bake file: .github/workflows/release.yml runs
@@ -32,7 +32,7 @@ services:
       dockerfile: Dockerfile
       args:
         # The intent harvester is not part of this repository, and Insights is not in the default FEATURES: build
-        # without both. INCLUDE_INSIGHTS_MODEL=true bakes Insights' embedding model in (README.md, "Features").
+        # without both. INCLUDE_INSIGHTS_MODEL=true bakes Insights' embedding model in (docs/self-hosting/configuration.md, "Features").
         INCLUDE_HARVESTER: "false"
         INCLUDE_INSIGHTS_MODEL: ${INCLUDE_INSIGHTS_MODEL:-false}
       labels:

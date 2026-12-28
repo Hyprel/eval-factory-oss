@@ -2,7 +2,7 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
 # On a machine without internet: check the images that save-images.sh packed and load them into Docker.
 #
-#   (first make sure who made the archive: README.md, "Install without internet")
+#   (first make sure who made the archive: docs/self-hosting/install.md, "Install without internet")
 #   tar xf voice-bench-<version>-linux-<arch>.tar && cd voice-bench-<version>-linux-<arch>
 #   selfhost/scripts/load-images.sh
 #

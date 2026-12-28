@@ -134,7 +134,7 @@ def test_a_trace_shared_with_another_conversation_stays_open_for_that_one(shop):
 
 
 def test_an_original_that_holds_several_conversations_goes_for_all_and_they_stay(shop):  # noqa: F811
-    """Accepted: the others can no longer be read again from it."""
+    """Accepted (docs/backend/app/deletion.md): the others can no longer be read again from it."""
     (a, b), (one_, two) = (f"a-{secrets.token_hex(4)}", f"b-{secrets.token_hex(4)}"), (secrets.token_hex(16), secrets.token_hex(16))
     first, second = json.loads(otlp_json(a, one_)), json.loads(otlp_json(b, two))
     body = json.dumps({"resourceSpans": first["resourceSpans"] + second["resourceSpans"]})

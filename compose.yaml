@@ -5,7 +5,7 @@
 #   docker compose up -d
 #   open http://localhost:8080    # the first account to sign up is the admin
 #
-# To build the images from this repository instead, add selfhost/compose.build.yaml (README.md, "Build from source").
+# To build the images from this repository instead, add selfhost/compose.build.yaml (docs/self-hosting/install.md, "Build from source").
 #
 # Every path below is relative to the repository root, where this file is meant to sit. When it is kept under
 # selfhost/ instead (the source repository), run it from the root with:
@@ -13,9 +13,9 @@
 #
 # Services: postgres (database), clickhouse (conversations and results), auth (sign-in), sandbox (runs user-written metric code, no network),
 # backend (the API), worker-fast, worker-slow and worker-long (scoring and other background work), web (nginx: the app and the API on one port). Only `web` is published on the host.
-# State lives in named volumes (see README.md, "Where data lives"); `docker compose down` keeps them,
+# State lives in named volumes (see docs/self-hosting/backup.md, "Where data lives"); `docker compose down` keeps them,
 # `docker compose down -v` deletes them.
-# COMPOSE_PROJECT_NAME in .env wins over this name: a second install on this machine needs its own (README.md), or it
+# COMPOSE_PROJECT_NAME in .env wins over this name: a second install on this machine needs its own (docs/self-hosting/install.md), or it
 # takes over the containers and data of the first.
 name: voice-bench
 
@@ -32,16 +32,16 @@ x-common-env: &common-env
   # The address people open in the browser. Sign-in only works from this origin.
   APP_URL: ${APP_URL:-http://localhost:${VOICE_BENCH_PORT:-8080}}
   CORS_ORIGINS: ${APP_URL:-http://localhost:${VOICE_BENCH_PORT:-8080}}
-  # true: APP_URL may be plain http on any address, for a private network without TLS (see README.md).
+  # true: APP_URL may be plain http on any address, for a private network without TLS (see docs/self-hosting/install.md).
   ALLOW_INSECURE_HTTP: ${ALLOW_INSECURE_HTTP:-false}
-  # Your own Postgres, as a URL or a file that holds the URL (README.md, "Your own Postgres"). Neither: the bundled one.
+  # Your own Postgres, as a URL or a file that holds the URL (docs/self-hosting/configuration.md, "Your own Postgres"). Neither: the bundled one.
   # Not read from a plain DATABASE_URL: one exported in the shell for another project wins over .env, and Eval Factory
   # would make its tables in that project's database.
   DATABASE_URL: ${VOICE_BENCH_DATABASE_URL:-}
   DATABASE_URL_FILE: ${VOICE_BENCH_DATABASE_URL_FILE:-}
   DATABASE_URL_SETTING: VOICE_BENCH_DATABASE_URL  # the name to use in messages
   DATABASE_CA_FILE: ${DATABASE_CA_FILE:-}
-  # The company proxy, for calls to the outside only. localhost stays in NO_PROXY for the healthchecks.
+  # The company proxy, for calls to the outside only (docs/network.md). localhost stays in NO_PROXY for the healthchecks.
   HTTP_PROXY: ${HTTP_PROXY:-}
   HTTPS_PROXY: ${HTTPS_PROXY:-}
   NO_PROXY: localhost,127.0.0.1,${NO_PROXY:-}
@@ -96,7 +96,7 @@ services:
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
-    group_add: ["10001"]  # the backend's group: both read the files in SECRETS_DIR through it (README.md)
+    group_add: ["10001"]  # the backend's group: both read the files in SECRETS_DIR through it (docs/self-hosting/configuration.md)
     environment:
       <<: *common-env
       AUTH_HOST: 0.0.0.0
@@ -229,7 +229,7 @@ services:
       # never publish this service's port (no `ports:` here): a caller who reaches it directly could name any address in
       # X-Real-IP and so get around the limit on guessing passwords.
       TRUST_PROXY_HEADERS: "true"
-      # Which parts of the app are on. Default: this release (backend/app/features.py RELEASED). The rest is a preview (README.md).
+      # Which parts of the app are on. Default: this release (backend/app/features.py RELEASED). The rest is a preview (docs/self-hosting/configuration.md).
       FEATURES: ${FEATURES:-agents,conversations,metrics,overview,online_evals,test_suites,sources}
       # The judge: one LLM key is required (see .env.example).
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -243,7 +243,7 @@ services:
       VERTEX_AI_PROJECT_ID: ${VERTEX_AI_PROJECT_ID:-}
       VERTEX_AI_LOCATION: ${VERTEX_AI_LOCATION:-global}
       VERTEX_AI_MODEL: ${VERTEX_AI_MODEL:-google/gemini-3.8-flash}
-      # Private hosts that may be called, and the company's certificate authorities.
+      # Private hosts that may be called, and the company's certificate authorities (docs/network.md).
       ALLOWED_PRIVATE_HOSTS: ${ALLOWED_PRIVATE_HOSTS:-}
       EXTRA_CA_FILE: ${EXTRA_CA_FILE:-}
       # true: every private address may be called. Broad; ALLOWED_PRIVATE_HOSTS is the better choice.
@@ -267,7 +267,7 @@ services:
       LOOP_AUTO: "false"
       # Never download models at run time (Insights' embedding model is baked in with INCLUDE_INSIGHTS_MODEL=true).
       HF_HUB_OFFLINE: "1"
-      # Recordings (README.md, "Where recordings are kept"). No bucket: local disk (the appdata volume).
+      # Recordings (docs/self-hosting/configuration.md, "Where recordings are kept"). No bucket: local disk (the appdata volume).
       RECORDINGS_BUCKET: ${RECORDINGS_BUCKET:-}
       RECORDINGS_PREFIX: ${RECORDINGS_PREFIX:-}
       RECORDINGS_CACHE_MAX_MB: ${RECORDINGS_CACHE_MAX_MB:-}
@@ -370,14 +370,14 @@ services:
     cap_drop: [ALL]
     environment:
       BACKEND_URL: http://backend:8765
-      # The proxies in front whose X-Forwarded-For is believed (README.md, "Behind your own proxy"). Empty: none.
+      # The proxies in front whose X-Forwarded-For is believed (docs/self-hosting/install.md, "Behind your own proxy"). Empty: none.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     tmpfs:
       - /tmp:size=8m,mode=1777,noexec,nosuid,nodev
     volumes:
       - web-tmp:/var/cache/nginx  # uploads on their way to the backend, on disk rather than in memory; nothing to keep
     ports:
-      # 127.0.0.1 by default: put a TLS reverse proxy in front, or set BIND_ADDRESS=0.0.0.0 (see README.md).
+      # 127.0.0.1 by default: put a TLS reverse proxy in front, or set BIND_ADDRESS=0.0.0.0 (see docs/self-hosting/install.md).
       - "${BIND_ADDRESS:-127.0.0.1}:${VOICE_BENCH_PORT:-8080}:8080"
     depends_on:
       backend:

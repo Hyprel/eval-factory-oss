@@ -281,6 +281,7 @@ def test_a_wrong_vault_key_is_said_and_nothing_is_deleted(monkeypatch, tmp_path,
 
 def test_the_bundle_passes_the_database_and_secret_settings_on():
     compose, example, readme = (next(p for p in (ROOT / "selfhost" / n, ROOT / n) if p.is_file()).read_text() for n in ("compose.yaml", ".env.example", "README.md"))
+    readme += "".join(p.read_text() for p in sorted((ROOT / "docs" / "self-hosting").glob("*.md")))
     common = compose[compose.index("x-common-env"):compose.index("services:")]
     auth = compose[compose.index("\n  auth:\n"):compose.index("\n  sandbox-token:\n")]
     backend = compose[compose.index("\n  backend:\n"):compose.index("\n  web:\n")]

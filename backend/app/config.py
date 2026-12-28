@@ -110,7 +110,7 @@ class Settings(BaseSettings):
     # Provider base URLs and alert webhooks may point at loopback or private addresses (a local proxy on a laptop).
     # Unset: allowed except in production (backend/app/netguard.py).
     allow_private_provider_urls: bool | None = None
-    # The network this server sits in.
+    # The network this server sits in (docs/network.md; checked and applied at start by outbound.apply).
     # Private hosts netguard may reach all the same: names, IPs, CIDR ranges, each with an optional :port, comma-separated.
     allowed_private_hosts: str = ""
     # The company proxy for calls to the outside; never used between our own services.
@@ -119,7 +119,7 @@ class Settings(BaseSettings):
     no_proxy: str = ""
     extra_ca_file: str = ""  # PEM: certificate authorities trusted beside the public ones (not for the database)
     data_dir: Path = ROOT / "data"
-    connectors_path: Path = Path("/app/connectors")  # pull connector files
+    connectors_path: Path = Path("/app/connectors")  # pull connector files (docs/backend/hyprel_ingest.md)
     # Postgres only (docs/backend/app/db.md, "Where it is"). DATABASE_URL, or a file that holds it; neither: the default,
     # which compose sets to the bundled Postgres and which is otherwise the one scripts/postgres.sh starts.
     # ClickHouse holds what was said and scored (app/analytics_store.py): http(s)://user:password@host:8123/database
@@ -186,7 +186,7 @@ class Settings(BaseSettings):
     # Empty dir means data/recordings-cache/; 0 MB turns the cache off (every read goes to the bucket).
     recordings_cache_dir: str = ""
     recordings_cache_max_mb: int = 2048
-    # The provider payloads saved before parsing: in the same bucket under this prefix,
+    # The provider payloads saved before parsing (docs/backend/app/raw_payloads.md): in the same bucket under this prefix,
     # or in data/raw/ without one; rows and objects older than this many days are deleted daily.
     raw_payloads_prefix: str = "raw"
     raw_payload_days: int = 30

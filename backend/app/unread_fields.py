@@ -3,7 +3,7 @@
 
 The format's parser runs on a copy of the parsed JSON whose dicts and lists record every key read. A key nobody read,
 whose value does not reach the parser's output either, is a field the parser missed: a provider added it, or renamed
-one. `warn` logs the new paths once per process, never values.
+one. `warn` logs the new paths once per process, never values. See docs/backend/app/raw_payloads.md.
 """
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
-"""Genesys Cloud CX: the voice calls a human rep took, with Genesys's transcript and recording.
+"""Genesys Cloud CX: the voice calls a human rep took, with Genesys's transcript and recording (docs/network.md).
 
 The credential holds     {"client_id": "...", "client_secret": "..."} of an OAuth client with the Client Credentials grant,
                          allowed to read conversation analytics, transcripts, recordings and queues.

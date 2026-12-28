@@ -8,7 +8,7 @@ conversation is stored again (a payload that fails again is marked failed and th
 model is called, unless --score: it then also times a changed conversation again where its format says how (a paid call) and
 scores every changed conversation, awaiting each. A stored conversation never gets worse: its agent stays, with masking off a
 "[removed]" value does not replace a real one, times measured from audio stay while the words are the same, and the newest
-payload of a conversation wins. A format with no plugin in connectors/registry.py is left as it is, counted unavailable. A deleted conversation is never brought back.
+payload of a conversation wins. A format with no plugin in connectors/registry.py is left as it is, counted unavailable. A deleted conversation is never brought back. See docs/backend/app/raw_payloads.md.
 """
 from __future__ import annotations
 

@@ -569,7 +569,7 @@ def test_only_an_admin_makes_the_project_behind_an_organization(client):
 
 
 async def test_playing_a_recording_first_brings_it_here_and_changes_nothing_else(client, full_project, monkeypatch):
-    """The one write a viewer's GET makes: the platform's audio, when the background fetch
+    """The one write a viewer's GET makes (docs/backend/app/permissions.md): the platform's audio, when the background fetch
     has not stored it yet, is stored on first play. The conversation then points at it, and nothing else differs."""
     name, project_id, _ = full_project
     with session_scope() as db:

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
-"""Who may call which route: one table and one middleware.
+"""Who may call which route: one table and one middleware (docs/backend/app/permissions.md).
 
 Every route the app serves is in ROUTES under exactly one Kind. `check` runs when the app is built and stops it when a
 route is missing, so a new route cannot go out without a decision. The middleware asks the app's own routes which one
@@ -324,7 +324,7 @@ def problems(app: FastAPI, kinds: Mapping[str, Kind] = KINDS) -> list[str]:
 def check(app: FastAPI, kinds: Mapping[str, Kind] = KINDS) -> None:
     """Stop the app when it serves a route nobody decided about."""
     if found := problems(app, kinds):
-        raise UndeclaredRoute(f"{'; '.join(found)}. Put each route under one Kind in backend/app/permissions.py.")
+        raise UndeclaredRoute(f"{'; '.join(found)}. Put each route under one Kind in backend/app/permissions.py (docs/backend/app/permissions.md).")
 
 
 def answering(routes: Iterable[Any], scope: Scope) -> tuple[RouteContext, Scope] | None:

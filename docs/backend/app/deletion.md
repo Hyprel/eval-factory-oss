@@ -28,7 +28,7 @@ emptied). Files that cannot be removed are tried every night and hold up the era
 
 | Copy | What happens |
 | --- | --- |
-| What it was judged against (`context_snapshots`) | Removed when no other conversation points at it ([knowledge.md](knowledge.md)) |
+| What it was judged against (`context_snapshots`) | Removed when no other conversation points at it (`knowledge_text.py`) |
 | Labels | Archived; text, values and comment blanked. Verdict and reviewer stay |
 | Issues: evidence, root cause | This conversation's entries go; the summary too when it says what the entry said. An issue left citing no other conversation loses its title |
 | Checks written from an expert's note | Archived, and every text of every version blanked, the name included. Other conversations keep the result, which no longer counts |

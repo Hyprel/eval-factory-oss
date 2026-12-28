@@ -402,7 +402,7 @@ def test_a_viewer_reads_and_cannot_write(client, model, bot):
 
 
 def test_a_viewers_read_seeds_nothing_and_an_admins_does(clinic):
-    """A viewer's GET writes nothing: the starters come with an admin's first GET."""
+    """A viewer's GET writes nothing (docs/backend/app/permissions.md): the starters come with an admin's first GET."""
     viewer = clinic.viewer()
 
     def project_row() -> str:

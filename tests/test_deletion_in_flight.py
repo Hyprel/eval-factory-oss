@@ -1,6 +1,6 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
 """A conversation is deleted while something that has read it is still busy with it, mostly because a model is asked, and saves
-its result afterwards. No word of it may come back.
+its result afterwards (docs/backend/app/deletion.md, "It stays deleted"). No word of it may come back.
 
 `how`: the button, or the nightly run with a limit the conversation is past. `when`: the work saves before the clean-up jobs of
 the deletion ran ("early"), or after both of them ("late")."""

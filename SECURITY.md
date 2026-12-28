@@ -8,7 +8,7 @@ Say what you found, how to reproduce it, and what someone could do with it. Leav
 
 ## Supported versions
 
-Fixes go into the latest version. Upgrade as the [README](README.md#upgrading) describes.
+Fixes go into the latest version. Upgrade as the [install guide](docs/self-hosting/install.md#upgrading) describes.
 
 ## Running it safely
 

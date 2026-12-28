@@ -8,8 +8,8 @@
 # --pull      fetch the images first. Without it they must be on this machine.
 # --platform  default: this machine's. Another one needs --pull.
 # Writes OUT_DIR (default: the current folder)/voice-bench-<version>-<os>-<arch>.tar and its .sha256, which finds a damaged
-# copy but does not say who made it. The archives of a release are signed as well (README.md, "Install without internet").
-# On the other side: unpack it and run selfhost/scripts/load-images.sh in it (README.md, "Install without internet").
+# copy but does not say who made it. The archives of a release are signed as well (docs/self-hosting/install.md, "Install without internet").
+# On the other side: unpack it and run selfhost/scripts/load-images.sh in it (docs/self-hosting/install.md, "Install without internet").
 set -euo pipefail
 
 die() { echo "save-images: $*" >&2; exit 1; }
@@ -63,6 +63,7 @@ cp -R "$root/selfhost/examples" "$root/selfhost/clickhouse" "$root/selfhost/conn
 cp "$root/selfhost/scripts/load-images.sh" "$root/selfhost/scripts/backup.py" "$root/selfhost/scripts/restore.py" "$dir/selfhost/scripts/"
 cp "$root/selfhost/secrets/.gitignore" "$dir/selfhost/secrets/"
 cp "$root/docs/network.md" "$dir/docs/"
+cp -R "$root/docs/self-hosting" "$root/docs/assets" "$dir/docs/"  # README.md links to the guides and shows the pictures
 [ ! -f "$root/docs/backend/app/doctor.md" ] || cp "$root/docs/backend/app/doctor.md" "$dir/docs/backend/app/"
 
 save=(docker save)

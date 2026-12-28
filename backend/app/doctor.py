@@ -1,6 +1,6 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
 """Is this install healthy? `doctor`, in the backend image (`python -m app.doctor` from backend/ elsewhere), answers with
-one line per check.
+one line per check (docs/backend/app/doctor.md).
 
 It works when the app itself cannot start, and beside a running one. Every check asks the code the app uses, so the two
 cannot disagree. It changes nothing: its database sessions are read only, no key is made, no file is written outside a

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 hyprel.ai. Licensed under the MIT License.
 """Every connector, by the `raw_payloads.format` it reads, and what the server does around one that needs the database.
 
-To add a platform: one plugin class here, and a route that calls `raw_payloads.keep`.
+To add a platform: one plugin class here, and a route that calls `raw_payloads.keep` (docs/backend/app/raw_payloads.md).
 `raw_payloads.py`, `unread_fields.py` and `reparse.py` know no platform: they ask here. A format with no plugin is still
 saved, redacted, pruned and deleted with its conversation.
 """
